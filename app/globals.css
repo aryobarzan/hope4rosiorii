@@ -20,7 +20,6 @@
 @theme inline {
   --font-heading: var(--font-gochi-hand);
   --font-body: var(--font-nunito);
-  --font-script: var(--font-pinyon-script);
 }
 
 /* Always reserve space for the vertical scrollbar. Without this, centred

@@ -564,7 +564,7 @@ export default function AdoptForm({
         {fieldError("consent")}
       </div>
 
-      {/* Not disabled while invalid, unlike the contact form: with this many
+      {/* Not disabled while invalid, like the contact form: with this many
           fields a dead button gives no hint what is missing. Submitting
           instead shows the errors and focuses the first one. */}
       {/* role="status" / "alert" make screen readers announce the outcome */}

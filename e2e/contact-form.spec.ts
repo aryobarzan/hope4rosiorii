@@ -2,8 +2,8 @@ import { expect, test } from "@playwright/test";
 import en from "../messages/en.json";
 
 // The form shows a field's error once the field has been left (RHF mode
-// "onTouched"), and "Send" stays disabled until the whole form is valid. So
-// these tests never press "Send": a valid submission would reach the Server
+// "onTouched"), and pressing "Send" on an incomplete form shows what is missing.
+// These tests never press "Send" on a valid form: that would reach the Server
 // Action and try to send an email (the test server runs with dummy mail
 // settings, see playwright.config.ts, but there is nothing worth sending
 // here). The action itself is covered by unit tests.
@@ -19,8 +19,36 @@ test.describe("contact form", () => {
     await expect(page.locator("#website")).toHaveCount(1);
   });
 
-  test("cannot be sent while empty", async ({ page }) => {
-    await expect(page.getByRole("button", { name: form.submit })).toBeDisabled();
+  test("shows what is missing when sent empty, and sends nothing", async ({
+    page,
+  }) => {
+    // A Server Action call is a POST to the page's own address
+    const posts: string[] = [];
+    page.on("request", (request) => {
+      if (request.method() === "POST") posts.push(request.url());
+    });
+
+    await page.getByRole("button", { name: form.submit }).click();
+
+    // Name, reason and message
+    await expect(page.getByText(form.errors.required)).toHaveCount(3);
+    await expect(page.getByText(form.errors.invalidEmail)).toBeVisible();
+    await expect(page.getByText(form.errors.consentRequired)).toBeVisible();
+    await expect(page.getByLabel(form.name)).toBeFocused();
+    expect(posts).toEqual([]);
+  });
+
+  test("marks every field as required", async ({ page }) => {
+    for (const label of [form.name, form.email, form.reason, form.message]) {
+      await expect(page.getByLabel(label)).toHaveAttribute(
+        "aria-required",
+        "true",
+      );
+    }
+    await expect(page.getByRole("checkbox")).toHaveAttribute(
+      "aria-required",
+      "true",
+    );
   });
 
   test("says a field is required once it is left empty", async ({ page }) => {
@@ -54,20 +82,22 @@ test.describe("contact form", () => {
     await expect(page.getByText(form.errors.consentRequired)).toBeVisible();
   });
 
-  test("can be sent once everything is filled in", async ({ page }) => {
-    const send = page.getByRole("button", { name: form.submit });
-    await expect(send).toBeDisabled();
-
+  test("points to the one thing still missing", async ({ page }) => {
     await page.getByLabel(form.name).fill("Anna Muller");
     await page.getByLabel(form.email).fill("anna@example.com");
     await page
       .getByLabel(form.reason)
       .selectOption({ label: form.reasons.general });
     await page.getByLabel(form.message).fill("Hello!");
-    await expect(send).toBeDisabled(); // still missing the consent
+    await page.getByRole("button", { name: form.submit }).click();
 
-    await page.getByRole("checkbox").check();
-    await expect(send).toBeEnabled();
+    const consent = page.getByRole("checkbox");
+    await expect(page.getByText(form.errors.consentRequired)).toBeVisible();
+    await expect(page.getByText(form.errors.required)).toHaveCount(0);
+    await expect(consent).toBeFocused();
+
+    await consent.check();
+    await expect(page.getByText(form.errors.consentRequired)).toBeHidden();
     // ...and we stop here on purpose: see the note at the top
   });
 

@@ -11,7 +11,8 @@
     "donate": "Donate",
     "tagline": "Dog rescue",
     "language": "Language",
-    "menu": "Menu"
+    "menu": "Menu",
+    "skipToContent": "Skip to content"
   },
   "Footer": {
     "tagline": "A volunteer-run non-profit bringing rescued dogs from Romania to Luxembourg.",

@@ -27,6 +27,22 @@ for (const locale of locales) {
   }
 }
 
+test("the skip link is the first Tab stop and jumps over the header", async ({
+  page,
+}) => {
+  await page.goto("/en");
+  const skipLink = page.getByRole("link", { name: en.Nav.skipToContent });
+
+  await page.keyboard.press("Tab");
+  await expect(skipLink).toBeFocused();
+  await expect(skipLink).toBeInViewport();
+  await page.keyboard.press("Enter");
+  await page.keyboard.press("Tab");
+
+  // The next stop is inside the page, not in the header
+  await expect(page.locator("main :focus")).toHaveCount(1);
+});
+
 test("an animal's page opens from the listing", async ({ page }) => {
   await page.goto("/en/animals");
   // Whatever animal the team has published first: the data is theirs to change

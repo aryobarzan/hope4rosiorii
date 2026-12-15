@@ -43,10 +43,10 @@ export default function ContactForm({ dogName }: { dogName?: string }) {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting, isValid },
+    formState: { errors, isSubmitting },
   } = useForm<ContactInput, unknown, ContactValues>({
     resolver: zodResolver(contactSchema),
-    // Show a field's error once it's been left, but keep `isValid` live
+    // Show a field's error once it's been left
     mode: "onTouched",
     defaultValues: {
       name: "",
@@ -94,6 +94,14 @@ export default function ContactForm({ dogName }: { dogName?: string }) {
   const describedBy = (field: keyof ContactInput) =>
     errors[field] ? `${field}-error` : undefined;
 
+  // Every visible field is required. aria-hidden: screen readers get
+  // `aria-required` on the input instead
+  const requiredMark = (
+    <span aria-hidden="true" className="ml-1 text-red-600">
+      *
+    </span>
+  );
+
   // noValidate: we disable browser's built-in validation and rely solely on our own zod/react-hook-form based rules and validation, as well as error messages.
   return (
     <form
@@ -107,12 +115,16 @@ export default function ContactForm({ dogName }: { dogName?: string }) {
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <label htmlFor="name" className={labelClass}>
             <User aria-hidden="true" className={iconClass} />
-            {t("name")}
+            <span>
+              {t("name")}
+              {requiredMark}
+            </span>
           </label>
           <input
             id="name"
             type="text"
             autoComplete="name"
+            aria-required="true"
             aria-invalid={!!errors.name}
             aria-describedby={describedBy("name")}
             className="input-field"
@@ -123,12 +135,16 @@ export default function ContactForm({ dogName }: { dogName?: string }) {
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <label htmlFor="email" className={labelClass}>
             <Mail aria-hidden="true" className={iconClass} />
-            {t("email")}
+            <span>
+              {t("email")}
+              {requiredMark}
+            </span>
           </label>
           <input
             id="email"
             type="email"
             autoComplete="email"
+            aria-required="true"
             aria-invalid={!!errors.email}
             aria-describedby={describedBy("email")}
             className="input-field"
@@ -141,12 +157,16 @@ export default function ContactForm({ dogName }: { dogName?: string }) {
       <div className="flex flex-col gap-2">
         <label htmlFor="reason" className={labelClass}>
           <Tag aria-hidden="true" className={iconClass} />
-          {t("reason")}
+          <span>
+            {t("reason")}
+            {requiredMark}
+          </span>
         </label>
         <div className="relative">
           <select
             id="reason"
             defaultValue=""
+            aria-required="true"
             aria-invalid={!!errors.reason}
             aria-describedby={describedBy("reason")}
             className="input-field"
@@ -176,10 +196,14 @@ export default function ContactForm({ dogName }: { dogName?: string }) {
       <div className="flex flex-col gap-2">
         <label htmlFor="message" className={labelClass}>
           <MessageSquare aria-hidden="true" className={iconClass} />
-          {t("message")}
+          <span>
+            {t("message")}
+            {requiredMark}
+          </span>
         </label>
         <textarea
           id="message"
+          aria-required="true"
           aria-invalid={!!errors.message}
           aria-describedby={describedBy("message")}
           className="input-field textarea-field"
@@ -208,6 +232,7 @@ export default function ContactForm({ dogName }: { dogName?: string }) {
         <label className="flex min-h-11 items-start gap-3 py-2">
           <input
             type="checkbox"
+            aria-required="true"
             aria-invalid={!!errors.consent}
             aria-describedby={describedBy("consent")}
             className="mt-0.5 size-5 shrink-0 accent-button"
@@ -221,6 +246,7 @@ export default function ContactForm({ dogName }: { dogName?: string }) {
                 </Link>
               ),
             })}
+            {requiredMark}
           </span>
         </label>
         {fieldError("consent")}
@@ -239,10 +265,13 @@ export default function ContactForm({ dogName }: { dogName?: string }) {
         </p>
       )}
 
+      {/* Not disabled while the form is incomplete: a dead button gives no hint
+          what is missing. Submitting shows the errors instead, and
+          react-hook-form focuses the first invalid field. */}
       <div className="flex flex-row items-center gap-2">
         <button
           type="submit"
-          disabled={!isValid || isSubmitting}
+          disabled={isSubmitting}
           className="filled-button"
         >
           {isSubmitting ? (

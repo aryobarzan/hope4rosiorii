@@ -1,8 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Gochi_Hand, Nunito, Pinyon_Script } from "next/font/google";
+import { Gochi_Hand, Nunito } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
+import { getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
 import Header from "./components/Header";
@@ -17,12 +18,6 @@ const gochiHand = Gochi_Hand({
 const nunito = Nunito({
   subsets: ["latin", "latin-ext"],
   variable: "--font-nunito",
-});
-
-const pinyonScript = Pinyon_Script({
-  weight: "400",
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-pinyon-script",
 });
 
 // TODO: replace with generateMetadata
@@ -43,13 +38,22 @@ export default async function LocaleLayout({
 }: LayoutProps<"/[locale]">) {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
+  const t = await getTranslations("Nav");
 
   return (
     <html
       lang={locale}
-      className={`${gochiHand.variable} ${nunito.variable} ${pinyonScript.variable} h-full antialiased`}
+      className={`${gochiHand.variable} ${nunito.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
+        {/* First Tab stop on every page: lets keyboard users jump over the
+            header (WCAG 2.4.1). Hidden until it has the focus. */}
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-60 focus:rounded-full focus:bg-ink focus:px-6 focus:py-3 focus:font-bold focus:text-white focus:outline-2 focus:outline-offset-2 focus:outline-ink"
+        >
+          {t("skipToContent")}
+        </a>
         <NextIntlClientProvider>
           {/* usePathname() is runtime data on routes whose params are not
               known at build time (e.g. /animals/[animal]), so with
@@ -60,7 +64,9 @@ export default async function LocaleLayout({
           </Suspense>
           {/* Full width: pages decide their own container so they can have
               full-bleed bands (see .page-container) */}
-          <main className="w-full flex-1">{children}</main>
+          <main id="main-content" className="w-full flex-1">
+            {children}
+          </main>
           <Footer />
         </NextIntlClientProvider>
       </body>
