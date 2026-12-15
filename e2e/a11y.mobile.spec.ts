@@ -57,6 +57,21 @@ test("the open mobile menu has no accessibility violations", async ({ page }) =>
   expect(results.violations.map((violation) => violation.id)).toEqual([]);
 });
 
+// Same for the language list.
+test("the open language list has no accessibility violations", async ({ page }) => {
+  await page.goto("/en");
+  await page.getByRole("button", { name: /^Language: / }).click();
+  await expect(
+    page.getByRole("link", { name: "Deutsch", exact: true }),
+  ).toBeVisible();
+
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+
+  expect(results.violations.map((violation) => violation.id)).toEqual([]);
+});
+
 // Same for the filter sheet: it is closed in the scans above.
 test("the open filter sheet has no accessibility violations", async ({ page }) => {
   await page.goto("/en/animals?size=small&needs=blind");
