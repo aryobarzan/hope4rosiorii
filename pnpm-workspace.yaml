@@ -3,3 +3,10 @@ allowBuilds:
   '@swc/core': true
   sharp: false
   unrs-resolver: false
+# These plugins (pulled in by eslint-config-next) work with ESLint 10 for the
+# rules we use, but their latest releases only declare support up to ESLint 9.
+# Remove an entry once its plugin officially supports ESLint 10.
+overrides:
+  'eslint-plugin-import>eslint:peer': '^9 || ^10'
+  'eslint-plugin-jsx-a11y>eslint:peer': '^9 || ^10'
+  'eslint-plugin-react>eslint:peer': '^9.7 || ^10'
