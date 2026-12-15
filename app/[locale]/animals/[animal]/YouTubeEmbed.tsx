@@ -48,7 +48,7 @@ export default function YouTubeEmbed({
       <span className={tileCircle}>
         <Play aria-hidden="true" className="size-8 fill-current" />
       </span>
-      <span className="font-heading text-3xl">{t("videoPlay")}</span>
+      <span className="text-2xl font-bold">{t("videoPlay")}</span>
       <span className="text-sm">{t("videoPrivacy")}</span>
     </button>
   );

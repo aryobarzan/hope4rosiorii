@@ -47,7 +47,7 @@ export default function AnimalVideos({
                   <span className={tileCircle}>
                     <ExternalLink aria-hidden="true" className="size-7" />
                   </span>
-                  <span className="font-heading text-3xl">
+                  <span className="text-2xl font-bold">
                     {t("videoWatchOn", { platform: label })}
                   </span>
                   <span className="sr-only">{t("videoNewTab")}</span>

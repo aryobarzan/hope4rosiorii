@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 const stepClass =
-  "pill h-8 min-w-16 shrink-0 py-0 font-heading text-xl";
+  "pill h-8 min-w-16 shrink-0 py-0 text-lg font-bold";
 
 export default async function Donate() {
   const t = await getTranslations("DonatePage");
@@ -60,7 +60,7 @@ export default async function Donate() {
           <DonationPicker />
           <div className="flex flex-col gap-4">
             <section className="flex flex-col gap-2 prominent-box">
-              <h2 className="flex items-center gap-2 font-heading text-2xl font-bold">
+              <h2 className="flex items-center gap-2 font-heading text-2xl">
                 <PawPrint
                   aria-hidden="true"
                   strokeWidth={2.5}
@@ -88,7 +88,7 @@ export default async function Donate() {
             </section>
 
             <section className="flex flex-col gap-2 alternate-box">
-              <h2 className="flex items-center gap-2 font-heading text-2xl font-bold">
+              <h2 className="flex items-center gap-2 font-heading text-2xl">
                 <Landmark
                   aria-hidden="true"
                   strokeWidth={2.5}
@@ -129,7 +129,7 @@ export default async function Donate() {
       <section className="w-full bg-pale">
         <div className="page-container page-section section-stack">
           <div className="flex flex-col gap-1">
-            <p className="font-heading text-xl text-link">
+            <p className="text-lg font-bold text-link">
               {t("updates.eyebrow")}
             </p>
             <h2 className="font-heading text-5xl">{t("updates.heading")}</h2>

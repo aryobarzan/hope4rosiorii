@@ -61,11 +61,11 @@ export default async function HighlightedAnimal() {
   return (
     <div className="hero-aside">
       {animal.status === "available" && (
-        <p className="text-link font-bold font-heading text-xl">
+        <p className="text-lg font-bold text-link">
           {t("card.adoptMe")}
         </p>
       )}
-      <p className="font-heading text-5xl font-bold">{animal.name}</p>
+      <p className="font-heading text-5xl">{animal.name}</p>
       {/* Link from next-intl, so the locale prefix is kept. Without a slug
           there is no detail page to go to, so the frame is a plain div. */}
       <Frame slug={animal.slug} label={photo?.url ? undefined : name}>
@@ -83,11 +83,9 @@ export default async function HighlightedAnimal() {
         )}
       </Frame>
       {age && (
-        <p className="font-heading text-2xl">
-          {age}
-        </p>
+        <p className="text-balance text-center text-xl font-bold">{age}</p>
       )}
-      <p className="text-balance text-center font-heading text-2xl">
+      <p className="text-balance text-center text-lg font-semibold">
         {animalDetails(animal, tAnimal)}
       </p>
     </div>

@@ -7,7 +7,7 @@ import AnimalPreviewCard from "../components/AnimalPreviewCard";
 import AnimalPreviewSkeleton from "../components/AnimalPreviewSkeleton";
 import AdoptForm from "./AdoptForm";
 
-const stepClass = "pill size-8 shrink-0 p-0 font-heading text-xl";
+const stepClass = "pill size-8 shrink-0 p-0 text-lg font-bold";
 
 type SearchParams = Promise<{ dog?: string | string[] }>;
 

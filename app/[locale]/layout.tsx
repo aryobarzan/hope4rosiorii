@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Gochi_Hand, Nunito } from "next/font/google";
+import { Fraunces, Google_Sans } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations } from "next-intl/server";
@@ -9,15 +9,21 @@ import "../globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 
-const gochiHand = Gochi_Hand({
+// `subsets` only lists what is preloaded. "latin" covers all four languages; the
+// browser fetches the latin-ext file by itself when a page has a letter from it,
+// such as the Romanian ș in a place name.
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-gochi-hand",
+  // Rounded serifs, see `font-heading` in globals.css. The font's optical size
+  // axis (`opsz`) is left out: it doubles the download for a barely visible
+  // difference.
+  axes: ["SOFT"],
+  variable: "--font-fraunces",
 });
 
-const nunito = Nunito({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-nunito",
+const googleSans = Google_Sans({
+  subsets: ["latin"],
+  variable: "--font-google-sans",
 });
 
 // TODO: replace with generateMetadata
@@ -43,7 +49,7 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${gochiHand.variable} ${nunito.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${googleSans.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         {/* First Tab stop on every page: lets keyboard users jump over the

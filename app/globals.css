@@ -16,16 +16,32 @@
   --color-plum: #3a2a35; /* footer */
 
   /* The size of nearly every page and section heading. 3rem as in Tailwind,
-     but smaller on screens under about 420px: long German words such as
+     but smaller on screens under about 520px: long German words such as
      "Adoptionsanfrage" are wider than a small phone at 3rem and made the page
-     scroll sideways. The rem parts keep it growing with the browser's zoom. */
-  --text-5xl: clamp(2.25rem, 0.25rem + 10.5vw, 3rem);
+     scroll sideways. The rem parts keep it growing with the reader's own font
+     size. Both sizes are fitted to Fraunces: check them again (the 320px tests
+     in e2e/layout.spec.ts) after changing the heading font. */
+  --text-5xl: clamp(1.875rem, 0.25rem + 8.5vw, 3rem);
+  /* The home page's hero heading. The longest word is "Luxembourg." (French). */
+  --text-6xl: clamp(2.25rem, 0.25rem + 11.75vw, 3.75rem);
 }
 
 /* `inline` because these point at variables that next/font sets on <html> */
 @theme inline {
-  --font-heading: var(--font-gochi-hand);
-  --font-body: var(--font-nunito);
+  --font-body: var(--font-google-sans);
+}
+
+/* For page and section headings, animal names and the site name. Everything
+   else, small labels included, uses the body font, so headings stand out.
+   A utility instead of a `--font-heading` theme value because the weight
+   belongs to the look: Fraunces is always semi-bold here, so do not add
+   `font-bold` to it. "SOFT" rounds the serifs (0 is sharp, 100 the softest);
+   it needs the `SOFT` axis to be loaded in app/[locale]/layout.tsx. */
+@utility font-heading {
+  font-family: var(--font-fraunces);
+  font-weight: 600;
+  font-variation-settings: "SOFT" 100;
+  letter-spacing: -0.01em;
 }
 
 /* Always reserve space for the vertical scrollbar. Without this, centred
@@ -560,7 +576,6 @@ body {
     padding: 0.25rem 1rem;
     border-radius: 1rem;
     cursor: pointer;
-    font-family: var(--font-heading);
     font-size: 1.875rem;
     color: var(--color-link);
   }

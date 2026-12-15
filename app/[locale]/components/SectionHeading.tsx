@@ -12,7 +12,7 @@ export default function SectionHeading({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      {eyebrow && <p className="font-heading text-xl text-link">{eyebrow}</p>}
+      {eyebrow && <p className="text-lg font-bold text-link">{eyebrow}</p>}
       <h2 className={`font-heading text-5xl ${light ? "text-white" : ""}`}>
         {heading}
       </h2>

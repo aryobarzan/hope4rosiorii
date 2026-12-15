@@ -18,6 +18,22 @@ test.describe("on a 320px wide screen", () => {
             document.documentElement.clientWidth,
         );
         expect.soft(overflow, `${name} page`).toBeLessThanOrEqual(0);
+
+        // A section with `overflow-hidden` (the home page's hero) cuts a long
+        // word off instead of scrolling, so measure the heading text itself
+        const cutOff = await page.locator("h1, h2, h3").evaluateAll((headings) =>
+          headings
+            .filter((heading) => {
+              const text = document.createRange();
+              text.selectNodeContents(heading);
+              return (
+                text.getBoundingClientRect().right >
+                document.documentElement.clientWidth
+              );
+            })
+            .map((heading) => heading.textContent),
+        );
+        expect.soft(cutOff, `${name} page: headings cut off`).toEqual([]);
       }
     });
   }

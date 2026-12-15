@@ -23,7 +23,7 @@ export default function HappyEndingCard({ animal }: { animal: Animal }) {
 
   return (
     <li className="dog-card">
-      <p className="font-heading text-4xl font-bold">{name}</p>
+      <p className="font-heading text-4xl">{name}</p>
       <div className="relative picture-placeholder blob-frame aspect-square w-full max-w-72">
         {photo?.url && (
           <Link

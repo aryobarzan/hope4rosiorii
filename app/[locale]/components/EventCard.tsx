@@ -59,7 +59,7 @@ export default function EventCard({
                 its overflow does not clip it. Hidden from assistive tech: the
                 full date is in the text. */}
             <div aria-hidden="true" className="event-card-leaf">
-              <span className="font-heading text-xl leading-none">{day}</span>
+              <span className="text-xl font-bold leading-none">{day}</span>
               <span className="text-xs font-bold uppercase leading-none">
                 {month}
               </span>

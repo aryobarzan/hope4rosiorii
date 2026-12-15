@@ -53,8 +53,8 @@ export default function Home() {
         <div className="page-container page-section flex flex-col gap-8 md:flex-row">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-1">
-              <p className="font-heading text-xl text-link">{t("eyebrow")}</p>
-              <h1 className="font-heading text-6xl font-bold">
+              <p className="text-lg font-bold text-link">{t("eyebrow")}</p>
+              <h1 className="font-heading text-6xl">
                 {t.rich("heading", {
                   accent: (chunks) => (
                     // Brand pink is decorative only (2.7:1 on the page), so
@@ -115,7 +115,7 @@ export default function Home() {
                       fill="currentColor"
                     />
                   )}
-                  <p className="font-heading text-2xl">
+                  <p className="text-xl font-bold">
                     {t(`adoptionSteps.${step}.title`)}
                   </p>
                 </div>
@@ -149,7 +149,7 @@ export default function Home() {
               >
                 {/* TODO: real photo (next/image, empty alt as the name follows) */}
                 <div className="picture-placeholder blob-frame h-24 w-24 bg-brand" />
-                <p className="text-balance text-center font-heading text-2xl font-bold">
+                <p className="text-balance text-center text-xl font-bold">
                   {volunteer.name}
                 </p>
               </li>

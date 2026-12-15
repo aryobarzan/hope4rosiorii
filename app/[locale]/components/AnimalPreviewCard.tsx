@@ -34,10 +34,10 @@ export default function AnimalPreviewCard({
 
   return (
     <article className="dog-card" data-adopted={adopted}>
-      <p className="text-link font-bold font-heading text-xl">
+      <p className="text-lg font-bold text-link">
         {tPreview(cardType)}
       </p>
-      <p className="font-heading text-4xl font-bold">{animal.name}</p>
+      <p className="font-heading text-4xl">{animal.name}</p>
 
       <div
         className={`relative picture-placeholder blob-frame aspect-square w-full max-w-36 ${photo || !adopted ? `` : `bg-link`}`}
@@ -52,9 +52,7 @@ export default function AnimalPreviewCard({
         )}
       </div>
       {age && (
-        <p className="font-heading text-xl">
-          {age}
-        </p>
+        <p className="text-balance text-center text-lg font-bold">{age}</p>
       )}
       <div className="flex flex-col gap-1 text-balance text-center font-body text-sm">
         <p>{animalDetails(animal, tAnimal)}</p>

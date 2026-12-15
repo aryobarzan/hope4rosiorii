@@ -57,7 +57,7 @@ export default async function EventList({
         // A native <details>: collapsed archive, keyboard and screen reader
         // support for free, and no JavaScript.
         <details className="event-archive">
-          <summary>
+          <summary className="font-heading">
             {t("pastHeading", { count: past.length })}
             {/* Points down when closed, turns up when open (see globals.css) */}
             <ChevronDown aria-hidden="true" className="event-archive-arrow" />

@@ -57,7 +57,7 @@ export default function About() {
             {volunteers.map((volunteer) => (
               <li key={volunteer.id} className="volunteer-card">
                 <div className="picture-placeholder blob-frame w-24 h-24" />
-                <p className="font-heading text-3xl font-bold">
+                <p className="text-2xl font-bold">
                   {volunteer.name}
                 </p>
                 <p className="font-body text-link font-bold">

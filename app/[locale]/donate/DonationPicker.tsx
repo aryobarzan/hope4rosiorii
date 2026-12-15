@@ -111,7 +111,7 @@ export default function DonationPicker() {
           {presets.map((value) => (
             <label
               key={value}
-              className={`${choiceClass} min-h-14 font-heading text-2xl`}
+              className={`${choiceClass} min-h-14 text-xl font-bold`}
             >
               <input
                 type="radio"

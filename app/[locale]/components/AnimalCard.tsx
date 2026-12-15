@@ -7,7 +7,7 @@ import type { Animal } from "@/lib/animals";
 import { knownSpecialNeeds } from "@/lib/special-needs";
 import SanityImage from "./SanityImage";
 
-const adoptedBadge = "pill text-link font-heading text-xl";
+const adoptedBadge = "pill text-link text-lg font-bold";
 
 const MAX_TRAITS_ON_CARD = 2;
 
@@ -41,7 +41,7 @@ export default function AnimalCard({
   return (
     <li className="dog-card" data-adopted={adopted}>
       {adopted && <p className={adoptedBadge}>{t("card.adopted")}</p>}
-      <p className="font-heading text-4xl font-bold">{animal.name}</p>
+      <p className="font-heading text-4xl">{animal.name}</p>
 
       {/* Fills the card up to 18rem and stays square. A fixed w-72 overflowed
           cards narrower than 288px (e.g. on phones). Without a photo the

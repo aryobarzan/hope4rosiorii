@@ -29,7 +29,7 @@ export default async function Dogs() {
       </Suspense>
       <div className="flex flex-col md:flex-row md:items-center gap-4 bg-pale text-ink rounded-4xl p-(--card-padding)">
         <div className="flex flex-col gap-1">
-          <p className="font-bold text-2xl font-heading">{t("help.title")}</p>
+          <p className="font-heading text-2xl">{t("help.title")}</p>
           <p>{t("help.body")}</p>
         </div>
         <Link

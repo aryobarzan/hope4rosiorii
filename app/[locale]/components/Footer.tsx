@@ -44,7 +44,7 @@ export default async function Footer() {
               alt=""
               unoptimized
             />
-            <span className="font-heading text-3xl font-bold text-white">
+            <span className="font-heading text-3xl text-white">
               Hope 4 Rosiorii
             </span>
           </div>
