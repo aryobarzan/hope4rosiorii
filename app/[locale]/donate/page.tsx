@@ -2,6 +2,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Landmark, PawPrint } from "lucide-react";
 import CopyButton from "./CopyButton";
 import DonationPicker from "./DonationPicker";
+import SponsorsSection from "./SponsorsSection";
 import { getSiteSettings } from "@/lib/site-settings";
 import { getUpdates } from "@/lib/updates";
 import UpdateRow from "../components/UpdateRow";
@@ -142,6 +143,7 @@ export default async function Donate() {
           </ul>
         </div>
       </section>
+      <SponsorsSection />
     </div>
   );
 }

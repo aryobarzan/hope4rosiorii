@@ -92,7 +92,7 @@ describe("/api/revalidate", () => {
     expect(revalidateTag).not.toHaveBeenCalled();
   });
 
-  it.each(["animal", "update", "siteSettings"])(
+  it.each(["animal", "update", "siteSettings", "sponsor"])(
     "returns 200 for valid tag %s",
     async (tag) => {
       vi.stubEnv("SANITY_REVALIDATE_SECRET", "secret");

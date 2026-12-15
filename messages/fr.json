@@ -542,6 +542,21 @@
     },
     "heading": "Aidez un chien à faire le voyage",
     "description": "Nous n'avons aucun salarié. Les dons financent les soins vétérinaires, la nourriture, les caisses de transport et le carburant du long trajet depuis la Roumanie. Et nous vous montrerons toujours où est allé l'argent.",
+    "sponsors": {
+      "heading": "Nos sponsors",
+      "intro": "Ces entreprises et organisations soutiennent notre travail.",
+      "since": "Nous soutient depuis {year}",
+      "become": "Devenir sponsor",
+      "supportLabel": "Type de soutien",
+      "supportTypes": {
+        "food": "Nourriture",
+        "vetCare": "Soins vétérinaires",
+        "transport": "Transport",
+        "supplies": "Matériel",
+        "financial": "Soutien financier",
+        "other": "Autre soutien"
+      }
+    },
     "updates": {
       "eyebrow": "où est allé votre argent",
       "heading": "Des nouvelles de l’équipe",

@@ -542,6 +542,21 @@
     },
     "heading": "Hëllef engem Hond op d'Rees",
     "description": "Mir hunn kee bezuelte Personal. Spenden bezuele Veterinär, Iessen, Transportboxen an de Sprit fir déi laang Fuert vu Rumänien. A mir weisen dir ëmmer, wou d'Geld higaangen ass.",
+    "sponsors": {
+      "heading": "Eis Sponsoren",
+      "intro": "Dës Betriber an Organisatiounen ënnerstëtzen eis Aarbecht.",
+      "since": "Ënnerstëtzt eis zënter {year}",
+      "become": "Sponsor ginn",
+      "supportLabel": "Aart vun der Ënnerstëtzung",
+      "supportTypes": {
+        "food": "Fudder",
+        "vetCare": "Medezinesch Versuergung",
+        "transport": "Transport",
+        "supplies": "Material",
+        "financial": "Finanziell Ënnerstëtzung",
+        "other": "Aner Ënnerstëtzung"
+      }
+    },
     "updates": {
       "eyebrow": "wou däi Geld higaangen ass",
       "heading": "Neiegkeeten aus dem Team",

@@ -64,6 +64,43 @@ export type SanityImageAssetReference = {
   [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
+export type Sponsor = {
+  _id: string;
+  _type: "sponsor";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  logo?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  url?: string;
+  supportTypes?: Array<string>;
+  description?: LocalizedText;
+  since?: string;
+  featured?: boolean;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
+};
+
 export type EventReference = {
   _ref: string;
   _type: "reference";
@@ -279,22 +316,6 @@ export type Event = {
   };
 };
 
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
-};
-
 export type Slug = {
   _type: "slug";
   current?: string;
@@ -367,6 +388,44 @@ export type Animal = {
     _type: "image";
     _key: string;
   }>;
+};
+
+export type SanityReleaseMetadata = {
+  _type: "sanity.releaseMetadata";
+  title?: string;
+  description?: string;
+  releaseType?: "asap" | "scheduled" | "undecided";
+  intendedPublishAt?: string;
+  cardinality?: "many" | "one";
+};
+
+export type SystemRelease = {
+  _id: string;
+  _type: "system.release";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  state?:
+    | "active"
+    | "archiving"
+    | "unarchiving"
+    | "archived"
+    | "published"
+    | "publishing"
+    | "scheduled"
+    | "scheduling";
+  error?: {
+    message?: string;
+  };
+  publishAt?: string;
+  publishedAt?: string;
+  metadata?: SanityReleaseMetadata;
+  finalDocumentStates?: Array<{
+    id?: string;
+    _key: string;
+  }>;
+  userId?: string;
 };
 
 export type SanityImagePaletteSwatch = {
@@ -471,15 +530,18 @@ export type AllSanitySchemaTypes =
   | LocalizedString
   | SiteSettings
   | SanityImageAssetReference
+  | Sponsor
+  | SanityImageCrop
+  | SanityImageHotspot
   | EventReference
   | AnimalReference
   | Post
   | Event
-  | SanityImageCrop
-  | SanityImageHotspot
   | Slug
   | Update
   | Animal
+  | SanityReleaseMetadata
+  | SystemRelease
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
@@ -494,7 +556,7 @@ export type AllSanitySchemaTypes =
 // Query: *[_type == "animal" && defined(slug.current)] | order(arrivalDate desc) {    _id,    "slug": slug.current,    name,    species,    status,    gender,    estimatedBirthDate,    size,    traits,    goodWith,    health,    location,    videos,    specialNeeds,    behaviours,    featured,    arrivalDate,    adoptedDate,    "adoptedMessage": select(      $locale == "en" => coalesce(adoptedMessage.en, adoptedMessage.lb),      $locale == "fr" => coalesce(adoptedMessage.fr, adoptedMessage.lb),      $locale == "de" => coalesce(adoptedMessage.de, adoptedMessage.lb),      adoptedMessage.lb    ),    "adoptedPhotos": adoptedPhotos[defined(asset)]{      alt,      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hotspot": hotspot{x, y}    },    "description": select(      $locale == "en" => coalesce(description.en, description.lb),      $locale == "fr" => coalesce(description.fr, description.lb),      $locale == "de" => coalesce(description.de, description.lb),      description.lb    ),    "adoptionNote": select(      $locale == "en" => coalesce(adoptionNote.en, adoptionNote.lb),      $locale == "fr" => coalesce(adoptionNote.fr, adoptionNote.lb),      $locale == "de" => coalesce(adoptionNote.de, adoptionNote.lb),      adoptionNote.lb    ),    "specialNeedsNote": select(      $locale == "en" => coalesce(specialNeedsNote.en, specialNeedsNote.lb),      $locale == "fr" => coalesce(specialNeedsNote.fr, specialNeedsNote.lb),      $locale == "de" => coalesce(specialNeedsNote.de, specialNeedsNote.lb),      specialNeedsNote.lb    ),    "gallery": gallery[defined(asset)]{      alt,      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hotspot": hotspot{x, y}    }  }
 export type ANIMALS_QUERY_RESULT = Array<{
   _id: string;
-  slug: string | null;
+  slug: string;
   name: string | null;
   species: "cat" | "dog" | null;
   status: "adopted" | "available" | "pending" | null;
@@ -593,11 +655,24 @@ export type SITE_SETTINGS_QUERY_RESULT =
   | null;
 
 // Source: ../hope4rosiorii/lib/sanity/queries.ts
+// Variable: SPONSORS_QUERY
+// Query: *[_type == "sponsor" && defined(name)]    | order(coalesce(featured, false) desc, lower(name) asc) {    _id,    name,    url,    supportTypes,    since,    "description": select(      $locale == "en" => coalesce(description.en, description.lb),      $locale == "fr" => coalesce(description.fr, description.lb),      $locale == "de" => coalesce(description.de, description.lb),      description.lb    ),    "logoUrl": logo.asset->url  }
+export type SPONSORS_QUERY_RESULT = Array<{
+  _id: string;
+  name: string;
+  url: string | null;
+  supportTypes: Array<string> | null;
+  since: string | null;
+  description: string | null;
+  logoUrl: string | null;
+}>;
+
+// Source: ../hope4rosiorii/lib/sanity/queries.ts
 // Variable: POSTS_QUERY
 // Query: *[_type == "post" && defined(slug.current)] | order(publishedAt desc) {    _id,    "slug": slug.current,    publishedAt,    "title": select(      $locale == "en" => coalesce(title.en, title.lb),      $locale == "fr" => coalesce(title.fr, title.lb),      $locale == "de" => coalesce(title.de, title.lb),      title.lb    ),    "body": select(      $locale == "en" => coalesce(body.en, body.lb),      $locale == "fr" => coalesce(body.fr, body.lb),      $locale == "de" => coalesce(body.de, body.lb),      body.lb    ),    "coverImage": coverImage{      alt,      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hotspot": hotspot{x, y}    },    "relatedEvent": relatedEvent->{      "slug": slug.current,      startDate,      "title": select(        $locale == "en" => coalesce(title.en, title.lb),        $locale == "fr" => coalesce(title.fr, title.lb),        $locale == "de" => coalesce(title.de, title.lb),        title.lb      )    },    "relatedAnimals": relatedAnimals[]->{      "slug": slug.current,      name    }  }
 export type POSTS_QUERY_RESULT = Array<{
   _id: string;
-  slug: string | null;
+  slug: string;
   publishedAt: string | null;
   title: string | null;
   body: Array<{
@@ -644,8 +719,8 @@ export type POSTS_QUERY_RESULT = Array<{
 // Query: *[_type == "event" && defined(slug.current) && defined(startDate)] | order(startDate asc) {    _id,    "slug": slug.current,    startDate,    endDate,    allDay,    cancelled,    location{name, address, mapUrl},    externalUrl,    "title": select(      $locale == "en" => coalesce(title.en, title.lb),      $locale == "fr" => coalesce(title.fr, title.lb),      $locale == "de" => coalesce(title.de, title.lb),      title.lb    ),    "body": select(      $locale == "en" => coalesce(body.en, body.lb),      $locale == "fr" => coalesce(body.fr, body.lb),      $locale == "de" => coalesce(body.de, body.lb),      body.lb    ),    "coverImage": coverImage{      alt,      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hotspot": hotspot{x, y}    }  }
 export type EVENTS_QUERY_RESULT = Array<{
   _id: string;
-  slug: string | null;
-  startDate: string | null;
+  slug: string;
+  startDate: string;
   endDate: string | null;
   allDay: boolean | null;
   cancelled: boolean | null;

@@ -103,6 +103,25 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
   }
 `);
 
+// Sponsors thanked on the donate page: featured ones first, then by name.
+export const SPONSORS_QUERY = defineQuery(`
+  *[_type == "sponsor" && defined(name)]
+    | order(coalesce(featured, false) desc, lower(name) asc) {
+    _id,
+    name,
+    url,
+    supportTypes,
+    since,
+    "description": select(
+      $locale == "en" => coalesce(description.en, description.lb),
+      $locale == "fr" => coalesce(description.fr, description.lb),
+      $locale == "de" => coalesce(description.de, description.lb),
+      description.lb
+    ),
+    "logoUrl": logo.asset->url
+  }
+`);
+
 // News posts, newest first. `body` is Portable Text, resolved to one language
 // like the other localized fields.
 export const POSTS_QUERY = defineQuery(`

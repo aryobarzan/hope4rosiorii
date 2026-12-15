@@ -542,6 +542,21 @@
     },
     "heading": "Hilf einem Hund auf die Reise",
     "description": "Wir haben kein bezahltes Personal. Spenden zahlen Tierarzt, Futter, Transportboxen und den Sprit für die lange Fahrt aus Rumänien. Und wir zeigen dir immer, wohin das Geld geflossen ist.",
+    "sponsors": {
+      "heading": "Unsere Sponsoren",
+      "intro": "Diese Unternehmen und Organisationen unterstützen unsere Arbeit.",
+      "since": "Unterstützt uns seit {year}",
+      "become": "Sponsor werden",
+      "supportLabel": "Art der Unterstützung",
+      "supportTypes": {
+        "food": "Futter",
+        "vetCare": "Tierärztliche Versorgung",
+        "transport": "Transport",
+        "supplies": "Material",
+        "financial": "Finanzielle Unterstützung",
+        "other": "Sonstige Unterstützung"
+      }
+    },
     "updates": {
       "eyebrow": "wohin dein Geld geflossen ist",
       "heading": "Neuigkeiten aus dem Team",
