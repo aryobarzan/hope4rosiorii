@@ -92,8 +92,10 @@ export default async function PostPage({
             <SanityImage
               src={post.coverImage.url}
               alt={post.coverImage.alt ?? ""}
-              sizes="384px"
+              sizes="(min-width: 640px) 384px, 256px"
               hotspot={post.coverImage.hotspot}
+              // Above the fold and the page's main image, so not lazy.
+              eager
             />
           ) : (
             <PawPrint aria-hidden="true" className="size-1/3 text-brand" />

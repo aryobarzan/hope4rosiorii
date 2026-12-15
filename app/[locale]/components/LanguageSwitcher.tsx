@@ -83,7 +83,8 @@ export default function LanguageSwitcher() {
             setOpen(false);
             // For choosing the current language: the link disappears but the
             // page stays, so keep the keyboard user's place. Another language
-            // replaces the whole page, and focus starts at the top again.
+            // replaces the whole page, this button included; the next Tab then
+            // goes to the first link or field in the page content.
             button.current?.focus();
           }}
         />

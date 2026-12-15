@@ -15,7 +15,17 @@ const MAX_TRAITS_ON_CARD = 2;
 // works in server and client components alike, so the dogs page (client
 // filters) and the home page (server) can both render it. Render it inside a
 // <ul> (the root is an <li>).
-export default function AnimalCard({ animal }: { animal: Animal }) {
+//
+// `eager` is for the first card of a list at the top of a page: its photo is
+// the page's main image, so it should not load lazily. Only that one, or the
+// photos compete with each other (see SanityImage).
+export default function AnimalCard({
+  animal,
+  eager = false,
+}: {
+  animal: Animal;
+  eager?: boolean;
+}) {
   const t = useTranslations("DogsPage");
   const tAnimal = useTranslations("Animal");
   const tAge = useTranslations("Age");
@@ -52,8 +62,10 @@ export default function AnimalCard({ animal }: { animal: Animal }) {
             <SanityImage
               src={photo.url}
               alt={photo.alt ?? ""}
-              sizes="(min-width: 640px) 288px, 90vw"
+              // 288px is the frame's max-w-72
+              sizes="min(90vw, 288px)"
               hotspot={photo.hotspot}
+              eager={eager}
             />
           </Link>
         )}

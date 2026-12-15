@@ -313,8 +313,12 @@ export function AnimalList({
             <p>{hasActiveFilters(filters) ? t("noMatch") : t("empty")}</p>
           )}
           <ul className="dog-grid">
-            {visible.map((animal) => (
-              <AnimalCard key={animal._id} animal={animal} />
+            {visible.map((animal, index) => (
+              <AnimalCard
+                key={animal._id}
+                animal={animal}
+                eager={index === 0}
+              />
             ))}
           </ul>
         </div>

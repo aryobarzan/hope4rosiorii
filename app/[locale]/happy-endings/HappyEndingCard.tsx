@@ -39,7 +39,8 @@ export default function HappyEndingCard({ animal }: { animal: Animal }) {
               src={photo.url}
               // Without alt text the photo is decoration: the name is above it
               alt={photo.alt ?? ""}
-              sizes="(min-width: 640px) 288px, 90vw"
+              // 288px is the frame's max-w-72
+              sizes="min(90vw, 288px)"
               hotspot={photo.hotspot}
             />
           </Link>
