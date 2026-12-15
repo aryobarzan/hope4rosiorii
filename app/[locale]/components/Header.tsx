@@ -65,7 +65,21 @@ export default function Header() {
     // overrides the 64rem of `.page-container`, to give the longer
     // Luxembourgish labels room. `relative` is already implied by `sticky`, so
     // the mobile menu panel can be positioned against the header.
-    <header className="sticky top-0 z-50 border-b-2 border-pale bg-page">
+    <header
+      className="sticky top-0 z-50 border-b-2 border-pale bg-page"
+      // Tabbing on into the page closes the menu: the open panel would cover
+      // the element that has the focus (WCAG 2.4.11). `relatedTarget` is null
+      // when nothing else takes the focus (a tap on plain text, another
+      // window), and then the menu stays as it is.
+      onBlur={(event) => {
+        if (
+          event.relatedTarget &&
+          !event.currentTarget.contains(event.relatedTarget)
+        ) {
+          close();
+        }
+      }}
+    >
       <div className="page-container flex max-w-7xl items-center gap-2 py-2 xl:gap-6">
         <Link
           href="/"

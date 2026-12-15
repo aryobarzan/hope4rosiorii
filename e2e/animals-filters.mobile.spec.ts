@@ -39,6 +39,10 @@ test("choosing an option in the sheet updates the address and the button", async
   await expect(page).toHaveURL(/\/en\/animals\?size=small$/);
   // The sheet stays open, so more than one filter can be set in a row
   await expect(sheet(page)).toBeVisible();
+  // Announced inside the sheet: the page behind it is inert
+  await expect(sheet(page).getByRole("status")).toHaveText(
+    new RegExp(`animals? found: .*${filter.size.small}`),
+  );
 
   await sheet(page).getByRole("button", { name: /^Show/ }).click();
   await expect(sheet(page)).toBeHidden();

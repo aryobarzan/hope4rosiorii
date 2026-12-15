@@ -501,6 +501,7 @@
       "open": "Filteren",
       "openCount": "Filteren ({count})",
       "show": "{count, plural, one {# Déier} other {# Déieren}} weisen",
+      "status": "{count, plural, =0 {Keng Déiere fonnt} one {# Déier fonnt} other {# Déiere fonnt}}: {filters}",
       "close": "Filteren zoumaachen",
       "clearAll": "Alles zerécksetzen",
       "remove": "Filter ewechhuelen: {name}",

@@ -501,6 +501,7 @@
       "open": "Filter",
       "openCount": "Filter ({count})",
       "show": "{count, plural, one {# Tier anzeigen} other {# Tiere anzeigen}}",
+      "status": "{count, plural, =0 {Keine Tiere gefunden} one {# Tier gefunden} other {# Tiere gefunden}}: {filters}",
       "close": "Filter schließen",
       "clearAll": "Alle zurücksetzen",
       "remove": "Filter entfernen: {name}",

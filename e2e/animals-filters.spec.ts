@@ -31,6 +31,20 @@ test.describe("animal filters (large screens: sidebar of links)", () => {
     ).not.toHaveAttribute("aria-current", "true");
   });
 
+  test("the result is announced to screen readers", async ({ page }) => {
+    await page.goto("/en/animals");
+    const status = page.getByRole("main").getByRole("status");
+
+    await sizeRow(page).getByRole("link", { name: filter.size.small, exact: true }).click();
+
+    await expect(status).toContainText(`${filter.sizeLabel}: ${filter.size.small}`);
+    // "No animals found" or "3 animals found", in agreement with the list
+    const count = await cards(page).count();
+    await expect(status).toHaveText(
+      count === 0 ? /^No animals found/ : new RegExp(`^${count} animals? found`),
+    );
+  });
+
   test("size and age combine, and 'All' takes one back off", async ({ page }) => {
     await page.goto("/en/animals");
 

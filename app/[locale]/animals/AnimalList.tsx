@@ -115,7 +115,7 @@ function FilterOptions({
           >
             <span
               aria-hidden="true"
-              className={`size-4 shrink-0 rounded-full border-2 border-button ${selected ? "bg-button shadow-[inset_0_0_0_2px_white]" : ""}`}
+              className={`size-4 shrink-0 rounded-full border-2 border-button ${selected ? "bg-button shadow-[inset_0_0_0_2px_white] forced-colors:bg-[Highlight]" : ""}`}
             />
             <span className={selected ? "font-bold" : undefined}>{text}</span>
           </Link>
@@ -237,13 +237,25 @@ export function AnimalList({
     });
   }
 
+  // For screen readers: what the list shows now, e.g. "3 animals found: Dogs,
+  // Size: Small". Naming the filters makes the text change, and so be
+  // announced, even when the number stays the same.
+  const status = t("filter.status", {
+    count: visible.length,
+    filters: [t(`filter.${filters.species}`), ...chips.map((chip) => chip.text)].join(", "),
+  });
+
   return (
     <div className="section-stack">
       {(hasBothSpecies || hasPanel) && (
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           {hasBothSpecies && <SpeciesPills filters={filters} />}
           {hasPanel && (
-            <FilterSheet activeCount={chips.length} resultCount={visible.length}>
+            <FilterSheet
+              activeCount={chips.length}
+              resultCount={visible.length}
+              status={status}
+            >
               {options}
             </FilterSheet>
           )}
@@ -268,6 +280,9 @@ export function AnimalList({
           </aside>
         )}
         <div className="section-stack">
+          <p role="status" className="sr-only">
+            {status}
+          </p>
           {chips.length > 0 && (
             <ul
               aria-label={t("filter.active")}

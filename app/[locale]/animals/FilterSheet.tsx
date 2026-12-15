@@ -11,10 +11,13 @@ import { useTranslations } from "next-intl";
 export default function FilterSheet({
   activeCount,
   resultCount,
+  status,
   children,
 }: {
   activeCount: number;
   resultCount: number;
+  /** Announced to screen readers when it changes */
+  status: string;
   children: React.ReactNode;
 }) {
   const t = useTranslations("DogsPage.filter");
@@ -62,6 +65,11 @@ export default function FilterSheet({
             </button>
           </div>
           <div className="flex flex-col gap-4 overflow-y-auto">{children}</div>
+          {/* The list has the same status line, but while this dialog is open
+              the page behind it is inert and would not be announced */}
+          <p role="status" className="sr-only">
+            {status}
+          </p>
           <button
             type="button"
             onClick={() => dialog.current?.close()}

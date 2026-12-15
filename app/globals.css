@@ -14,6 +14,12 @@
   --color-pale: #f1cbda;
   --color-blush: #f8d3e3;
   --color-plum: #3a2a35; /* footer */
+
+  /* The size of nearly every page and section heading. 3rem as in Tailwind,
+     but smaller on screens under about 420px: long German words such as
+     "Adoptionsanfrage" are wider than a small phone at 3rem and made the page
+     scroll sideways. The rem parts keep it growing with the browser's zoom. */
+  --text-5xl: clamp(2.25rem, 0.25rem + 10.5vw, 3rem);
 }
 
 /* `inline` because these point at variables that next/font sets on <html> */
@@ -45,6 +51,21 @@ body {
    The name matters: `@import "tailwindcss"` declares the order
    `theme, base, components, utilities` (later wins). A layer with any other
    name is appended after `utilities` and would beat it again. */
+/* The look of a selected item in Windows high contrast; use it as
+   `forced-colors:forced-selected`. `forced-color-adjust: none` is needed
+   because the browser otherwise paints a box in the page colour behind the
+   text, which hides HighlightText. It also turns off the automatic colours, so
+   everything here must be a system colour, the focus outline included. */
+@utility forced-selected {
+  forced-color-adjust: none;
+  background-color: Highlight;
+  color: HighlightText;
+  border-color: Highlight;
+  outline-color: CanvasText;
+  /* The ring of the current page's button would look like a focus outline */
+  box-shadow: none;
+}
+
 @layer components {
   /* Constrains content to a readable width and centres it. Sections that need a
    full-bleed background put the colour on an outer element and this class on
@@ -232,6 +253,21 @@ body {
 
   .filled-button[aria-current="page"]:active {
     background-color: color-mix(in srgb, var(--color-ink), white 30%);
+  }
+
+  /* Windows high contrast (forced colours): the browser drops our background
+     colours, so a filled button needs a border to look like a button, and the
+     selected one needs the system's own highlight colours. */
+  @media (forced-colors: active) {
+    .filled-button {
+      border: 1.5px solid;
+    }
+
+    .filled-button[aria-current],
+    .filled-button[aria-current]:hover,
+    .filled-button[aria-current]:active {
+      @apply forced-selected;
+    }
   }
 
   .filled-button:disabled {

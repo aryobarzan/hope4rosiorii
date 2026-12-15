@@ -268,7 +268,7 @@ export default function ContactForm({ dogName }: { dogName?: string }) {
       {/* Not disabled while the form is incomplete: a dead button gives no hint
           what is missing. Submitting shows the errors instead, and
           react-hook-form focuses the first invalid field. */}
-      <div className="flex flex-row items-center gap-2">
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-2">
         <button
           type="submit"
           disabled={isSubmitting}

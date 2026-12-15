@@ -29,9 +29,12 @@ function parseAmount(raw: string): number | null {
 
 // Pill-shaped choice built on a visually hidden radio: the label is the visible
 // control, and `has-checked` / `has-focus-visible` style it from the input state.
+// The selected one is filled with ink, as a pale fill alone is too close to white
+// to see (WCAG 1.4.11 asks for 3:1). `forced-colors` is Windows high contrast,
+// where only the system's own colours are kept.
 const choiceClass =
   "flex min-h-11 cursor-pointer items-center justify-center rounded-2xl border-2 border-ink px-4 text-ink " +
-  "transition-colors has-checked:bg-pale not-has-checked:hover:bg-blush has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink";
+  "transition-colors has-checked:bg-ink has-checked:text-white forced-colors:has-checked:forced-selected not-has-checked:hover:bg-blush has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink";
 
 export default function DonationPicker() {
   const t = useTranslations("DonatePage.picker");
@@ -81,7 +84,7 @@ export default function DonationPicker() {
           {(["once", "monthly"] as const).map((value) => (
             <label
               key={value}
-              className="flex min-h-11 cursor-pointer items-center rounded-full px-6 font-bold text-ink transition-colors has-checked:bg-ink has-checked:text-white not-has-checked:hover:bg-pale has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+              className="flex min-h-11 cursor-pointer items-center rounded-full px-6 font-bold text-ink transition-colors has-checked:bg-ink has-checked:text-white forced-colors:has-checked:forced-selected not-has-checked:hover:bg-pale has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
             >
               <input
                 type="radio"
