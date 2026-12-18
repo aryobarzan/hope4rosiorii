@@ -7,22 +7,24 @@ import { getSiteSettings } from "@/lib/site-settings";
 const linkClass =
   "rounded underline underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white font-bold";
 
-const links = [
+const exploreLinks = [
   { href: "/animals", key: "ourDogs", ns: "Footer" },
   { href: "/happy-endings", key: "happyEndings", ns: "Footer" },
   { href: "/adopt", key: "adopt", ns: "Nav" },
   { href: "/events", key: "events", ns: "Nav" },
   { href: "/news", key: "news", ns: "Nav" },
-  { href: "/about", key: "about", ns: "Nav" },
-  { href: "/contact", key: "contact", ns: "Nav" },
-  { href: "/donate", key: "donate", ns: "Nav" },
+] as const;
+
+const moreLinks = [
+  { href: "/about", key: "about" },
+  { href: "/contact", key: "contact" },
+  { href: "/donate", key: "donate" },
 ] as const;
 
 export default async function Footer() {
   const t = await getTranslations("Footer");
   const tNav = await getTranslations("Nav");
-  const { contactEmail, facebookUrl, instagramUrl, tiktokUrl } =
-    await getSiteSettings();
+  const { facebookUrl, instagramUrl, tiktokUrl } = await getSiteSettings();
   const socials = [
     { platform: "Facebook", href: facebookUrl, Icon: SiFacebook },
     { platform: "Instagram", href: instagramUrl, Icon: SiInstagram },
@@ -69,24 +71,28 @@ export default async function Footer() {
         </div>
         <nav
           aria-label={t("navLabel")}
-          className="flex flex-col gap-1 md:ml-auto"
+          className="flex flex-wrap gap-x-16 gap-y-8 md:ml-auto"
         >
-          <h2 className="font-bold text-white">{t("explore")}</h2>
-          {links.map(({ href, key, ns }) => (
-            <Link key={href} href={href} className={linkClass}>
-              {ns === "Footer" ? t(key) : tNav(key)}
+          <div className="flex flex-col gap-1">
+            <h2 className="font-bold text-white">{t("explore")}</h2>
+            {exploreLinks.map(({ href, key, ns }) => (
+              <Link key={href} href={href} className={linkClass}>
+                {ns === "Footer" ? t(key) : tNav(key)}
+              </Link>
+            ))}
+          </div>
+          <div className="flex flex-col gap-1">
+            <h2 className="font-bold text-white">{t("sayHello")}</h2>
+            {moreLinks.map(({ href, key }) => (
+              <Link key={href} href={href} className={linkClass}>
+                {tNav(key)}
+              </Link>
+            ))}
+            <Link href="/privacy-policy" className={linkClass}>
+              {t("privacy")}
             </Link>
-          ))}
+          </div>
         </nav>
-        <div className="flex flex-col gap-1">
-          <h2 className="font-bold text-white">{t("sayHello")}</h2>
-          <a href={`mailto:${contactEmail}`} className={linkClass}>
-            {contactEmail}
-          </a>
-          <Link href="/privacy-policy" className={linkClass}>
-            {t("privacy")}
-          </Link>
-        </div>
       </div>
     </footer>
   );
