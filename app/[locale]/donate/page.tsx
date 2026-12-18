@@ -126,23 +126,25 @@ export default async function Donate() {
           </div>
         </div>
       </section>
-      <section className="w-full bg-pale">
-        <div className="page-container page-section section-stack">
-          <div className="flex flex-col gap-1">
-            <p className="text-lg font-bold text-link">
-              {t("updates.eyebrow")}
-            </p>
-            <h2 className="font-heading text-5xl">{t("updates.heading")}</h2>
+      {updates.length > 0 && (
+        <section className="w-full bg-pale">
+          <div className="page-container page-section section-stack">
+            <div className="flex flex-col gap-1">
+              <p className="text-lg font-bold text-link">
+                {t("updates.eyebrow")}
+              </p>
+              <h2 className="font-heading text-5xl">{t("updates.heading")}</h2>
+            </div>
+            {/* A list, so assistive tech announces "list of N items"; gap-4 spaces
+                the cards. */}
+            <ul className="flex flex-col gap-4">
+              {updates.map((update) => (
+                <UpdateRow key={update._id} update={update} />
+              ))}
+            </ul>
           </div>
-          {/* A list, so assistive tech announces "list of N items"; gap-4 spaces
-              the cards. */}
-          <ul className="flex flex-col gap-4">
-            {updates.map((update) => (
-              <UpdateRow key={update._id} update={update} />
-            ))}
-          </ul>
-        </div>
-      </section>
+        </section>
+      )}
       <SponsorsSection />
     </div>
   );
