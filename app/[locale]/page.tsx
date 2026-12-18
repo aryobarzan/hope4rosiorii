@@ -15,7 +15,6 @@ import RecentUpdates from "./components/RecentUpdates";
 import SectionHeading from "./components/SectionHeading";
 import {
   UserGroup,
-  HandCoins,
   PawPrint,
   Rose,
   LineDotLeftHorizontal,
@@ -165,31 +164,17 @@ export default function Home() {
           </Link>
         </div>
       </section>
-      {/* Next event and latest news. Each renders its own <section> and
-          nothing at all when it has no content. */}
+      {/* Next event, latest news and donation updates. Each renders its own
+          <section> and nothing at all when it has no content. */}
       <Suspense fallback={<NextEventSkeleton />}>
         <NextEventSection />
       </Suspense>
       <Suspense>
         <LatestNewsSection />
       </Suspense>
-      {/* Featured donation updates. */}
-      <section className="page-container page-section tight-section flex flex-col gap-8 md:flex-row">
-        <div className="section-stack w-full">
-          <SectionHeading heading={t("donations.heading")} />
-          <Suspense>
-            <RecentUpdates />
-          </Suspense>
-          <Link
-            href={{ pathname: `/donate` }}
-            className="filled-button font-bold self-start"
-          >
-            {<HandCoins aria-hidden="true" className="size-5" />}
-
-            {t("donations.donate")}
-          </Link>
-        </div>
-      </section>
+      <Suspense>
+        <RecentUpdates />
+      </Suspense>
     </div>
   );
 }
