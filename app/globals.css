@@ -88,8 +88,8 @@ body {
    an inner one. */
   .page-container {
     width: 100%;
-    /* equals 1024px for a font size of 16px */
-    max-width: 64rem;
+    /* equals 1280px (Tailwind's max-w-7xl) for a font size of 16px */
+    max-width: 80rem;
     /* with a capped width, auto margins on the left and right lead to equal spacing,
   i.e., content is centered horizontally. */
     margin-inline: auto;

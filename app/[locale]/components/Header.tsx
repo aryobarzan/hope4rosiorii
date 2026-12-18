@@ -61,9 +61,8 @@ export default function Header() {
   return (
     // Sticky needs an opaque background, or the page scrolls visibly behind it.
     // The bar is full width; the inner container keeps the content aligned
-    // with the pages, except that it is wider on purpose: `max-w-7xl` (80rem)
-    // overrides the 64rem of `.page-container`, to give the longer
-    // Luxembourgish labels room. `relative` is already implied by `sticky`, so
+    // with the pages (`80rem` via `.page-container`, which gives the longer
+    // Luxembourgish labels room). `relative` is already implied by `sticky`, so
     // the mobile menu panel can be positioned against the header.
     <header
       className="sticky top-0 z-50 border-b-2 border-pale bg-page"
@@ -80,7 +79,7 @@ export default function Header() {
         }
       }}
     >
-      <div className="page-container flex max-w-7xl items-center gap-2 py-2 xl:gap-6">
+      <div className="page-container flex items-center gap-2 py-2 xl:gap-6">
         <Link
           href="/"
           // WCAG 2.5.3 (Label in Name): the accessible name must contain the
