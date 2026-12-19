@@ -535,7 +535,8 @@
     "card": {
       "adoptMe": "Adopt me!",
       "adopted": "Adopted!",
-      "learnMore": "Read about {name}",
+      "learnMore": "Learn more",
+      "learnMoreContext": "about {name}",
       "specialNeeds": "Special needs"
     },
     "help": {

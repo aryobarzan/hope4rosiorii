@@ -215,6 +215,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
     gap: 0.25rem;
     user-select: none;
   }

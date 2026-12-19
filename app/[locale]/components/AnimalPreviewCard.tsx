@@ -89,16 +89,24 @@ export default function AnimalPreviewCard({
       <div className="mt-auto flex w-full flex-col gap-1">
         <Link
           href={{ pathname: `/animals/${animal.slug}` }}
-          className="filled-button font-bold"
+          className="filled-button px-4 font-bold"
         >
           {animal.species === "dog" ? (
-            <Dog aria-hidden="true" className="size-5" />
+            <Dog aria-hidden="true" className="size-5 shrink-0" />
           ) : animal.species === "cat" ? (
-            <Cat aria-hidden="true" className="size-5" />
+            <Cat aria-hidden="true" className="size-5 shrink-0" />
           ) : (
-            <PawPrint aria-hidden="true" className="size-5" />
+            <PawPrint aria-hidden="true" className="size-5 shrink-0" />
           )}
-          {t("card.learnMore", { name: animal.name ?? "" })}
+          <span>
+            {t("card.learnMore")}
+            {animal.name && (
+              <span className="sr-only">
+                {" "}
+                {t("card.learnMoreContext", { name: animal.name })}
+              </span>
+            )}
+          </span>
         </Link>
       </div>
     </article>

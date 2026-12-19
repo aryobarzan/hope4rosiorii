@@ -476,7 +476,8 @@
     "card": {
       "adoptMe": "Adoptéier mech!",
       "adopted": "Adoptéiert!",
-      "learnMore": "Liest iwwer {name}",
+      "learnMore": "Méi gewuer ginn",
+      "learnMoreContext": "iwwer {name}",
       "specialNeeds": "Besonnesch Bedierfnesser"
     },
     "help": {

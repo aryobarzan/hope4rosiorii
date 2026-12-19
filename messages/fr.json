@@ -476,7 +476,8 @@
     "card": {
       "adoptMe": "Adopte-moi !",
       "adopted": "Adopté !",
-      "learnMore": "En savoir plus sur {name}",
+      "learnMore": "En savoir plus",
+      "learnMoreContext": "sur {name}",
       "specialNeeds": "Besoins particuliers"
     },
     "help": {
