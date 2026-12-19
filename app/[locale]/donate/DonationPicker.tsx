@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { CircleAlert } from "lucide-react";
+import { Check, CircleAlert, HandCoins, Repeat } from "lucide-react";
 
 type Frequency = "once" | "monthly";
 
@@ -27,14 +27,41 @@ function parseAmount(raw: string): number | null {
   return amount >= minAmount ? amount : null;
 }
 
-// Pill-shaped choice built on a visually hidden radio: the label is the visible
-// control, and `has-checked` / `has-focus-visible` style it from the input state.
-// The selected one is filled with ink, as a pale fill alone is too close to white
-// to see (WCAG 1.4.11 asks for 3:1). `forced-colors` is Windows high contrast,
-// where only the system's own colours are kept.
-const choiceClass =
-  "flex min-h-11 cursor-pointer items-center justify-center rounded-2xl border-2 border-ink px-4 text-ink " +
-  "transition-colors has-checked:bg-ink has-checked:text-white forced-colors:has-checked:forced-selected not-has-checked:hover:bg-blush has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink";
+// Material 3 Expressive connected button group base:
+// - Unselected: tonal fill (bg-pale), 2px gap, 8px inner corners (rounded-lg),
+//   outer corners set to half the button height (22px for 44px frequency
+//   buttons, 28px for 56px preset buttons).
+// - Selected: bg-ink pill with the half-height radius on every corner.
+// Use explicit pixel radii rather than rounded-full: Tailwind v4 compiles
+// rounded-full to ~3.4e38px, which makes CSS corner-radius scaling crush
+// adjacent 8px corners to 0px and breaks smooth border-radius transitions.
+// Hover darkens slightly with color-mix (same pattern as .filled-button).
+// forced-colors restores a border since system themes drop tonal backgrounds.
+const connectedChoiceBase =
+  "flex cursor-pointer items-center justify-center bg-pale text-center font-bold text-ink select-none " +
+  "transition-colors duration-200 motion-safe:transition-[color,background-color,border-color,border-radius] " +
+  "has-checked:bg-ink has-checked:text-white " +
+  "not-has-checked:hover:bg-[color-mix(in_srgb,var(--color-pale),var(--color-ink)_8%)] " +
+  "not-has-checked:active:bg-[color-mix(in_srgb,var(--color-pale),var(--color-ink)_16%)] " +
+  "has-checked:active:bg-[color-mix(in_srgb,var(--color-ink),white_20%)] " +
+  "forced-colors:border-2 forced-colors:border-[ButtonText] forced-colors:has-checked:forced-selected " +
+  "has-focus-visible:relative has-focus-visible:z-10 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink";
+
+const frequencyChoiceClass = `${connectedChoiceBase} min-h-11 gap-1.5 px-4 sm:px-6`;
+const frequencyCornerClasses = [
+  "rounded-l-[22px] rounded-r-lg",
+  "rounded-l-lg rounded-r-[22px]",
+] as const;
+
+// On mobile the preset group wraps to 2x2, so each item rounds only its outer
+// corner; from `sm` up it sits in one row (left, middle, middle, right).
+const choiceClass = `${connectedChoiceBase} min-h-14 gap-1.5 px-3 text-xl`;
+const presetCornerClasses = [
+  "rounded-tl-[28px] rounded-tr-lg rounded-bl-lg rounded-br-lg sm:rounded-l-[28px] sm:rounded-r-lg",
+  "rounded-tl-lg rounded-tr-[28px] rounded-bl-lg rounded-br-lg sm:rounded-lg",
+  "rounded-tl-lg rounded-tr-lg rounded-bl-[28px] rounded-br-lg sm:rounded-lg",
+  "rounded-tl-lg rounded-tr-lg rounded-bl-lg rounded-br-[28px] sm:rounded-l-lg sm:rounded-r-[28px]",
+] as const;
 
 export default function DonationPicker() {
   const t = useTranslations("DonatePage.picker");
@@ -80,23 +107,31 @@ export default function DonationPicker() {
 
       <fieldset>
         <legend className="sr-only">{t("frequencyLabel")}</legend>
-        <div className="inline-flex gap-1 rounded-full border-2 border-ink p-1">
-          {(["once", "monthly"] as const).map((value) => (
-            <label
-              key={value}
-              className="flex min-h-11 cursor-pointer items-center rounded-full px-6 font-bold text-ink transition-colors has-checked:bg-ink has-checked:text-white forced-colors:has-checked:forced-selected not-has-checked:hover:bg-pale has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
-            >
-              <input
-                type="radio"
-                name={`${id}-frequency`}
-                value={value}
-                checked={frequency === value}
-                onChange={() => setFrequency(value)}
-                className="sr-only"
-              />
-              {t(value)}
-            </label>
-          ))}
+        <div className="inline-grid max-w-full auto-cols-fr grid-flow-col gap-0.5">
+          {(["once", "monthly"] as const).map((value, index) => {
+            const isSelected = frequency === value;
+            return (
+              <label
+                key={value}
+                className={`${frequencyChoiceClass} ${isSelected ? "rounded-[22px]" : frequencyCornerClasses[index]}`}
+              >
+                <input
+                  type="radio"
+                  name={`${id}-frequency`}
+                  value={value}
+                  checked={isSelected}
+                  onChange={() => setFrequency(value)}
+                  className="sr-only"
+                />
+                {value === "once" ? (
+                  <HandCoins aria-hidden="true" className="size-5 shrink-0" />
+                ) : (
+                  <Repeat aria-hidden="true" className="size-5 shrink-0" />
+                )}
+                <span>{t(value)}</span>
+              </label>
+            );
+          })}
         </div>
         {hostedButtonIds[frequency] === null && (
           <p role="status" className="mt-2 text-sm text-muted">
@@ -107,26 +142,32 @@ export default function DonationPicker() {
 
       <fieldset>
         <legend className="sr-only">{t("presetsLabel")}</legend>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {presets.map((value) => (
-            <label
-              key={value}
-              className={`${choiceClass} min-h-14 text-xl font-bold`}
-            >
-              <input
-                type="radio"
-                name={`${id}-preset`}
-                value={value}
-                checked={preset === value && custom.trim() === ""}
-                onChange={() => {
-                  setPreset(value);
-                  setCustom("");
-                }}
-                className="sr-only"
-              />
-              {formatAmount(value)}
-            </label>
-          ))}
+        <div className="grid grid-cols-2 gap-0.5 sm:grid-cols-4">
+          {presets.map((value, index) => {
+            const isSelected = preset === value && custom.trim() === "";
+            return (
+              <label
+                key={value}
+                className={`${choiceClass} ${isSelected ? "rounded-[28px]" : (presetCornerClasses[index] ?? "rounded-lg")}`}
+              >
+                <input
+                  type="radio"
+                  name={`${id}-preset`}
+                  value={value}
+                  checked={isSelected}
+                  onChange={() => {
+                    setPreset(value);
+                    setCustom("");
+                  }}
+                  className="sr-only"
+                />
+                {isSelected && (
+                  <Check aria-hidden="true" className="size-5 shrink-0" />
+                )}
+                <span>{formatAmount(value)}</span>
+              </label>
+            );
+          })}
         </div>
       </fieldset>
 
