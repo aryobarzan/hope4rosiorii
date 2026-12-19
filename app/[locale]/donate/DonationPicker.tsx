@@ -74,7 +74,7 @@ export default function DonationPicker() {
       action="https://www.paypal.com/donate"
       method="post"
       target="_top"
-      className="form-box gap-4"
+      className="form-box gap-4 lg:max-w-none lg:flex-1"
     >
       <h2 className="font-heading text-4xl">{t("heading")}</h2>
 
