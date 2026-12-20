@@ -283,10 +283,11 @@ export function AnimalList({
         {/* ViewToggle: Grid / List */}
         <ViewToggle value={view} onChange={setView} className="ms-auto" />
       </div>
+      {/* lg:grid-cols-[16rem_1fr] - 2 columns: 1st column (filters) has fixed width 16rem, 2nd column is the animal list/grid container, which receives the remaining space with 1fr. */}
       <div
         className={
           hasPanel
-            ? "section-stack lg:grid lg:grid-cols-[19rem_1fr] lg:items-start lg:gap-8"
+            ? "section-stack lg:grid lg:grid-cols-[16rem_1fr] lg:items-start lg:gap-8"
             : "section-stack"
         }
       >
