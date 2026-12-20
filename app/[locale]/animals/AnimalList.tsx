@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -21,15 +22,19 @@ import {
   resolveSpecies,
 } from "@/lib/animal-filters";
 import AnimalCard from "../components/AnimalCard";
+import AnimalListItem from "./AnimalListItem";
 import FilterSheet from "./FilterSheet";
 import NeedsFilter from "./NeedsFilter";
+import ViewToggle, { type AnimalView } from "./ViewToggle";
 
 // The filters live in the URL (?species=cat&size=small), so a filtered view can
 // be shared. Reading search params needs <Suspense> with cacheComponents; the
 // page supplies the unfiltered list as the fallback, so the first paint is real
 // content and not an empty shell.
 export function FilteredAnimalList({ animals }: { animals: Animal[] }) {
-  return <AnimalList animals={animals} filters={parseFilters(useSearchParams())} />;
+  return (
+    <AnimalList animals={animals} filters={parseFilters(useSearchParams())} />
+  );
 }
 
 // The filters after choosing `value` in group `name`; the other groups keep
@@ -42,7 +47,12 @@ function withFilter(filters: Filters, name: keyof Filters, value: string) {
     // size, dogs and cats have different age stages, and each has its own
     // needs), so a choice left over from the other species could hide every
     // animal
-    ...(name === "species" && { size: "all", age: "all", gender: "all", needs: [] }),
+    ...(name === "species" && {
+      size: "all",
+      age: "all",
+      gender: "all",
+      needs: [],
+    }),
   } as Filters;
 }
 
@@ -51,7 +61,10 @@ function withFilter(filters: Filters, name: keyof Filters, value: string) {
 function SpeciesPills({ filters }: { filters: Filters }) {
   const t = useTranslations("DogsPage");
   return (
-    <nav aria-label={t("filter.label")} className="flex flex-wrap items-center gap-2">
+    <nav
+      aria-label={t("filter.label")}
+      className="flex flex-wrap items-center gap-2"
+    >
       <span aria-hidden="true" className="font-bold">
         {t("filter.label")}
       </span>
@@ -135,6 +148,7 @@ export function AnimalList({
   const t = useTranslations("DogsPage");
   const tAge = useTranslations("Age");
   const tAnimal = useTranslations("Animal");
+  const [view, setView] = useState<AnimalView>("grid");
   // If the default species (dogs) has no animals but cats do, show the cats
   const filters = resolveSpecies(animals, requested);
 
@@ -201,7 +215,11 @@ export function AnimalList({
   // One removable chip per active filter (and per specific need), so the
   // choices stay visible while the panel is closed. Each knows the address
   // that results from removing it.
-  const chips: { key: string; text: string; href: ReturnType<typeof filtersHref> }[] = [];
+  const chips: {
+    key: string;
+    text: string;
+    href: ReturnType<typeof filtersHref>;
+  }[] = [];
   if (filters.size !== "all") {
     chips.push({
       key: "size",
@@ -242,25 +260,29 @@ export function AnimalList({
   // announced, even when the number stays the same.
   const status = t("filter.status", {
     count: visible.length,
-    filters: [t(`filter.${filters.species}`), ...chips.map((chip) => chip.text)].join(", "),
+    filters: [
+      t(`filter.${filters.species}`),
+      ...chips.map((chip) => chip.text),
+    ].join(", "),
   });
 
   return (
     <div className="section-stack">
-      {(hasBothSpecies || hasPanel) && (
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          {hasBothSpecies && <SpeciesPills filters={filters} />}
-          {hasPanel && (
-            <FilterSheet
-              activeCount={chips.length}
-              resultCount={visible.length}
-              status={status}
-            >
-              {options}
-            </FilterSheet>
-          )}
-        </div>
-      )}
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        {/* SpeciesPills: Dogs / Cats */}
+        {hasBothSpecies && <SpeciesPills filters={filters} />}
+        {hasPanel && (
+          <FilterSheet
+            activeCount={chips.length}
+            resultCount={visible.length}
+            status={status}
+          >
+            {options}
+          </FilterSheet>
+        )}
+        {/* ViewToggle: Grid / List */}
+        <ViewToggle value={view} onChange={setView} className="ms-auto" />
+      </div>
       <div
         className={
           hasPanel
@@ -324,18 +346,27 @@ export function AnimalList({
               </li>
             </ul>
           )}
-          {visible.length === 0 && (
+          {visible.length === 0 ? (
             <p>{hasActiveFilters(filters) ? t("noMatch") : t("empty")}</p>
+          ) : (
+            <ul className={view === "list" ? "dog-list" : "dog-grid"}>
+              {visible.map((animal, index) =>
+                view === "list" ? (
+                  <AnimalListItem
+                    key={animal._id}
+                    animal={animal}
+                    eager={index === 0}
+                  />
+                ) : (
+                  <AnimalCard
+                    key={animal._id}
+                    animal={animal}
+                    eager={index === 0}
+                  />
+                ),
+              )}
+            </ul>
           )}
-          <ul className="dog-grid">
-            {visible.map((animal, index) => (
-              <AnimalCard
-                key={animal._id}
-                animal={animal}
-                eager={index === 0}
-              />
-            ))}
-          </ul>
         </div>
       </div>
     </div>

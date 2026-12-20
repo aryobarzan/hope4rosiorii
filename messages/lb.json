@@ -511,6 +511,11 @@
       "needsAny": "All besonnesch Bedierfnesser",
       "needsNarrow": "Spezifesch Bedierfnesser wielen"
     },
+    "view": {
+      "label": "Usiicht",
+      "grid": "Rasterusiicht",
+      "list": "Lëschtenusiicht"
+    },
     "empty": "Hei sinn nach keng Déieren.",
     "noMatch": "Keng Déieren passen zu dëse Filteren. Probéiert eng aner Kombinatioun."
   },

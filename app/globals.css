@@ -433,6 +433,95 @@ body {
     gap: 1.5rem;
   }
 
+  /* Material 3 Expressive segmented list: 2px gap, 4px inner corners, 16px outer
+     corners (a single item rounds all four to 16px). */
+  .dog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dog-list-item {
+    background-color: var(--color-card);
+    color: var(--color-ink);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    min-height: 4.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .dog-list-item {
+      padding: 1rem 1.25rem;
+    }
+  }
+
+  .dog-list > li:first-child > .dog-list-item {
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+  }
+
+  .dog-list > li:last-child > .dog-list-item {
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+  }
+
+  .dog-list-item-muted {
+    color: var(--color-muted);
+  }
+
+  .dog-list-item[data-adopted="true"] {
+    background-color: var(--color-pale);
+  }
+
+  @media (hover: hover) {
+    a.dog-list-item:hover {
+      background-color: var(--color-pale);
+    }
+
+    a.dog-list-item[data-adopted="true"]:hover {
+      background-color: color-mix(
+        in srgb,
+        var(--color-pale),
+        var(--color-ink) 8%
+      );
+    }
+  }
+
+  a.dog-list-item:active,
+  a.dog-list-item[data-adopted="true"]:active {
+    background-color: var(--color-button);
+    color: white;
+  }
+
+  a.dog-list-item:active .dog-list-item-muted {
+    color: white;
+  }
+
+  a.dog-list-item:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a.dog-list-item {
+      transition:
+        background-color 150ms ease,
+        color 150ms ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .dog-list-item {
+      border: 1px solid CanvasText;
+    }
+  }
+
   /* "Back to the list" link at the top of a detail page (events, news). Text
      uses the link pink; the min height keeps the 44px touch target. Put the
      arrow icon inside it as the first child. */

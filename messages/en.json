@@ -570,6 +570,11 @@
       "needsAny": "Any special need",
       "needsNarrow": "Choose specific needs"
     },
+    "view": {
+      "label": "Layout",
+      "grid": "Grid view",
+      "list": "List view"
+    },
     "empty": "No animals to show here yet.",
     "noMatch": "No animals match these filters. Try another combination."
   },

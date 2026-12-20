@@ -511,6 +511,11 @@
       "needsAny": "Tout besoin particulier",
       "needsNarrow": "Choisir des besoins précis"
     },
+    "view": {
+      "label": "Affichage",
+      "grid": "Vue en grille",
+      "list": "Vue en liste"
+    },
     "empty": "Aucun animal à afficher pour le moment.",
     "noMatch": "Aucun animal ne correspond à ces filtres. Essayez une autre combinaison."
   },

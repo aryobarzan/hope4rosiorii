@@ -511,6 +511,11 @@
       "needsAny": "Beliebiges besonderes Bedürfnis",
       "needsNarrow": "Bestimmte Bedürfnisse wählen"
     },
+    "view": {
+      "label": "Ansicht",
+      "grid": "Rasteransicht",
+      "list": "Listenansicht"
+    },
     "empty": "Hier gibt es noch keine Tiere.",
     "noMatch": "Keine Tiere passen zu diesen Filtern. Versuchen Sie eine andere Kombination."
   },
