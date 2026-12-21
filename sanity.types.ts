@@ -739,6 +739,32 @@ export type POSTS_QUERY_RESULT = Array<{
 }>;
 
 // Source: ../hope4rosiorii/lib/sanity/queries.ts
+// Variable: FUNDRAISERS_QUERY
+// Query: *[_type == "fundraiser" && status == "active" && defined(url)]    | order(coalesce(featured, false) desc, _createdAt desc) {    _id,    url,    goalAmount,    featured,    "title": select(      $locale == "en" => coalesce(title.en, title.lb),      $locale == "fr" => coalesce(title.fr, title.lb),      $locale == "de" => coalesce(title.de, title.lb),      title.lb    ),    "description": select(      $locale == "en" => coalesce(description.en, description.lb),      $locale == "fr" => coalesce(description.fr, description.lb),      $locale == "de" => coalesce(description.de, description.lb),      description.lb    ),    "image": image{      alt,      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hotspot": hotspot{x, y}    },    "animal": animal->{      "slug": slug.current,      name    }  }
+export type FUNDRAISERS_QUERY_RESULT = Array<{
+  _id: string;
+  url: string;
+  goalAmount: number | null;
+  featured: boolean | null;
+  title: string | null;
+  description: string | null;
+  image: {
+    alt: string | null;
+    url: string | null;
+    width: number | null;
+    height: number | null;
+    hotspot: {
+      x: number | null;
+      y: number | null;
+    } | null;
+  } | null;
+  animal: {
+    slug: string | null;
+    name: string | null;
+  } | null;
+}>;
+
+// Source: ../hope4rosiorii/lib/sanity/queries.ts
 // Variable: EVENTS_QUERY
 // Query: *[_type == "event" && defined(slug.current) && defined(startDate)] | order(startDate asc) {    _id,    "slug": slug.current,    startDate,    endDate,    allDay,    cancelled,    location{name, address, mapUrl},    externalUrl,    "title": select(      $locale == "en" => coalesce(title.en, title.lb),      $locale == "fr" => coalesce(title.fr, title.lb),      $locale == "de" => coalesce(title.de, title.lb),      title.lb    ),    "body": select(      $locale == "en" => coalesce(body.en, body.lb),      $locale == "fr" => coalesce(body.fr, body.lb),      $locale == "de" => coalesce(body.de, body.lb),      body.lb    ),    "coverImage": coverImage{      alt,      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hotspot": hotspot{x, y}    }  }
 export type EVENTS_QUERY_RESULT = Array<{

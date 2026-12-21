@@ -15,6 +15,7 @@ const ALLOWED_TAGS = new Set([
   "siteSettings",
   "post",
   "event",
+  "fundraiser",
   "sponsor",
 ]);
 

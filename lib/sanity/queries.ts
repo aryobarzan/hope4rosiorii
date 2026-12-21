@@ -165,6 +165,42 @@ export const POSTS_QUERY = defineQuery(`
   }
 `);
 
+// Active GoFundMe fundraisers: featured first, then newest. Filtering by
+// `status` in GROQ is safe to cache because volunteers flip it manually (it
+// does not depend on the current time).
+export const FUNDRAISERS_QUERY = defineQuery(`
+  *[_type == "fundraiser" && status == "active" && defined(url)]
+    | order(coalesce(featured, false) desc, _createdAt desc) {
+    _id,
+    url,
+    goalAmount,
+    featured,
+    "title": select(
+      $locale == "en" => coalesce(title.en, title.lb),
+      $locale == "fr" => coalesce(title.fr, title.lb),
+      $locale == "de" => coalesce(title.de, title.lb),
+      title.lb
+    ),
+    "description": select(
+      $locale == "en" => coalesce(description.en, description.lb),
+      $locale == "fr" => coalesce(description.fr, description.lb),
+      $locale == "de" => coalesce(description.de, description.lb),
+      description.lb
+    ),
+    "image": image{
+      alt,
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height,
+      "hotspot": hotspot{x, y}
+    },
+    "animal": animal->{
+      "slug": slug.current,
+      name
+    }
+  }
+`);
+
 // All events, soonest first. "Upcoming" is NOT decided here: it depends on the
 // current time, which must not be frozen into a cached result. lib/events.ts
 // splits upcoming and past at render time.
