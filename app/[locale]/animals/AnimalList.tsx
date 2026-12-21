@@ -82,12 +82,7 @@ function SpeciesPills({ filters }: { filters: Filters }) {
             href={filtersHref(withFilter(filters, "species", value))}
             scroll={false}
             aria-current={selected ? "true" : undefined}
-            // .filled-button has no border, .outlined-button has 1.5px. A
-            // transparent border of the same width keeps both the same size.
-            // M3 Small proportions (16px inline padding, 8px gap, 20px icon)
-            // with a 44px minimum height to match ViewToggle, SortMenu and the
-            // site's touch-target guideline.
-            className={`${selected ? "filled-button border-[1.5px] border-solid border-transparent" : "outlined-button"} min-h-11 gap-2 px-4 py-2 font-bold`}
+            className={`${selected ? "filled-button" : "outlined-button"} font-bold`}
           >
             <Icon aria-hidden="true" className="size-5 shrink-0" />
             {t(`filter.${value}`)}

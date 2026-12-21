@@ -89,7 +89,7 @@ export default function AnimalPreviewCard({
       <div className="mt-auto flex w-full flex-col gap-1">
         <Link
           href={{ pathname: `/animals/${animal.slug}` }}
-          className="filled-button px-4 font-bold"
+          className="filled-button font-bold"
         >
           {animal.species === "dog" ? (
             <Dog aria-hidden="true" className="size-5 shrink-0" />

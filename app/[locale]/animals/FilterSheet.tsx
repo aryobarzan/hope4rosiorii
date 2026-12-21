@@ -29,7 +29,7 @@ export default function FilterSheet({
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className={`${activeCount > 0 ? "filled-button" : "outlined-button"} min-h-11 font-bold lg:hidden`}
+        className={`${activeCount > 0 ? "filled-button" : "outlined-button"} font-bold lg:hidden`}
       >
         {activeCount > 0 ? t("openCount", { count: activeCount }) : t("open")}
       </button>

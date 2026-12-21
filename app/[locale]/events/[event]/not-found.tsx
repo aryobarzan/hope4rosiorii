@@ -9,7 +9,7 @@ export default function NotFound() {
       <h1 className="font-heading text-3xl">{t("notFoundTitle")}</h1>
       <p>{t("notFound")}</p>
       <Link href="/events" className="outlined-button mt-2">
-        <ArrowLeft aria-hidden="true" className="size-4" />
+        <ArrowLeft aria-hidden="true" className="size-5" />
         {t("backToEvents")}
       </Link>
     </div>

@@ -205,10 +205,15 @@ body {
     }
   }
 
-  /* Layout shared by both pill buttons, so they cannot drift apart */
+  /* Layout shared by both pill buttons, so they cannot drift apart.
+     M3 Small proportions (16px inline padding, 8px gap, 20px icon) with a
+     44px minimum height for touch targets. Both carry a 1.5px border so
+     filled and outlined buttons always stay the same size. */
   .filled-button,
   .outlined-button {
-    padding: 0.75rem 1.5rem;
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0.5rem 1rem;
+    border: 1.5px solid transparent;
     border-radius: 9999px;
     font-weight: 500;
     cursor: pointer;
@@ -216,7 +221,7 @@ body {
     align-items: center;
     justify-content: center;
     text-align: center;
-    gap: 0.25rem;
+    gap: 0.5rem;
     user-select: none;
   }
 
@@ -231,7 +236,6 @@ body {
   .filled-button {
     background-color: var(--button-bg, var(--color-button));
     color: white;
-    border: none;
   }
 
   /* Solid darker shades (not transparency) so white text keeps its contrast */
@@ -298,7 +302,7 @@ body {
        background and 3.3:1 on the pale band. The border is not text, so it
        keeps the button pink (3:1 is enough for it). */
     color: var(--color-link);
-    border: 1.5px solid var(--color-button);
+    border-color: var(--color-button);
   }
 
   .outlined-button:hover {
