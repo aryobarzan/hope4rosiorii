@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { Cat, Dog } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import type { Animal } from "@/lib/animals";
 import type { AnimalKey } from "@/lib/animal-details";
@@ -58,6 +59,11 @@ function withFilter(filters: Filters, name: keyof Filters, value: string) {
   } as Filters;
 }
 
+const SPECIES_ICONS = {
+  dog: Dog,
+  cat: Cat,
+} as const;
+
 // The species choice: a row of links ("Dogs Cats") above the list on every
 // screen size. One species is always chosen, so there is no "All".
 function SpeciesPills({ filters }: { filters: Filters }) {
@@ -69,6 +75,7 @@ function SpeciesPills({ filters }: { filters: Filters }) {
     >
       {SPECIES.map((value) => {
         const selected = filters.species === value;
+        const Icon = SPECIES_ICONS[value];
         return (
           <Link
             key={value}
@@ -79,6 +86,7 @@ function SpeciesPills({ filters }: { filters: Filters }) {
             // transparent border of the same width keeps both the same size.
             className={`${selected ? "filled-button border-[1.5px] border-solid border-transparent" : "outlined-button"} font-bold`}
           >
+            <Icon aria-hidden="true" className="size-5 shrink-0" />
             {t(`filter.${value}`)}
           </Link>
         );
