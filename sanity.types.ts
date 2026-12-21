@@ -322,6 +322,29 @@ export type Slug = {
   source?: string;
 };
 
+export type Fundraiser = {
+  _id: string;
+  _type: "fundraiser";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: LocalizedString;
+  url?: string;
+  description?: LocalizedText;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  goalAmount?: number;
+  status?: "active" | "completed";
+  featured?: boolean;
+  animal?: AnimalReference;
+};
+
 export type Update = {
   _id: string;
   _type: "update";
@@ -538,6 +561,7 @@ export type AllSanitySchemaTypes =
   | Post
   | Event
   | Slug
+  | Fundraiser
   | Update
   | Animal
   | SanityReleaseMetadata

@@ -101,7 +101,7 @@ export default function SortMenu({ filters }: { filters: Filters }) {
                     setOpen(false);
                     button.current?.focus();
                   }}
-                  className="flex min-h-11 items-center justify-between gap-4 rounded-xl px-4 text-ink hover:bg-pale active:bg-[color-mix(in_srgb,var(--color-pale),black_12%)] aria-[current]:font-bold focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink"
+                  className="flex min-h-11 items-center justify-between gap-4 rounded-xl px-4 text-ink hover:bg-pale active:bg-[color-mix(in_srgb,var(--color-pale),black_12%)] aria-[current]:font-bold focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink"
                 >
                   <span>
                     {t(`${option}.${shownDir}`)}
