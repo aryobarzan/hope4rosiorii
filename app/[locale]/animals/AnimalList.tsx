@@ -56,8 +56,8 @@ function withFilter(filters: Filters, name: keyof Filters, value: string) {
   } as Filters;
 }
 
-// The species choice: a row of links ("Show: Dogs Cats") above the list on
-// every screen size. One species is always chosen, so there is no "All".
+// The species choice: a row of links ("Dogs Cats") above the list on every
+// screen size. One species is always chosen, so there is no "All".
 function SpeciesPills({ filters }: { filters: Filters }) {
   const t = useTranslations("DogsPage");
   return (
@@ -65,9 +65,6 @@ function SpeciesPills({ filters }: { filters: Filters }) {
       aria-label={t("filter.label")}
       className="flex flex-wrap items-center gap-2"
     >
-      <span aria-hidden="true" className="font-bold">
-        {t("filter.label")}
-      </span>
       {SPECIES.map((value) => {
         const selected = filters.species === value;
         return (

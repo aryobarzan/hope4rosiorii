@@ -448,16 +448,12 @@
     "subject": "Nei Adoptiounsufro fir {dogName}",
     "language": "Sprooch vun der Websäit"
   },
-  "AnimalsSwitch": {
-    "label": "Déieren",
-    "available": "Sichen eng Famill",
-    "happyEndings": "Happy Endings"
-  },
   "HappyEndingsPage": {
     "metadata": {
       "title": "Happy Endings",
       "description": "Dës Hënn a Kaze hunn eng Famill fonnt. Kuck, wéi et hinne geet."
     },
+    "backToAnimals": "Déieren, déi eng Famill sichen",
     "title": "Happy Endings",
     "intro": "Dës Déieren hunn hiert neit Doheem fonnt. Merci un all, déi hinne eng Chance gi hunn.",
     "empty": "Hei erschéngen déi éischt Adoptiounen, soubal en Déier säin neit Doheem fonnt huet.",
@@ -480,13 +476,18 @@
       "learnMoreContext": "iwwer {name}",
       "specialNeeds": "Besonnesch Bedierfnesser"
     },
+    "happyEndings": {
+      "title": "Happy Endings",
+      "body": "Léier d’Hënn a Kaze kennen, déi schonn eng Famill fonnt hunn, a kuck, wéi et hinne geet.",
+      "cta": "All Happy Endings kucken"
+    },
     "help": {
       "title": "Net sécher, wéi ee Hond zu dir passt?",
       "body": "Erzielt eis vun denger Wunneng an denger Routine, a eis Fräiwëlleger proposéieren dir een Hond.",
       "cta": "Adoptiounsufro starten"
     },
     "filter": {
-      "label": "Weisen",
+      "label": "Déierenaart",
       "all": "All",
       "dog": "Hënn",
       "cat": "Kazen",

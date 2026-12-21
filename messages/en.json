@@ -507,16 +507,12 @@
       "spent": "Spent: {amount}"
     }
   },
-  "AnimalsSwitch": {
-    "label": "Animals",
-    "available": "Looking for a home",
-    "happyEndings": "Happy Endings"
-  },
   "HappyEndingsPage": {
     "metadata": {
       "title": "Happy Endings",
       "description": "These dogs and cats found a family. See how they are doing now."
     },
+    "backToAnimals": "Animals looking for a home",
     "title": "Happy Endings",
     "intro": "These animals found their new homes. Thank you to everyone who gave them a chance.",
     "empty": "The first adoptions will appear here as soon as an animal finds its new home.",
@@ -539,13 +535,18 @@
       "learnMoreContext": "about {name}",
       "specialNeeds": "Special needs"
     },
+    "happyEndings": {
+      "title": "Happy Endings",
+      "body": "Meet the dogs and cats who already found a loving family and see how they are doing now.",
+      "cta": "See all happy endings"
+    },
     "help": {
       "title": "Not sure which dog fits?",
       "body": "Tell us about your home and routine and our volunteers will suggest a dog.",
       "cta": "Start an adoption request"
     },
     "filter": {
-      "label": "Show",
+      "label": "Species",
       "all": "All",
       "dog": "Dogs",
       "cat": "Cats",

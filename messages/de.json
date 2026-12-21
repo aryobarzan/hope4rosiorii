@@ -448,16 +448,12 @@
     "subject": "Neue Adoptionsanfrage für {dogName}",
     "language": "Sprache der Website"
   },
-  "AnimalsSwitch": {
-    "label": "Tiere",
-    "available": "Suchen ein Zuhause",
-    "happyEndings": "Happy Endings"
-  },
   "HappyEndingsPage": {
     "metadata": {
       "title": "Happy Endings",
       "description": "Diese Hunde und Katzen haben eine Familie gefunden. Schau, wie es ihnen heute geht."
     },
+    "backToAnimals": "Tiere, die ein Zuhause suchen",
     "title": "Happy Endings",
     "intro": "Diese Tiere haben ihr neues Zuhause gefunden. Danke an alle, die ihnen eine Chance gegeben haben.",
     "empty": "Die ersten Adoptionen erscheinen hier, sobald ein Tier sein neues Zuhause gefunden hat.",
@@ -480,13 +476,18 @@
       "learnMoreContext": "über {name}",
       "specialNeeds": "Besondere Bedürfnisse"
     },
+    "happyEndings": {
+      "title": "Happy Endings",
+      "body": "Lerne die Hunde und Katzen kennen, die schon eine Familie gefunden haben, und schau, wie es ihnen geht.",
+      "cta": "Alle Happy Endings ansehen"
+    },
     "help": {
       "title": "Unsicher, welcher Hund zu dir passt?",
       "body": "Erzähl uns von deinem Zuhause und deinem Alltag, und unsere Freiwilligen schlagen dir einen Hund vor.",
       "cta": "Adoptionsanfrage starten"
     },
     "filter": {
-      "label": "Anzeigen",
+      "label": "Tierart",
       "all": "Alle",
       "dog": "Hunde",
       "cat": "Katzen",

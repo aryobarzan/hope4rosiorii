@@ -448,16 +448,12 @@
     "subject": "Nouvelle demande d'adoption pour {dogName}",
     "language": "Langue du site"
   },
-  "AnimalsSwitch": {
-    "label": "Animaux",
-    "available": "Cherchent une famille",
-    "happyEndings": "Happy Endings"
-  },
   "HappyEndingsPage": {
     "metadata": {
       "title": "Happy Endings",
       "description": "Ces chiens et ces chats ont trouvé une famille. Découvrez de leurs nouvelles."
     },
+    "backToAnimals": "Animaux qui cherchent une famille",
     "title": "Happy Endings",
     "intro": "Ces animaux ont trouvé leur nouveau foyer. Merci à tous ceux qui leur ont donné une chance.",
     "empty": "Les premières adoptions apparaîtront ici dès qu'un animal aura trouvé son nouveau foyer.",
@@ -480,13 +476,18 @@
       "learnMoreContext": "sur {name}",
       "specialNeeds": "Besoins particuliers"
     },
+    "happyEndings": {
+      "title": "Happy Endings",
+      "body": "Découvrez les chiens et les chats qui ont déjà trouvé une famille et prenez de leurs nouvelles.",
+      "cta": "Voir tous les happy endings"
+    },
     "help": {
       "title": "Vous ne savez pas quel chien vous convient ?",
       "body": "Parlez-nous de votre logement et de votre quotidien, et nos bénévoles vous proposeront un chien.",
       "cta": "Démarrer une demande d’adoption"
     },
     "filter": {
-      "label": "Afficher",
+      "label": "Espèce",
       "all": "Tous",
       "dog": "Chiens",
       "cat": "Chats",
