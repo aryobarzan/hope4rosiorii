@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Animal } from "@/lib/animals";
 import type { AnimalKey } from "@/lib/animal-details";
@@ -20,11 +20,13 @@ import {
   hasActiveFilters,
   parseFilters,
   resolveSpecies,
+  sortAnimals,
 } from "@/lib/animal-filters";
 import AnimalCard from "../components/AnimalCard";
 import AnimalListItem from "./AnimalListItem";
 import FilterSheet from "./FilterSheet";
 import NeedsFilter from "./NeedsFilter";
+import SortMenu from "./SortMenu";
 import ViewToggle, { type AnimalView } from "./ViewToggle";
 
 // The filters live in the URL (?species=cat&size=small), so a filtered view can
@@ -145,6 +147,7 @@ export function AnimalList({
   const t = useTranslations("DogsPage");
   const tAge = useTranslations("Age");
   const tAnimal = useTranslations("Animal");
+  const locale = useLocale();
   const [view, setView] = useState<AnimalView>("grid");
   // If the default species (dogs) has no animals but cats do, show the cats
   const filters = resolveSpecies(animals, requested);
@@ -167,7 +170,12 @@ export function AnimalList({
     ).size > 1 || filters.gender !== "all";
   const hasPanel = hasSizes || hasAges || hasGenders || hasNeeds;
 
-  const visible = filterAnimals(animals, filters);
+  const visible = sortAnimals(
+    filterAnimals(animals, filters),
+    filters.sort,
+    filters.sortDir,
+    locale,
+  );
 
   const sizeText = (value: string) =>
     t(`filter.size.${value as (typeof SIZES)[number]}`);
@@ -277,8 +285,13 @@ export function AnimalList({
             {options}
           </FilterSheet>
         )}
-        {/* ViewToggle: Grid / List */}
-        <ViewToggle value={view} onChange={setView} className="ms-auto" />
+
+        <div className="ms-auto flex items-center gap-2">
+          {/* ViewToggle (Grid / List) */}
+          <ViewToggle value={view} onChange={setView} />
+          {/* SortMenu */}
+          <SortMenu filters={filters} />
+        </div>
       </div>
       {/* lg:grid-cols-[16rem_1fr] - 2 columns: 1st column (filters) has fixed width 16rem, 2nd column is the animal list/grid container, which receives the remaining space with 1fr. */}
       <div

@@ -517,6 +517,23 @@
       "grid": "Rasteransicht",
       "list": "Listenansicht"
     },
+    "sort": {
+      "label": "Sortieren",
+      "buttonLabel": "Sortieren: {option}",
+      "reverseHint": "erneut auswählen, um die Reihenfolge umzukehren",
+      "arrival": {
+        "desc": "Ankunftsdatum (neueste zuerst)",
+        "asc": "Ankunftsdatum (älteste zuerst)"
+      },
+      "name": {
+        "asc": "Name (A–Z)",
+        "desc": "Name (Z–A)"
+      },
+      "age": {
+        "asc": "Alter (jüngste zuerst)",
+        "desc": "Alter (älteste zuerst)"
+      }
+    },
     "empty": "Hier gibt es noch keine Tiere.",
     "noMatch": "Keine Tiere passen zu diesen Filtern. Versuchen Sie eine andere Kombination."
   },

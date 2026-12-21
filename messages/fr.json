@@ -517,6 +517,23 @@
       "grid": "Vue en grille",
       "list": "Vue en liste"
     },
+    "sort": {
+      "label": "Trier",
+      "buttonLabel": "Trier : {option}",
+      "reverseHint": "sélectionner à nouveau pour inverser l’ordre",
+      "arrival": {
+        "desc": "Date d’arrivée (plus récents)",
+        "asc": "Date d’arrivée (plus anciens)"
+      },
+      "name": {
+        "asc": "Nom (A–Z)",
+        "desc": "Nom (Z–A)"
+      },
+      "age": {
+        "asc": "Âge (plus jeunes)",
+        "desc": "Âge (plus âgés)"
+      }
+    },
     "empty": "Aucun animal à afficher pour le moment.",
     "noMatch": "Aucun animal ne correspond à ces filtres. Essayez une autre combinaison."
   },

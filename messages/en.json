@@ -576,6 +576,23 @@
       "grid": "Grid view",
       "list": "List view"
     },
+    "sort": {
+      "label": "Sort",
+      "buttonLabel": "Sort: {option}",
+      "reverseHint": "select again to reverse order",
+      "arrival": {
+        "desc": "Arrival date (newest first)",
+        "asc": "Arrival date (oldest first)"
+      },
+      "name": {
+        "asc": "Name (A–Z)",
+        "desc": "Name (Z–A)"
+      },
+      "age": {
+        "asc": "Age (youngest first)",
+        "desc": "Age (oldest first)"
+      }
+    },
     "empty": "No animals to show here yet.",
     "noMatch": "No animals match these filters. Try another combination."
   },

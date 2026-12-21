@@ -7,10 +7,24 @@ import { SPECIAL_NEEDS, type SpecialNeed } from "@/lib/special-needs";
 export const SPECIES = ["dog", "cat"] as const;
 export const SIZES = ["small", "medium", "large"] as const;
 export const GENDERS = ["female", "male"] as const;
+export const SORTS = ["arrival", "name", "age"] as const;
+export const SORT_DIRS = ["asc", "desc"] as const;
 
 export type Species = (typeof SPECIES)[number];
 // The species shown when the address names none. It is left out of the URL.
 export const DEFAULT_SPECIES: Species = "dog";
+export type SortOption = (typeof SORTS)[number];
+export type SortDir = (typeof SORT_DIRS)[number];
+// Default order matches ANIMALS_QUERY (order(arrivalDate desc)). Left out of
+// the URL so the plain listing keeps its clean /animals address.
+export const DEFAULT_SORT: SortOption = "arrival";
+// Natural first direction for each sort option; left out of the URL when it
+// matches the option's default.
+export const DEFAULT_SORT_DIR: Record<SortOption, SortDir> = {
+  arrival: "desc",
+  name: "asc",
+  age: "asc",
+};
 
 // Named life stages, youngest first. Dogs and cats age differently, so each
 // species has its own list, and the age filter only offers the active
@@ -51,6 +65,8 @@ export type Filters = {
   age: AgeFilter;
   gender: GenderFilter;
   needs: readonly NeedsFilterValue[];
+  sort: SortOption;
+  sortDir: SortDir;
 };
 
 export const noFilters: Filters = {
@@ -59,6 +75,8 @@ export const noFilters: Filters = {
   age: "all",
   gender: "all",
   needs: [],
+  sort: DEFAULT_SORT,
+  sortDir: DEFAULT_SORT_DIR[DEFAULT_SORT],
 };
 
 // Anything that is not a known value (typos, old links) falls back
@@ -83,6 +101,7 @@ export function parseFilters(params: {
   get(name: string): string | null;
 }): Filters {
   const species = pick(params.get("species"), SPECIES, DEFAULT_SPECIES);
+  const sort = pick(params.get("sort"), SORTS, DEFAULT_SORT);
   return {
     species,
     size: pick(params.get("size"), SIZES, "all"),
@@ -90,6 +109,8 @@ export function parseFilters(params: {
     age: pick<AgeStage, "all">(params.get("age"), AGES[species], "all"),
     gender: pick(params.get("gender"), GENDERS, "all"),
     needs: parseNeeds(params.get("needs")),
+    sort,
+    sortDir: pick(params.get("dir"), SORT_DIRS, DEFAULT_SORT_DIR[sort]),
   };
 }
 
@@ -181,17 +202,75 @@ export function hasActiveFilters(filters: Filters): boolean {
   );
 }
 
-// Link target for a set of filters. Default values ("all", and the default
-// species) are left out of the URL, so the unfiltered page keeps the plain
-// /animals address.
+// Next sort state after clicking an option: clicking the already-selected
+// option flips its direction; clicking another resets to that option's default.
+export function withSort(filters: Filters, option: SortOption): Filters {
+  return {
+    ...filters,
+    sort: option,
+    sortDir:
+      filters.sort === option
+        ? filters.sortDir === "asc"
+          ? "desc"
+          : "asc"
+        : DEFAULT_SORT_DIR[option],
+  };
+}
+
+// Returns a new array sorted by the chosen option and direction. Missing values
+// always go last in both directions.
+export function sortAnimals(
+  animals: Animal[],
+  sort: SortOption,
+  sortDir: SortDir = DEFAULT_SORT_DIR[sort],
+  locale?: string,
+): Animal[] {
+  const dir = sortDir === "asc" ? 1 : -1;
+  return animals.toSorted((a, b) => {
+    if (sort === "name") {
+      if (!a.name && !b.name) return 0;
+      if (!a.name) return 1;
+      if (!b.name) return -1;
+      return a.name.localeCompare(b.name, locale, { sensitivity: "base" }) * dir;
+    }
+    if (sort === "age") {
+      const aKnown = a.ageMonths !== null || Boolean(a.estimatedBirthDate);
+      const bKnown = b.ageMonths !== null || Boolean(b.estimatedBirthDate);
+      if (!aKnown && !bKnown) return 0;
+      if (!aKnown) return 1;
+      if (!bKnown) return -1;
+      if (a.ageMonths !== null && b.ageMonths !== null) {
+        const diff = a.ageMonths - b.ageMonths;
+        if (diff !== 0) return diff * dir;
+      }
+      // Younger = later birth date; breaks ties within the same whole month
+      if (a.estimatedBirthDate && b.estimatedBirthDate) {
+        return b.estimatedBirthDate.localeCompare(a.estimatedBirthDate) * dir;
+      }
+      return 0;
+    }
+    // arrival: ISO dates compare cleanly as strings (desc = newest first)
+    if (!a.arrivalDate && !b.arrivalDate) return 0;
+    if (!a.arrivalDate) return 1;
+    if (!b.arrivalDate) return -1;
+    return a.arrivalDate.localeCompare(b.arrivalDate) * dir;
+  });
+}
+
+// Link target for a set of filters. Default values ("all", the default species,
+// the default sort, and each sort's default direction) are left out of the URL,
+// so the unfiltered page keeps the plain /animals address.
 export function filtersHref(filters: Filters) {
-  const { needs, ...single } = filters;
+  const { needs, sortDir, ...single } = filters;
   const query: Record<string, string> = Object.fromEntries(
     Object.entries(single).filter(
       ([name, value]) =>
-        value !== "all" && !(name === "species" && value === DEFAULT_SPECIES),
+        value !== "all" &&
+        !(name === "species" && value === DEFAULT_SPECIES) &&
+        !(name === "sort" && value === DEFAULT_SORT),
     ),
   );
+  if (sortDir !== DEFAULT_SORT_DIR[filters.sort]) query.dir = sortDir;
   if (needs.length > 0) query.needs = needs.join(",");
   return Object.keys(query).length === 0
     ? "/animals"

@@ -10,7 +10,9 @@ import {
   hasActiveFilters,
   noFilters,
   resolveSpecies,
+  sortAnimals,
   toggleNeed,
+  withSort,
   type Filters,
   parseFilters,
 } from "./animal-filters";
@@ -36,6 +38,8 @@ describe("parseFilters", () => {
       age: "puppy",
       gender: "all",
       needs: [],
+      sort: "arrival",
+      sortDir: "desc",
     });
   });
 
@@ -204,6 +208,8 @@ describe("filterAnimals", () => {
       age: "matureAdult",
       gender: "all",
       needs: [],
+      sort: "arrival",
+      sortDir: "desc",
     });
     expect(ids(result)).toEqual(["range", "wide"]);
   });
@@ -225,6 +231,8 @@ describe("resolveSpecies", () => {
       age: "puppy",
       gender: "male",
       needs: ["blind"],
+      sort: "name",
+      sortDir: "desc",
     };
     expect(resolveSpecies([cat], stale)).toEqual({
       species: "cat",
@@ -232,6 +240,8 @@ describe("resolveSpecies", () => {
       age: "all",
       gender: "male", // gender applies to both species, so it stays
       needs: [],
+      sort: "name", // sort applies to both species, so it stays
+      sortDir: "desc",
     });
   });
 
@@ -271,6 +281,8 @@ describe("filtersHref", () => {
         age: "puppy",
         gender: "all",
         needs: [],
+        sort: "arrival",
+        sortDir: "desc",
       }),
     ).toEqual({
       pathname: "/animals",
@@ -286,6 +298,8 @@ describe("filtersHref", () => {
         age: "kitten",
         gender: "all",
         needs: [],
+        sort: "arrival",
+        sortDir: "desc",
       }),
     ).toEqual({
       pathname: "/animals",
@@ -431,5 +445,154 @@ describe("gender", () => {
       pathname: "/animals",
       query: { gender: "male" },
     });
+  });
+});
+
+describe("sort", () => {
+  const older = animal({
+    _id: "older",
+    name: "Zoe",
+    ageMonths: 48,
+    estimatedBirthDate: "2022-12-01",
+    arrivalDate: "2025-01-10",
+  });
+  const younger = animal({
+    _id: "younger",
+    name: "bella",
+    ageMonths: 6,
+    estimatedBirthDate: "2026-06-15",
+    arrivalDate: "2026-03-01",
+  });
+  const sameMonthYounger = animal({
+    _id: "same-younger",
+    name: "Max",
+    ageMonths: 6,
+    estimatedBirthDate: "2026-06-20",
+    arrivalDate: "2025-06-15",
+  });
+  const missing = animal({
+    _id: "missing",
+    name: null,
+    ageMonths: null,
+    estimatedBirthDate: null,
+    arrivalDate: null,
+  });
+  const all = [older, missing, younger, sameMonthYounger];
+
+  it("reads known sort values and directions from the URL and ignores unknown ones", () => {
+    expect(parseFilters(new URLSearchParams("sort=name")).sort).toBe("name");
+    expect(parseFilters(new URLSearchParams("sort=name")).sortDir).toBe("asc");
+    expect(
+      parseFilters(new URLSearchParams("sort=name&dir=desc")).sortDir,
+    ).toBe("desc");
+    expect(parseFilters(new URLSearchParams("sort=age")).sortDir).toBe("asc");
+    expect(parseFilters(new URLSearchParams("sort=arrival")).sortDir).toBe(
+      "desc",
+    );
+    expect(parseFilters(new URLSearchParams("dir=asc"))).toMatchObject({
+      sort: "arrival",
+      sortDir: "asc",
+    });
+    expect(
+      parseFilters(new URLSearchParams("sort=random&dir=sideways")),
+    ).toMatchObject({
+      sort: "arrival",
+      sortDir: "desc",
+    });
+  });
+
+  it("leaves default sort and direction out of the URL and ignores them in hasActiveFilters", () => {
+    expect(filtersHref({ ...noFilters, sort: "arrival", sortDir: "desc" })).toBe(
+      "/animals",
+    );
+    expect(filtersHref({ ...noFilters, sort: "arrival", sortDir: "asc" })).toEqual({
+      pathname: "/animals",
+      query: { dir: "asc" },
+    });
+    expect(filtersHref({ ...noFilters, sort: "name", sortDir: "asc" })).toEqual({
+      pathname: "/animals",
+      query: { sort: "name" },
+    });
+    expect(
+      filtersHref({ ...noFilters, sort: "name", sortDir: "desc" }),
+    ).toEqual({
+      pathname: "/animals",
+      query: { sort: "name", dir: "desc" },
+    });
+    expect(hasActiveFilters({ ...noFilters, sort: "age", sortDir: "desc" })).toBe(
+      false,
+    );
+  });
+
+  it("flips direction when selecting the same sort and resets when switching", () => {
+    const byName = withSort(noFilters, "name");
+    expect(byName).toMatchObject({ sort: "name", sortDir: "asc" });
+    expect(withSort(byName, "name")).toMatchObject({
+      sort: "name",
+      sortDir: "desc",
+    });
+    expect(withSort(withSort(byName, "name"), "name")).toMatchObject({
+      sort: "name",
+      sortDir: "asc",
+    });
+    expect(withSort({ ...noFilters, sort: "name", sortDir: "desc" }, "age")).toMatchObject({
+      sort: "age",
+      sortDir: "asc",
+    });
+    expect(withSort(noFilters, "arrival")).toMatchObject({
+      sort: "arrival",
+      sortDir: "asc",
+    });
+  });
+
+  it("sorts by name A–Z and Z–A, case-insensitively, with missing names last", () => {
+    expect(ids(sortAnimals(all, "name", "asc", "en"))).toEqual([
+      "younger",
+      "same-younger",
+      "older",
+      "missing",
+    ]);
+    expect(ids(sortAnimals(all, "name", "desc", "en"))).toEqual([
+      "older",
+      "same-younger",
+      "younger",
+      "missing",
+    ]);
+  });
+
+  it("sorts by age youngest or oldest first (birth date tie-breaker), with unknown age last", () => {
+    expect(ids(sortAnimals(all, "age", "asc"))).toEqual([
+      "same-younger",
+      "younger",
+      "older",
+      "missing",
+    ]);
+    expect(ids(sortAnimals(all, "age", "desc"))).toEqual([
+      "older",
+      "younger",
+      "same-younger",
+      "missing",
+    ]);
+  });
+
+  it("sorts by arrival date newest or oldest first, with missing dates last", () => {
+    expect(ids(sortAnimals(all, "arrival", "desc"))).toEqual([
+      "younger",
+      "same-younger",
+      "older",
+      "missing",
+    ]);
+    expect(ids(sortAnimals(all, "arrival", "asc"))).toEqual([
+      "older",
+      "same-younger",
+      "younger",
+      "missing",
+    ]);
+  });
+
+  it("does not mutate the input array", () => {
+    const copy = [...all];
+    sortAnimals(all, "name");
+    expect(ids(all)).toEqual(ids(copy));
   });
 });

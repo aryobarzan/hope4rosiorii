@@ -517,6 +517,23 @@
       "grid": "Rasterusiicht",
       "list": "Lëschtenusiicht"
     },
+    "sort": {
+      "label": "Sortéieren",
+      "buttonLabel": "Sortéieren: {option}",
+      "reverseHint": "nach eng Kéier wielen, fir d’Reiefolleg ëmzedréinen",
+      "arrival": {
+        "desc": "Ukommsdatum (neist als éischt)",
+        "asc": "Ukommsdatum (eeltst als éischt)"
+      },
+      "name": {
+        "asc": "Numm (A–Z)",
+        "desc": "Numm (Z–A)"
+      },
+      "age": {
+        "asc": "Alter (jéngst als éischt)",
+        "desc": "Alter (eeltst als éischt)"
+      }
+    },
     "empty": "Hei sinn nach keng Déieren.",
     "noMatch": "Keng Déieren passen zu dëse Filteren. Probéiert eng aner Kombinatioun."
   },
