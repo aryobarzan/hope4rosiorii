@@ -16,9 +16,12 @@ import {
 // A disclosure dropdown (like LanguageSwitcher and AddToCalendar): the icon
 // button shows or hides a list of links, so sorting lives in the URL, works
 // without JavaScript once open, and stays shareable. Clicking the already-
-// selected option flips its direction (ascending ↔ descending). Styled from the
-// same tonal palette as ViewToggle, kept as a separate circular button because
-// sort opens a choice rather than toggling a mutually exclusive layout mode.
+// selected option flips its direction (ascending ↔ descending). Matches the
+// Material 3 Expressive toggle icon button (Small tier): round at rest
+// (22px radius on the 44px button), square when selected or open (12px), and
+// 8px while pressed. Explicit pixel radii keep the border-radius morph smooth.
+// Kept separate from ViewToggle because sort opens a choice rather than
+// toggling a mutually exclusive layout mode.
 export default function SortMenu({ filters }: { filters: Filters }) {
   const t = useTranslations("DogsPage.sort");
   const [open, setOpen] = useState(false);
@@ -69,10 +72,10 @@ export default function SortMenu({ filters }: { filters: Filters }) {
         aria-label={buttonLabel}
         title={buttonLabel}
         onClick={() => setOpen((value) => !value)}
-        className={`grid size-11 cursor-pointer place-items-center rounded-full transition-colors forced-colors:border-2 forced-colors:border-[ButtonText] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+        className={`grid size-11 cursor-pointer place-items-center transition-colors duration-200 motion-safe:transition-[color,background-color,border-color,border-radius] active:rounded-lg forced-colors:border-2 forced-colors:border-[ButtonText] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
           isCustomSort || open
-            ? "bg-ink text-white hover:bg-[color-mix(in_srgb,var(--color-ink),white_15%)] active:bg-[color-mix(in_srgb,var(--color-ink),white_25%)] forced-colors:forced-selected"
-            : "bg-pale text-ink hover:bg-[color-mix(in_srgb,var(--color-pale),var(--color-ink)_8%)] active:bg-[color-mix(in_srgb,var(--color-pale),var(--color-ink)_16%)]"
+            ? "rounded-xl bg-ink text-white hover:bg-[color-mix(in_srgb,var(--color-ink),white_15%)] active:bg-[color-mix(in_srgb,var(--color-ink),white_25%)] forced-colors:forced-selected"
+            : "rounded-[22px] bg-pale text-ink hover:bg-[color-mix(in_srgb,var(--color-pale),var(--color-ink)_8%)] active:bg-[color-mix(in_srgb,var(--color-pale),var(--color-ink)_16%)]"
         }`}
       >
         <ArrowUpDown aria-hidden="true" className="size-5 shrink-0" />

@@ -314,7 +314,6 @@ export function AnimalList({
             aria-label={t("filter.title")}
             className="hidden flex-col gap-4 rounded-3xl bg-card p-5 lg:sticky lg:top-24 lg:flex"
           >
-            <h2 className="font-heading text-3xl">{t("filter.title")}</h2>
             {options}
           </aside>
         )}
