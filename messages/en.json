@@ -533,6 +533,7 @@
       "adopted": "Adopted!",
       "learnMore": "Learn more",
       "learnMoreContext": "about {name}",
+      "moreActions": "More actions for {name}",
       "specialNeeds": "Special needs"
     },
     "happyEndings": {

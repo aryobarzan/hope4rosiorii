@@ -1,13 +1,14 @@
 import { useTranslations } from "next-intl";
-import { PawPrint, Cat, Dog, Heart } from "lucide-react";
+import { PawPrint, Heart } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ageLine } from "@/lib/age";
 import { animalDetails } from "@/lib/animal-details";
 import type { Animal } from "@/lib/animals";
 import { knownSpecialNeeds } from "@/lib/special-needs";
+import AnimalCardActions from "./AnimalCardActions";
 import SanityImage from "./SanityImage";
 
-const adoptedBadge = "pill text-link text-lg font-bold";
+const adoptedBadge = "pill text-link text-sm font-bold";
 
 const MAX_TRAITS_ON_CARD = 2;
 
@@ -33,23 +34,23 @@ export default function AnimalCard({
   const adopted = animal.status === "adopted";
   const photo = animal.gallery?.[0];
   const age = ageLine(animal, tAge);
+  const details = animalDetails(animal, tAnimal, {
+    maxTraits: MAX_TRAITS_ON_CARD,
+  });
   // Only a hint that this animal has special needs; the details are on its
   // page. Adopted animals do not show it.
   const hasSpecialNeeds =
     !adopted && knownSpecialNeeds(animal.specialNeeds).length > 0;
 
   return (
-    <li className="dog-card" data-adopted={adopted}>
-      {adopted && <p className={adoptedBadge}>{t("card.adopted")}</p>}
-      <p className="font-heading text-4xl">{animal.name}</p>
-
-      {/* Fills the card up to 18rem and stays square. A fixed w-72 overflowed
-          cards narrower than 288px (e.g. on phones). Without a photo the
-          coloured placeholder stays. */}
+    <li className="animal-card group" data-adopted={adopted}>
+      {/* Media-first source order with aspect-square + object-cover so the
+          photo fills the top edge-to-edge without distortion or CLS. Without
+          a photo the coloured placeholder stays. */}
       <div
-        className={`relative picture-placeholder blob-frame aspect-square w-full max-w-72 ${photo || !adopted ? `` : `bg-link`}`}
+        className={`relative grid aspect-square w-full shrink-0 place-items-center overflow-hidden rounded-t-4xl ${photo || !adopted ? "bg-pale" : "bg-link"}`}
       >
-        {photo?.url && (
+        {photo?.url ? (
           <Link
             href={{ pathname: `/animals/${animal.slug}` }}
             className="absolute inset-0"
@@ -62,63 +63,56 @@ export default function AnimalCard({
             <SanityImage
               src={photo.url}
               alt={photo.alt ?? ""}
-              // 288px is the frame's max-w-72
-              sizes="min(90vw, 288px)"
+              // 1 column on phones, 2 on tablets, ~300px in the desktop grid
+              // beside the filter sidebar.
+              sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1023px) calc(50vw - 2rem), 320px"
               hotspot={photo.hotspot}
               eager={eager}
+              className={`object-cover ${adopted ? "" : "motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-105"}`}
             />
           </Link>
+        ) : (
+          <PawPrint
+            aria-hidden="true"
+            className={`size-1/4 ${adopted ? "text-white/75" : "text-brand"}`}
+          />
+        )}
+        {adopted && (
+          <p className={`${adoptedBadge} absolute top-3 inset-s-3 shadow-sm`}>
+            {t("card.adopted")}
+          </p>
         )}
       </div>
-      {age && (
-        <p className="text-balance text-center text-xl font-bold">{age}</p>
-      )}
-      {/* The card's align-items: center centres this paragraph's box, not
-          the text inside it. text-center centres each wrapped line, and
-          text-balance evens out the line lengths, so a wrap does not
-          leave one long line and a single orphaned word. */}
-      <p className="text-balance text-center text-lg font-semibold">
-        {animalDetails(animal, tAnimal, { maxTraits: MAX_TRAITS_ON_CARD })}
-      </p>
 
-      {/* Not a link, so it has no hover or pressed state and does not look
-          like the clickable filter chips. */}
-      {hasSpecialNeeds && (
-        <p className="pill bg-pale text-ink font-bold">
-          <Heart aria-hidden="true" className="size-4" />
-          {t("card.specialNeeds")}
+      <div className="flex flex-1 flex-col items-start gap-2 p-5 sm:p-6">
+        <p className="font-heading text-3xl leading-tight wrap-anywhere">
+          {animal.name}
         </p>
-      )}
 
-      {/* mt-auto: an automatic top margin takes all the free space in this
-          flex column, which pushes the button to the card's bottom edge
-          (cards in a row are equally tall), even without a description. */}
-      {!adopted && (
-        <div className="mt-auto flex w-full flex-col gap-1">
-          <Link
-            href={{ pathname: `/animals/${animal.slug}` }}
-            className="filled-button font-bold"
-          >
-            {animal.species === "dog" ? (
-              <Dog aria-hidden="true" className="size-5 shrink-0" />
-            ) : animal.species === "cat" ? (
-              <Cat aria-hidden="true" className="size-5 shrink-0" />
-            ) : (
-              <PawPrint aria-hidden="true" className="size-5 shrink-0" />
-            )}
+        {age && <p className="text-lg font-bold">{age}</p>}
 
-            <span>
-              {t("card.learnMore")}
-              {animal.name && (
-                <span className="sr-only">
-                  {" "}
-                  {t("card.learnMoreContext", { name: animal.name })}
-                </span>
-              )}
-            </span>
-          </Link>
-        </div>
-      )}
+        {details && (
+          <p className={adopted ? "text-ink" : "text-muted"}>{details}</p>
+        )}
+
+        {/* Not a link, so it has no hover or pressed state and does not look
+            like the clickable filter chips. */}
+        {hasSpecialNeeds && (
+          <p className="pill bg-pale text-sm text-ink font-bold">
+            <Heart aria-hidden="true" className="size-4 shrink-0" />
+            {t("card.specialNeeds")}
+          </p>
+        )}
+
+        {/* mt-auto: an automatic top margin takes all the free space in this
+            flex column, which pushes the button to the card's bottom edge
+            (cards in a row are equally tall), even with varying content. */}
+        {!adopted && animal.slug && (
+          <div className="mt-auto w-full pt-3">
+            <AnimalCardActions slug={animal.slug} name={animal.name ?? ""} />
+          </div>
+        )}
+      </div>
     </li>
   );
 }

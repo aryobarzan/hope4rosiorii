@@ -474,6 +474,7 @@
       "adopted": "Adoptiert!",
       "learnMore": "Mehr erfahren",
       "learnMoreContext": "über {name}",
+      "moreActions": "Weitere Aktionen für {name}",
       "specialNeeds": "Besondere Bedürfnisse"
     },
     "happyEndings": {

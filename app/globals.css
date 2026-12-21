@@ -425,6 +425,226 @@ body {
     background-color: var(--color-pale);
   }
 
+  /* Full-bleed animal card used by AnimalCard (animals grid & featured row).
+     Kept separate from .dog-card so AnimalPreviewCard and HappyEndingCard keep
+     their padded blob layout. */
+  .animal-card {
+    background-color: var(--color-card);
+    color: var(--color-ink);
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .animal-card[data-adopted="true"] {
+    background-color: var(--color-pale);
+  }
+
+  /* Material 3 Expressive filled split button (Small tier, 44px tall) used by
+     AnimalCardActions. Both parts share fill, contrast states and focus ring;
+     the toggle morphs from flat inner corners (4px) to a full circle (22px)
+     while open, driven directly from aria-expanded. */
+  .split-button {
+    display: flex;
+    width: 100%;
+    gap: 0.125rem;
+  }
+
+  .split-button-main,
+  .split-button-toggle {
+    min-height: 2.75rem;
+    background-color: var(--color-button);
+    color: white;
+    user-select: none;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .split-button-main:hover,
+  .split-button-toggle:hover {
+    background-color: color-mix(in srgb, var(--color-button), black 15%);
+  }
+
+  .split-button-main:active,
+  .split-button-toggle:active {
+    background-color: color-mix(in srgb, var(--color-button), black 30%);
+  }
+
+  .split-button-main:focus-visible,
+  .split-button-toggle:focus-visible {
+    position: relative;
+    z-index: 10;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .split-button-main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: 22px 4px 4px 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .split-button-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    border-radius: 4px 22px 22px 4px;
+  }
+
+  .split-button-toggle[aria-expanded="true"] {
+    border-radius: 22px;
+  }
+
+  .split-button-toggle[aria-expanded="true"] .split-button-chevron {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .split-button-toggle {
+      transition:
+        background-color 200ms ease,
+        color 200ms ease,
+        border-radius 200ms ease;
+    }
+
+    .split-button-chevron {
+      transition: transform 200ms ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .split-button-main,
+    .split-button-toggle {
+      border: 2px solid ButtonText;
+    }
+
+    .split-button-toggle[aria-expanded="true"] {
+      @apply forced-selected;
+    }
+  }
+
+  /* Split-button action popover (AnimalCardActions). Flex layout is only set
+     while open so it never overrides the browser's `display: none` when closed. */
+  .animal-actions-menu {
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    border-radius: 1rem;
+    background-color: var(--color-card);
+    padding: 0.25rem;
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1),
+      0 0 0 1px rgb(from var(--color-ink) r g b / 0.1);
+  }
+
+  .animal-actions-menu:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .animal-actions-item {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    padding-inline: 1rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .animal-actions-item:hover {
+    background-color: var(--color-pale);
+  }
+
+  .animal-actions-item:active {
+    background-color: color-mix(in srgb, var(--color-pale), black 12%);
+  }
+
+  .animal-actions-item:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: -2px;
+  }
+
+  /* Gate `inset: auto` and margins inside @supports (Modern Web Guidance):
+     without Anchor Positioning they would drop the UA centering and strand the
+     popover at (0, 0). Use logical-only keywords so RTL mirrors automatically. */
+  @supports (position-area: block-end) {
+    .animal-actions-menu {
+      inset: auto;
+      margin-block: 0.5rem;
+      margin-inline: 0;
+      position-area: block-end span-inline-start;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+    }
+  }
+
+  /* Fallback for browsers with Popover but no CSS Anchor Positioning: dock as
+     a compact bottom bar instead of floating mid-viewport. */
+  @supports not (position-area: block-end) {
+    .animal-actions-menu:popover-open {
+      position: fixed;
+      inset: auto 1rem 1rem 1rem;
+      width: auto;
+      max-width: 24rem;
+      margin-inline: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .animal-actions-menu {
+      opacity: 0;
+      transition: opacity, display, overlay;
+      transition-duration: 0.12s;
+      /* Declared after `transition` so older browsers don't discard the whole rule. */
+      transition-behavior: allow-discrete;
+    }
+
+    .animal-actions-menu:popover-open {
+      opacity: 1;
+      /* Supplies before-values so the opening fade doesn't snap from display: none. */
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+
+  .animal-card[data-adopted="false"]:hover {
+    box-shadow: 0 6px 16px 2px rgb(from var(--color-brand) r g b / 0.3);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .animal-card {
+      transition:
+        transform 150ms ease,
+        box-shadow 150ms ease;
+    }
+
+    .animal-card[data-adopted="false"]:hover {
+      transform: translateY(-2px);
+    }
+  }
+  /* when high contrast mode is active, e.g., on Windows, distinguish the animal card from the background via a thin border outline */
+  @media (forced-colors: active) {
+    .animal-card {
+      border: 1px solid CanvasText;
+    }
+  }
+
   /* The filter sheet (a modal <dialog>) does not stop the page behind it from
      scrolling by itself */
   body:has(dialog[open]) {
