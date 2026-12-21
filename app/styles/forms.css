@@ -1,0 +1,91 @@
+@layer components {
+  .form-box {
+    padding: var(--card-padding);
+    background-color: white;
+    /* min() so the box can't overflow viewports narrower than 400px */
+    min-width: min(25rem, 100%);
+    max-width: 50rem;
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-box form {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-field-error {
+    font-size: 0.8rem;
+    color: #dc2626;
+  }
+
+  .form-label {
+    font-weight: 700;
+  }
+
+  .prominent-box {
+    padding: var(--card-padding);
+    background-color: var(--color-button);
+    /* inherited by p inside it */
+    color: white;
+    min-width: min(25rem, 100%);
+    max-width: 50rem;
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .alternate-box {
+    padding: var(--card-padding);
+    background-color: var(--color-pale);
+    /* inherited by p inside it */
+    color: var(--color-ink);
+    min-width: min(25rem, 100%);
+    max-width: 50rem;
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .prominent-link-card {
+    background-color: var(--color-link);
+    color: white;
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    padding: var(--card-padding);
+    gap: 1rem;
+    /* Safety net for very long words (e.g. "Infektiounskrankheeten"). `anywhere`
+       and not `break-word`: only `anywhere` lowers the minimum width of the
+       children, which are sized to their content because of align-items: start. */
+    overflow-wrap: anywhere;
+  }
+
+  .input-field {
+    padding: 0.75rem 1rem;
+    /* A 1px border with a large radius renders jagged on standard-DPI screens
+     (the curve can't be anti-aliased across a single pixel). 2px smooths it. */
+    border: 1.5px solid var(--color-ink);
+    border-radius: 1rem;
+    font-size: 1rem;
+    box-sizing: border-box;
+  }
+
+  select.input-field {
+    /* Set to `none` such that we can use a custom material icon instead of the browser's native/default arrow icon. */
+    appearance: none;
+    width: 100%;
+    cursor: pointer;
+    border-radius: 1rem;
+  }
+
+  .textarea-field {
+    resize: vertical;
+    /* At least 3 lines of height */
+    min-height: 6rem;
+    line-height: 1.5;
+  }
+}

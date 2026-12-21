@@ -1,0 +1,183 @@
+@layer components {
+  /* Constrains content to a readable width and centres it. Sections that need a
+   full-bleed background put the colour on an outer element and this class on
+   an inner one. */
+  .page-container {
+    width: 100%;
+    /* equals 1280px (Tailwind's max-w-7xl) for a font size of 16px */
+    max-width: 80rem;
+    /* with a capped width, auto margins on the left and right lead to equal spacing,
+  i.e., content is centered horizontally. */
+    margin-inline: auto;
+    /* 16px padding on all sides */
+    padding-inline: 1rem;
+  }
+
+  /* Inner padding of every card and box (`.form-box`, `.dog-card`, ...). Smaller
+     on phones, where 2rem on each side of a card leaves little room for the
+     content. Use `p-(--card-padding)` for one-off boxes. */
+  :root {
+    --card-padding: 1.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    :root {
+      --card-padding: 2rem;
+    }
+  }
+
+  /* Vertical padding of a page section. Combine with `.page-container` (or put
+     it on the inner element of a full-bleed band) so every section has the same
+     rhythm. */
+  .page-section {
+    padding-block: 2rem;
+  }
+
+  /* Plain (unbanded) sections that follow each other, like the home page's
+     event, news and donation sections: only the first keeps its top padding, so
+     the gap between two of them is 2rem, not 4rem. A section that follows a
+     coloured band keeps its own top padding, and so does the first one when
+     the one before it is left out (no upcoming event, no posts). */
+  .tight-section + .tight-section {
+    padding-top: 0;
+  }
+
+  /* Heading group -> content (-> button) spacing inside a section. The heading
+     group itself is wrapped in its own `flex flex-col gap-1` element, so this
+     gap only separates blocks. */
+  .section-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  /* Header navigation link. Text stays ink for contrast; the pink is only used
+     for the underline. Mobile first: a full-width row in the menu panel, with a
+     background for hover and the current page. */
+  .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0 1rem;
+    border-radius: 1rem;
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  /* White, not a pink: the panel sits on the page colour, and blush / pale are
+     too close to it to see on hover */
+  .nav-link:hover {
+    background-color: var(--color-card);
+  }
+
+  /* Pressed (mouse down / finger held). After :hover so it wins on touch
+     screens, where :hover sticks after a tap. */
+  .nav-link:active {
+    background-color: var(--color-blush);
+  }
+
+  .nav-link:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* Current page: bold as well as highlighted, so it is not shown by colour alone */
+  .nav-link[aria-current="page"] {
+    background-color: var(--color-pale);
+    font-weight: 700;
+  }
+
+  /* `xl` (80rem) is where the header becomes a single row: inline links with an
+     underline instead of a background. Keep in sync with the `xl:` classes in
+     Header.tsx. It is `xl`, not `lg`, because the Luxembourgish labels do not
+     fit one row any earlier. */
+  @media (min-width: 80rem) {
+    .nav-link {
+      display: inline-flex;
+      padding: 0 0.5rem;
+      border-radius: 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-link:hover {
+      background-color: transparent;
+      border-bottom-color: var(--color-button);
+    }
+
+    /* Pressed: underline plus a soft fill, so it differs from plain hover */
+    .nav-link:active {
+      background-color: var(--color-blush);
+      border-bottom-color: var(--color-button);
+      border-radius: 4px 4px 0 0;
+    }
+
+    .nav-link:focus-visible {
+      border-radius: 4px;
+    }
+
+    .nav-link[aria-current="page"] {
+      background-color: transparent;
+      border-bottom-color: var(--color-button);
+    }
+  }
+
+  /* "Back to the list" link at the top of a detail page (events, news). Text
+     uses the link pink; the min height keeps the 44px touch target. Put the
+     arrow icon inside it as the first child. */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem;
+    font-weight: 700;
+    color: var(--color-link);
+    text-underline-offset: 2px;
+  }
+
+  .back-link:hover {
+    text-decoration: underline;
+  }
+
+  .back-link:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* The filter sheet (a modal <dialog>) does not stop the page behind it from
+     scrolling by itself */
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  /* Photo column beside the hero text (home page highlight, animal detail,
+     and the skeleton for the former). Photo first when stacked on phones, then
+     a fixed-width column on the right: an explicit width, because as a flex
+     item with auto width the column would shrink-wrap its text and the square
+     photo would only get whatever width the text happens to need. */
+  .hero-aside {
+    order: -9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    max-width: 28rem;
+    /* centred while stacked; pushed to the right once beside the text */
+    margin-inline: auto;
+  }
+
+  @media (min-width: 48rem) {
+    .hero-aside {
+      order: 0;
+      margin-inline: auto 0;
+      width: 20rem;
+      flex-shrink: 0;
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero-aside {
+      width: 28rem;
+    }
+  }
+}

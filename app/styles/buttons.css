@@ -1,0 +1,221 @@
+@layer components {
+  /* Layout shared by both pill buttons, so they cannot drift apart.
+     M3 Small proportions (16px inline padding, 8px gap, 20px icon) with a
+     44px minimum height for touch targets. Both carry a 1.5px border so
+     filled and outlined buttons always stay the same size. */
+  .filled-button,
+  .outlined-button {
+    min-height: 2.75rem; /* 44px touch target */
+    padding: 0.5rem 1rem;
+    border: 1.5px solid transparent;
+    border-radius: 9999px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 0.5rem;
+    user-select: none;
+  }
+
+  .filled-button:focus-visible,
+  .outlined-button:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  /* --button-bg is the only thing a colour variant has to set. The fallback
+     keeps the default pink, so the order of the rules does not matter. */
+  .filled-button {
+    background-color: var(--button-bg, var(--color-button));
+    color: white;
+  }
+
+  /* Solid darker shades (not transparency) so white text keeps its contrast */
+  .filled-button:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--button-bg, var(--color-button)),
+      black 15%
+    );
+  }
+
+  .filled-button:active {
+    background-color: color-mix(
+      in srgb,
+      var(--button-bg, var(--color-button)),
+      black 30%
+    );
+  }
+
+  /* Colour variant: use together with .filled-button */
+  .filled-button-ink {
+    --button-bg: var(--color-ink);
+  }
+
+  /* Current page: ink fill plus a ring, so it is not shown by colour alone */
+  .filled-button[aria-current="page"] {
+    background-color: var(--color-ink);
+    box-shadow:
+      0 0 0 2px var(--color-page),
+      0 0 0 4px var(--color-ink);
+  }
+
+  .filled-button[aria-current="page"]:hover {
+    background-color: color-mix(in srgb, var(--color-ink), white 15%);
+  }
+
+  .filled-button[aria-current="page"]:active {
+    background-color: color-mix(in srgb, var(--color-ink), white 30%);
+  }
+
+  /* Windows high contrast (forced colours): the browser drops our background
+     colours, so a filled button needs a border to look like a button, and the
+     selected one needs the system's own highlight colours. */
+  @media (forced-colors: active) {
+    .filled-button {
+      border: 1.5px solid;
+    }
+
+    .filled-button[aria-current],
+    .filled-button[aria-current]:hover,
+    .filled-button[aria-current]:active {
+      @apply forced-selected;
+    }
+  }
+
+  .filled-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Used on links, so there is no :disabled state */
+  .outlined-button {
+    /* Text uses the link pink: the button pink is only 4.1:1 on the page
+       background and 3.3:1 on the pale band. The border is not text, so it
+       keeps the button pink (3:1 is enough for it). */
+    color: var(--color-link);
+    border-color: var(--color-button);
+  }
+
+  .outlined-button:hover {
+    background-color: var(--color-button);
+    color: white;
+  }
+
+  .outlined-button:active {
+    background-color: color-mix(in srgb, var(--color-button), black 30%);
+    color: white;
+  }
+
+  /* Material 3 Expressive filled split button (Small tier, 44px tall) used by
+     AnimalCardActions. Both parts share fill, contrast states and focus ring;
+     the toggle morphs from flat inner corners (4px) to a full circle (22px)
+     while open, driven directly from aria-expanded. */
+  .split-button {
+    display: flex;
+    width: 100%;
+    gap: 0.125rem;
+  }
+
+  .split-button-main,
+  .split-button-toggle {
+    min-height: 2.75rem;
+    background-color: var(--color-button);
+    color: white;
+    user-select: none;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .split-button-main:hover,
+  .split-button-toggle:hover {
+    background-color: color-mix(in srgb, var(--color-button), black 15%);
+  }
+
+  .split-button-main:active,
+  .split-button-toggle:active {
+    background-color: color-mix(in srgb, var(--color-button), black 30%);
+  }
+
+  .split-button-main:focus-visible,
+  .split-button-toggle:focus-visible {
+    position: relative;
+    z-index: 10;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  .split-button-main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: 22px 4px 4px 22px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .split-button-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    cursor: pointer;
+    border-radius: 4px 22px 22px 4px;
+  }
+
+  .split-button-toggle[aria-expanded="true"] {
+    border-radius: 22px;
+  }
+
+  .split-button-toggle[aria-expanded="true"] .split-button-chevron {
+    transform: rotate(180deg);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .split-button-toggle {
+      transition:
+        background-color 200ms ease,
+        color 200ms ease,
+        border-radius 200ms ease;
+    }
+
+    .split-button-chevron {
+      transition: transform 200ms ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .split-button-main,
+    .split-button-toggle {
+      border: 2px solid ButtonText;
+    }
+
+    .split-button-toggle[aria-expanded="true"] {
+      @apply forced-selected;
+    }
+  }
+
+  /* Small rounded label (animal badges, "adopted" tag, update dates, step
+     numbers). One shared shape and padding; each use adds only its colour
+     (`text-link`, `bg-pale`, ...) and text size via utilities. Fixed-size
+     variants (a numbered circle) override the padding with `p-0` / `py-0`. */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 9999px;
+    background-color: white;
+    color: var(--color-ink);
+    font-weight: 700;
+  }
+}

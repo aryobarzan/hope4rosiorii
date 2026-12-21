@@ -1,0 +1,105 @@
+@layer components {
+  .update-row {
+    background-color: white;
+    color: var(--color-ink);
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+    padding: var(--card-padding);
+    gap: 1rem;
+  }
+
+  /* Stacked on phones (a row would leave the text about 150px); picture beside
+   the text from 640px up. */
+  @media (min-width: 40rem) {
+    .update-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.5rem;
+    }
+  }
+
+  /* News: same card language as .event-card (white, rounded, pink glow on
+     hover), kept as its own class so the event states (cancelled, past) do
+     not leak in. */
+  .post-card {
+    background-color: white;
+    color: var(--color-ink);
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--card-padding);
+    gap: 1rem;
+  }
+
+  .post-card:hover {
+    box-shadow: 0 6px 16px 2px rgb(from var(--color-brand) r g b / 0.3);
+  }
+
+  .post-card:active {
+    background-color: var(--color-pale);
+    box-shadow: none;
+  }
+
+  .post-card:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .post-card {
+      transition:
+        transform 150ms ease,
+        box-shadow 150ms ease,
+        background-color 150ms ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .post-card:active {
+      transform: translateY(0);
+    }
+  }
+
+  .post-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .volunteer-card {
+    background-color: white;
+    color: var(--color-ink);
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+    padding: var(--card-padding);
+    gap: 1rem;
+  }
+
+  .volunteer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.5rem;
+  }
+
+  .picture-placeholder {
+    background-color: var(--color-pale);
+    border-radius: 9999px;
+  }
+
+  /* Organic blob-shaped photo frame. Different horizontal / vertical radii (the
+   part after the slash) give the uneven outline. Keep this after
+   .picture-placeholder so it wins when both are applied. `overflow: hidden`
+   clips a child <Image> to the shape. */
+  .blob-frame {
+    border-radius: 60% 40% 55% 45% / 55% 45% 60% 40%;
+    overflow: hidden;
+    /* box-shadow: offset-x offset-y blur spread color */
+    box-shadow: 0 4px 12px 4px rgb(from var(--color-brand) r g b / 0.25);
+  }
+}

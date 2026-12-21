@@ -1,0 +1,247 @@
+@layer components {
+  .dog-card {
+    background-color: white;
+    color: var(--color-ink);
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: var(--card-padding);
+    gap: 1rem;
+  }
+
+  .dog-card[data-adopted="true"] {
+    background-color: var(--color-pale);
+  }
+
+  /* Full-bleed animal card used by AnimalCard (animals grid & featured row).
+     Kept separate from .dog-card so AnimalPreviewCard and HappyEndingCard keep
+     their padded blob layout. */
+  .animal-card {
+    background-color: var(--color-card);
+    color: var(--color-ink);
+    border-radius: 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .animal-card[data-adopted="true"] {
+    background-color: var(--color-pale);
+  }
+
+  .animal-card[data-adopted="false"]:hover {
+    box-shadow: 0 6px 16px 2px rgb(from var(--color-brand) r g b / 0.3);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .animal-card {
+      transition:
+        transform 150ms ease,
+        box-shadow 150ms ease;
+    }
+
+    .animal-card[data-adopted="false"]:hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  /* when high contrast mode is active, e.g., on Windows, distinguish the animal card from the background via a thin border outline */
+  @media (forced-colors: active) {
+    .animal-card {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  /* Split-button action popover (AnimalCardActions). Flex layout is only set
+     while open so it never overrides the browser's `display: none` when closed. */
+  .animal-actions-menu {
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    border-radius: 1rem;
+    background-color: var(--color-card);
+    padding: 0.25rem;
+    box-shadow:
+      0 10px 15px -3px rgb(0 0 0 / 0.1),
+      0 4px 6px -4px rgb(0 0 0 / 0.1),
+      0 0 0 1px rgb(from var(--color-ink) r g b / 0.1);
+  }
+
+  .animal-actions-menu:popover-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .animal-actions-item {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.75rem;
+    padding-inline: 1rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+
+  .animal-actions-item:hover {
+    background-color: var(--color-pale);
+  }
+
+  .animal-actions-item:active {
+    background-color: color-mix(in srgb, var(--color-pale), black 12%);
+  }
+
+  .animal-actions-item:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: -2px;
+  }
+
+  /* Gate `inset: auto` and margins inside @supports (Modern Web Guidance):
+     without Anchor Positioning they would drop the UA centering and strand the
+     popover at (0, 0). Use logical-only keywords so RTL mirrors automatically. */
+  @supports (position-area: block-end) {
+    .animal-actions-menu {
+      inset: auto;
+      margin-block: 0.5rem;
+      margin-inline: 0;
+      position-area: block-end span-inline-start;
+      position-try-fallbacks:
+        flip-block,
+        flip-inline,
+        flip-block flip-inline;
+    }
+  }
+
+  /* Fallback for browsers with Popover but no CSS Anchor Positioning: dock as
+     a compact bottom bar instead of floating mid-viewport. */
+  @supports not (position-area: block-end) {
+    .animal-actions-menu:popover-open {
+      position: fixed;
+      inset: auto 1rem 1rem 1rem;
+      width: auto;
+      max-width: 24rem;
+      margin-inline: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .animal-actions-menu {
+      opacity: 0;
+      transition: opacity, display, overlay;
+      transition-duration: 0.12s;
+      /* Declared after `transition` so older browsers don't discard the whole rule. */
+      transition-behavior: allow-discrete;
+    }
+
+    .animal-actions-menu:popover-open {
+      opacity: 1;
+      /* Supplies before-values so the opening fade doesn't snap from display: none. */
+      @starting-style {
+        opacity: 0;
+      }
+    }
+  }
+
+  .dog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+    gap: 1.5rem;
+  }
+
+  /* Material 3 Expressive segmented list: 2px gap, 4px inner corners, 16px outer
+     corners (a single item rounds all four to 16px). */
+  .dog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .dog-list-item {
+    background-color: var(--color-card);
+    color: var(--color-ink);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    min-height: 4.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .dog-list-item {
+      padding: 1rem 1.25rem;
+    }
+  }
+
+  .dog-list > li:first-child > .dog-list-item {
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+  }
+
+  .dog-list > li:last-child > .dog-list-item {
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+  }
+
+  .dog-list-item-muted {
+    color: var(--color-muted);
+  }
+
+  .dog-list-item[data-adopted="true"] {
+    background-color: var(--color-pale);
+  }
+
+  @media (hover: hover) {
+    a.dog-list-item:hover {
+      background-color: var(--color-pale);
+    }
+
+    a.dog-list-item[data-adopted="true"]:hover {
+      background-color: color-mix(
+        in srgb,
+        var(--color-pale),
+        var(--color-ink) 8%
+      );
+    }
+  }
+
+  a.dog-list-item:active,
+  a.dog-list-item[data-adopted="true"]:active {
+    background-color: var(--color-button);
+    color: white;
+  }
+
+  a.dog-list-item:active .dog-list-item-muted {
+    color: white;
+  }
+
+  a.dog-list-item:focus-visible {
+    position: relative;
+    z-index: 1;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    a.dog-list-item {
+      transition:
+        background-color 150ms ease,
+        color 150ms ease;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .dog-list-item {
+      border: 1px solid CanvasText;
+    }
+  }
+
+  .animal-status-card-grid {
+    display: grid;
+    /* 13rem: wide enough for the longest word we have, with the padding
+       (2rem each side; was 12rem when the cards had 1.5rem padding) */
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 1.5rem;
+  }
+}
