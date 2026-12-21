@@ -73,6 +73,10 @@
     "donations": {
       "heading": "Où sont allés vos dons",
       "donate": "Faire un don"
+    },
+    "fundraiser": {
+      "heading": "Collecte en cours",
+      "viewAll": "Toutes les façons de donner"
     }
   },
   "NewsPage": {
@@ -589,6 +593,10 @@
       "heading": "Des nouvelles de l’équipe",
       "spent": "Dépensé : {amount}"
     },
+    "fundraisers": {
+      "heading": "Collectes en cours",
+      "intro": "Nous lançons parfois des cagnottes GoFundMe pour des besoins urgents. Ouvrez une collecte ci-dessous pour suivre son avancée en direct ou contribuer directement sur GoFundMe."
+    },
     "impact": {
       "heading": "Ce que peut faire votre don",
       "food": "Un sac de nourriture pour un chien",
@@ -620,6 +628,12 @@
       "donateNoAmount": "Faire un don",
       "paypalNote": "Vous finaliserez votre don en toute sécurité sur PayPal."
     }
+  },
+  "FundraiserCard": {
+    "goal": "Objectif : {amount}",
+    "forAnimal": "Pour {name}",
+    "cta": "Donner sur GoFundMe",
+    "opensInNewTab": "(s'ouvre dans un nouvel onglet)"
   },
   "AnimalPreview": {
     "contact": "Vous vous renseignez sur",

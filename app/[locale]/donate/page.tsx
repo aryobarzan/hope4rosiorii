@@ -2,6 +2,7 @@ import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { Landmark, PawPrint } from "lucide-react";
 import CopyButton from "./CopyButton";
 import DonationPicker from "./DonationPicker";
+import FundraisersSection from "./FundraisersSection";
 import SponsorsSection from "./SponsorsSection";
 import { getSiteSettings } from "@/lib/site-settings";
 import { getUpdates } from "@/lib/updates";
@@ -126,6 +127,7 @@ export default async function Donate() {
           </div>
         </div>
       </section>
+      <FundraisersSection />
       {updates.length > 0 && (
         <section className="w-full bg-pale">
           <div className="page-container page-section section-stack">

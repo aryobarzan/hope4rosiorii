@@ -73,6 +73,10 @@
     "donations": {
       "heading": "Wohin deine Spenden geflossen sind",
       "donate": "Spenden"
+    },
+    "fundraiser": {
+      "heading": "Aktuelle Spendenaktion",
+      "viewAll": "Alle Spendenmöglichkeiten"
     }
   },
   "NewsPage": {
@@ -589,6 +593,10 @@
       "heading": "Neuigkeiten aus dem Team",
       "spent": "Ausgegeben: {amount}"
     },
+    "fundraisers": {
+      "heading": "Aktuelle Spendenaktionen",
+      "intro": "Für dringende Anliegen starten wir gelegentlich GoFundMe-Aktionen. Öffne eine Aktion unten, um den aktuellen Stand live zu sehen oder direkt auf GoFundMe zu spenden."
+    },
     "impact": {
       "heading": "Was deine Spende bewirken kann",
       "food": "Ein Sack Futter für einen Hund",
@@ -620,6 +628,12 @@
       "donateNoAmount": "Spenden",
       "paypalNote": "Du schließt deine Spende sicher auf PayPal ab."
     }
+  },
+  "FundraiserCard": {
+    "goal": "Ziel: {amount}",
+    "forAnimal": "Für {name}",
+    "cta": "Auf GoFundMe spenden",
+    "opensInNewTab": "(öffnet in einem neuen Tab)"
   },
   "AnimalPreview": {
     "contact": "Du fragst nach",

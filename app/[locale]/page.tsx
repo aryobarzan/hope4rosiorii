@@ -8,6 +8,7 @@ import HighlightedAnimal, {
 import FeaturedAnimals from "./components/FeaturedAnimals";
 import HappyEndingsSection from "./components/HappyEndingsSection";
 import MeetTheDogsButton from "./components/MeetTheDogsButton";
+import FundraiserSection from "./components/FundraiserSection";
 import LatestNewsSection from "./components/LatestNewsSection";
 import NextEventSection from "./components/NextEventSection";
 import NextEventSkeleton from "./components/NextEventSkeleton";
@@ -171,6 +172,9 @@ export default function Home() {
       </Suspense>
       <Suspense>
         <LatestNewsSection />
+      </Suspense>
+      <Suspense>
+        <FundraiserSection />
       </Suspense>
       <Suspense>
         <RecentUpdates />

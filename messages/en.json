@@ -73,6 +73,10 @@
     "donations": {
       "heading": "Where your donations went",
       "donate": "Donate"
+    },
+    "fundraiser": {
+      "heading": "Current fundraiser",
+      "viewAll": "See all ways to donate"
     }
   },
   "NewsPage": {
@@ -505,7 +509,17 @@
       "eyebrow": "where your money went",
       "heading": "Updates from the team",
       "spent": "Spent: {amount}"
+    },
+    "fundraisers": {
+      "heading": "Active fundraisers",
+      "intro": "We occasionally run GoFundMe campaigns for urgent needs. Follow a campaign below to see live progress or contribute directly on GoFundMe."
     }
+  },
+  "FundraiserCard": {
+    "goal": "Goal: {amount}",
+    "forAnimal": "For {name}",
+    "cta": "Donate on GoFundMe",
+    "opensInNewTab": "(opens in a new tab)"
   },
   "HappyEndingsPage": {
     "metadata": {

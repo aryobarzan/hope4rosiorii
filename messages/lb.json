@@ -73,6 +73,10 @@
     "donations": {
       "heading": "Wou Är Spenden higaange sinn",
       "donate": "Spenden"
+    },
+    "fundraiser": {
+      "heading": "Aktuell Spendenaktioun",
+      "viewAll": "All Méiglechkeeten fir ze spenden"
     }
   },
   "NewsPage": {
@@ -589,6 +593,10 @@
       "heading": "Neiegkeeten aus dem Team",
       "spent": "Ausginn: {amount}"
     },
+    "fundraisers": {
+      "heading": "Aktuell Spendenaktiounen",
+      "intro": "Fir dréngend Bedierfnesser lancéiere mir heiansdo GoFundMe-Aktiounen. Klick op eng Aktioun hei ënnen, fir de Live-Fortschrëtt ze gesinn oder direkt op GoFundMe ze spenden."
+    },
     "impact": {
       "heading": "Dat kann deng Spend bewierken",
       "food": "E Säck Iessen fir een Hond",
@@ -620,6 +628,12 @@
       "donateNoAmount": "Spenden",
       "paypalNote": "Du schléiss deng Spend sécher iwwer PayPal of."
     }
+  },
+  "FundraiserCard": {
+    "goal": "Zil: {amount}",
+    "forAnimal": "Fir {name}",
+    "cta": "Op GoFundMe spenden",
+    "opensInNewTab": "(mécht an engem neien Tab op)"
   },
   "AnimalPreview": {
     "contact": "Dir freet no",
