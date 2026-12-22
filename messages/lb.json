@@ -29,16 +29,16 @@
   },
   "Footer": {
     "tagline": "Eng vu Fräiwëllege gefouert Déiereschutzorganisatioun.",
-    "explore": "Entdeckt",
+    "explore": "Entdeck",
     "ourDogs": "Eis Hënn",
     "happyEndings": "Happy Endings",
-    "sayHello": "Sot Moien",
-    "navLabel": "Fussnavigatioun",
+    "sayHello": "So Moien",
+    "navLabel": "Foussnavigatioun",
     "privacy": "Dateschutz"
   },
   "HomePage": {
     "metadata": {
-      "description": "E Veräin vu Fräiwëllegen, dee gerettent Hënn aus Rumänien op Lëtzebuerg bréngt. Léier d'Hënn kennen, déi op eng Famill waarden."
+      "description": "E Veräin vu Fräiwëllegen, dee geretten Hënn aus Rumänien op Lëtzebuerg bréngt. Léier d'Hënn kennen, déi op eng Famill waarden."
     },
     "eyebrow": "Fräiwëlleg mat Häerz",
     "heading": "Mir stinn fir <accent>Hoffnung</accent>, Opportunitéit, Passioun an Empathie",
@@ -77,11 +77,11 @@
   "NewsPage": {
     "metadata": {
       "title": "Neiegkeeten",
-      "description": "Liest déi lescht Neiegkeeten iwwer d'Aktivitéite vun eiser Associatioun."
+      "description": "Lies déi lescht Neiegkeeten iwwer d'Aktivitéite vun eiser Associatioun."
     },
     "title": "Neiegkeeten",
     "intro": "Neiegkeeten vun eise Fräiwëllegen: Rettungen, Arrivéeën, Adoptiounen an alles, wat ronderëm Hope 4 Rosiorii geschitt.",
-    "noPosts": "Nach keng Neiegkeeten. Kuckt gär geleeëntlech nees eran!",
+    "noPosts": "Nach keng Neiegkeeten. Kuck gär geleeëntlech nees eran!",
     "card": {
       "untitled": "Neiegkeet"
     }
@@ -89,13 +89,13 @@
   "EventsPage": {
     "metadata": {
       "title": "Evenementer",
-      "description": "Triff d'Fräiwëlleg vun Hope 4 Rosiorii op eise Stänn an Evenementer a gesi wéi s du de gerettenen Hënn aus Rumänien hëllefe kanns."
+      "description": "Triff d'Fräiwëlleg vun Hope 4 Rosiorii op eise Stänn an Evenementer a kuck, wéi s du de gerettenen Hënn aus Rumänien hëllefe kanns."
     },
     "title": "Evenementer",
-    "intro": "Mir organiséieren regelméisseg Stänn, fir potenziell Adoptanten ze treffen oder fir eis Aarbecht bekannt ze maachen. Kommt bei engem vun eisen Evenementer laanscht a sot Moien!",
+    "intro": "Mir organiséieren regelméisseg Stänn, fir potenziell Adoptanten ze treffen oder fir eis Aarbecht bekannt ze maachen. Komm bei engem vun eisen Evenementer laanscht a so Moien!",
     "loading": "Evenementer ginn gelueden…",
     "upcomingHeading": "Kommend Evenementer",
-    "noUpcoming": "Momentan sinn keng Evenementer geplangt. Kuckt gär geleeëntlech nees eran!",
+    "noUpcoming": "Momentan sinn keng Evenementer geplangt. Kuck gär geleeëntlech nees eran!",
     "pastHeading": "Vergaangen Evenementer ({count})",
     "card": {
       "cancelled": "Ofgesot",
@@ -129,11 +129,11 @@
   },
   "NotFound": {
     "title": "Onbekannt",
-    "description": "Entschëllegt, d'Säit, déi Dir sicht, existéiert net."
+    "description": "Entschëlleg, d'Säit, déi s du sichs, existéiert net."
   },
   "ErrorPage": {
     "title": "Et ass eppes schifgaangen",
-    "description": "Entschëllegt, dës Säit konnt net gelueden ginn. Probéiert w.e.g. nach eng Kéier.",
+    "description": "Entschëlleg, dës Säit konnt net gelueden ginn. Probéier w.e.g. nach eng Kéier.",
     "retry": "Nach eng Kéier probéieren"
   },
   "PrivacyPage": {
@@ -149,7 +149,7 @@
       {
         "title": "Wéi eng Donnéeën mir sammelen",
         "paragraphs": [
-          "Mir sammelen nëmmen déi perséinlech Donnéeën, déi Dir eis gitt, wann Dir en Formulaire op dëser Websäit ausfëllt."
+          "Mir sammelen nëmmen déi perséinlech Donnéeën, déi Dir eis gitt, wann Dir e Formulaire op dëser Websäit ausfëllt."
         ],
         "items": [
           "Kontaktformulaire: Ären Numm, Är E-Mail-Adress, de Grond vun Ärer Noriicht an d'Noriicht selwer.",
@@ -160,23 +160,23 @@
         "title": "Firwat mir Är Donnéeë benotzen",
         "items": [
           "Fir op d'Noriicht ze äntwerten, déi Dir iwwer d'Kontaktformulaire geschéckt hutt.",
-          "Fir Är Adoptiounsufro ze préiwen, Iech ze kontaktéieren an en Treffen ofzemaachen, fir en passenden Heem fir den Hond ze fannen."
+          "Fir Är Adoptiounsufro ze préiwen, Iech ze kontaktéieren an en Treffen ofzemaachen, fir e passend Doheem fir den Hond ze fannen."
         ],
         "paragraphs": [
-          "Mir stëtzen eis op Är Averständnis, dat Dir gitt, andeems Dir d'Këscht fir d'Averständnis ukräizt, ier Dir en Formulaire schéckt. Dir kënnt et zu all Moment zréckzéien. Mir benotze Är Donnéeën net fir Reklamm a mir verkafe se ni."
+          "Mir stëtzen eis op Äert Averständnes, dat Dir gitt, andeems Dir d'Këscht fir d'Averständnes ukräizt, ier Dir e Formulaire schéckt. Dir kënnt et zu all Moment zréckzéien. Mir benotzen Är Donnéeën net fir Reklamm a mir verkafe se ni."
         ]
       },
       {
         "title": "Wéi Är Donnéeë behandelt ginn",
         "paragraphs": [
-          "Mir späichere Formulairen net an enger Datebank op der Websäit. All Ofschécken ass als E-Mail un d'Postfach vun eisem Team geschéckt a gëtt vun do aus behandelt. Nëmmen d'Fräiwëlleger, déi sech em Noriichten an Adoptiounsufroe këmmeren, hunn Zougrëff dorop."
+          "Mir späichere Formulairen net an enger Datebank op der Websäit. All ausgefëllte Formulaire gëtt als E-Mail un d'Postfach vun eisem Team geschéckt a gëtt vun do aus behandelt. Nëmmen d'Fräiwëlleger, déi sech ëm Noriichten an Adoptiounsufroe këmmeren, hunn Zougrëff dorop."
         ]
       },
       {
         "title": "Videoe vu YouTube",
         "paragraphs": [
-          "Verschidden Déierensäite weisen Videoen, déi op YouTube, engem Service vu Google, gehost sinn. Wann Dir eng Säit opmaacht, gëtt näischt vu YouTube geluecht. E Video gëtt eréischt gelueden, wann Dir op säi Play-Knäppchen dréckt, an mir benotzen dofir d'Adress vum erweiderten Dateschutzmodus vun YouTube (youtube-nocookie.com).",
-          "Wann Dir op Play dréckt, verbënnt sech Äre Browser mat YouTube. Google kritt dann technesch Donnéeën, wéi Är IP-Adress an Informatiounen iwwer Äert Apparat an Äre Browser, a kann Informatiounen op Ärem Apparat späicheren oder ausliesen, zum Beispill Cookien, wéi et an der Dateschutzerklärung vu Google beschriwwe gëtt (policies.google.com/privacy). Mir kréien dës Donnéeën net a kënnen net kontrolléieren, wat Google domat mécht. Wann Dir op Play dréckt, akzeptéiert Dir dat; wann Dir dat net wëllt, spillt d'Videoen einfach net of.",
+          "Verschidden Déierensäite weisen Videoen, déi op YouTube, engem Service vu Google, gehost sinn. Wann Dir eng Säit opmaacht, gëtt näischt vu YouTube gelueden. E Video gëtt eréischt gelueden, wann Dir op säi Play-Knäppchen dréckt, a mir benotzen dofir d'Adress vum erweiderten Dateschutzmodus vun YouTube (youtube-nocookie.com).",
+          "Wann Dir op Play dréckt, verbënnt sech Äre Browser mat YouTube. Google kritt dann technesch Donnéeën, wéi Är IP-Adress an Informatiounen iwwer Ären Apparat an Äre Browser, a kann Informatiounen op Ärem Apparat späicheren oder ausliesen, zum Beispill Cookien, wéi et an der Dateschutzerklärung vu Google beschriwwe gëtt (policies.google.com/privacy). Mir kréien dës Donnéeën net a kënnen net kontrolléieren, wat Google domat mécht. Wann Dir op Play dréckt, akzeptéiert Dir dat; wann Dir dat net wëllt, spillt d'Videoen einfach net of.",
           "Linken op aner Säiten, wéi Instagram oder Facebook, ginn nëmmen op, wann Dir drop klickt, a féieren Iech op Säiten, déi hir eegen Dateschutzerklärung uwenden."
         ]
       },
@@ -187,14 +187,14 @@
         ],
         "items": [
           "Vercel, dat d'Websäit hostet an d'Veraarbechtung vun de Formulairen ausféiert.",
-          "Google (Gmail), dat eis d'Formulairen zoustellt an d'Postfach hostet, an dem eist Team se kritt."
+          "Google (Gmail), dat eis d'Formulairen zoustellt an d'Postfach hostet, an deem eist Team se kritt."
         ]
       },
       {
         "title": "Iwwermëttlung ausserhalb vun der EU",
         "paragraphs": [
           "E puer vun dësen Déngschtleeschter sinn ausserhalb vum Europäesche Wirtschaftsraum ugesiedelt, besonnesch an den USA. An dësem Fall baséiere d'Iwwermëttlunge op de Garantië vun der DSGVO, wéi z. B. engem Adequatiounsbeschloss oder Standardvertragsklauselen.",
-          "Dons iwwer PayPal oder per Iwwerweisung gi vu PayPal respektiv vun Ärer Bank no hiren eegene Dateschutzbestëmmunge behandelt."
+          "Spenden iwwer PayPal oder per Iwwerweisung gi vu PayPal respektiv vun Ärer Bank no hiren eegene Dateschutzbestëmmunge behandelt."
         ]
       },
       {
@@ -211,34 +211,34 @@
           "Korrektur vun onrichtegen Donnéeën;",
           "Läschung vun Ären Donnéeën;",
           "Aschränkung vun der Veraarbechtung oder Widdersproch dergéint;",
-          "Erhalt vun Ären Donnéeën an engem iwwerdroebare Format;",
-          "Zréckzéie vun Ärem Averständnis zu all Moment, ouni datt d'Veraarbechtung virdrun doduerch onrechtméisseg gëtt."
+          "Erhalt vun Ären Donnéeën an engem iwwerdrobare Format;",
+          "Zréckzéie vun Ärem Averständnes zu all Moment, ouni datt d'Veraarbechtung virdrun doduerch onrechtméisseg gëtt."
         ]
       },
       {
         "title": "Är Rechter ausüben a Beschwerden",
         "paragraphs": [
           "Fir dës Rechter auszeüben, schreift un hope4rosiorii@gmail.com.",
-          "Dir hutt och d'Recht, eng Beschwerd bei der lëtzebuergescher Dateschutzautoritéit, der Commission nationale pour la protection des données (CNPD), anzereechen: cnpd.lu."
+          "Dir hutt och d'Recht, eng Plainte bei der lëtzebuergescher Dateschutzautoritéit, der Commission nationale pour la protection des données (CNPD), anzereechen: cnpd.lu."
         ]
       },
       {
         "title": "Sécherheet",
         "paragraphs": [
-          "Mir huelen raisonnabel technesch an organisatoresch Moossname fir Är Donnéeën ze schützen, wéi verschlësselt Verbindungen (HTTPS) an d'Beschränkung vum Zougrëff op d'Fräiwëlleger, déi en brauchen. Fir d'Formulairen géint Spam a Mëssbrauch ze schützen, kënnen technesch Donnéeën, wéi Är IP-Adress, kuerz veraarbecht ginn."
+          "Mir huelen raisonnabel technesch an organisatoresch Moossname fir Är Donnéeën ze schützen, wéi verschlësselt Verbindungen (HTTPS) an d'Beschränkung vum Zougrëff op d'Fräiwëlleger, déi en brauchen. Fir d'Formulaire géint Spam a Mëssbrauch ze schützen, kënnen technesch Donnéeën, wéi Är IP-Adress, kuerz veraarbecht ginn."
         ]
       },
       {
         "title": "Cookien",
         "paragraphs": [
           "Dës Websäit benotzt keng Reklamm- oder Tracking-Cookien. Si kann e klenge, technesch néidege Cookie späicheren, fir sech Är Sproochewiel ze mierken.",
-          "Eng Ausnahm sinn d'YouTube-Videoen: wann Dir ee spillt, kann YouTube seng eege Cookien setzen (kuckt \"Videoe vu YouTube\" uewen)."
+          "Eng Ausnahm sinn d'YouTube-Videoen: wann Dir een ofspillt, kann YouTube seng eege Cookien setzen (kuckt \"Videoe vu YouTube\" uewen)."
         ]
       },
       {
         "title": "Ännerunge vun dëser Erklärung",
         "paragraphs": [
-          "Mir kënnen dës Erklärung vun Zäit zu Zäit aktualiséieren. Déi aktuell Versioun fannt Dir ëmmer op dëser Säit. Zuletzt aktualiséiert: 24. November 2026."
+          "Mir kënnen dës Erklärung vun Zäit zu Zäit aktualiséieren. Déi aktuell Versioun fannt Dir ëmmer op dëser Säit. Zulescht aktualiséiert: 24. November 2026."
         ]
       }
     ]
@@ -246,7 +246,7 @@
   "ContactPage": {
     "metadata": {
       "title": "Kontakt",
-      "description": "Froen, Iddien oder wëlls du hëllefen? Mell dech bei de Fräiwëllege vun Hope 4 Rosiorii."
+      "description": "Froen, Iddien oder wëllt Dir hëllefen? Mellt Iech bei de Fräiwëllege vun Hope 4 Rosiorii."
     },
     "heading": "Froen? Weider Informatiounen?",
     "name": "Ären Numm",
@@ -257,7 +257,7 @@
       "general": "Allgemeng Fro",
       "dogs": "Eng Fro iwwer ee vun eisen Hënn",
       "volunteer": "Fräiwëlleg Mataarbecht",
-      "donate": "Dongen",
+      "donate": "Spenden",
       "partnership": "Partnerschaften oder Press",
       "other": "Soss eppes"
     },
@@ -267,15 +267,15 @@
     "consent": "Ech sinn averstan, dass meng Donnéeë benotzt ginn, fir op meng Noriicht ze äntwerten, wéi an der <link>Dateschutzerklärung</link> beschriwwen.",
     "errors": {
       "required": "Dëst Feld ass obligatoresch.",
-      "invalidEmail": "Gitt w.e.g. eng gülteg E-Mail-Adress an.",
+      "invalidEmail": "Gitt w.e.g. eng gëlteg E-Mail-Adress an.",
       "tooLong": "Dësen Text ass ze laang.",
       "consentRequired": "Akzeptéiert w.e.g. d'Dateschutzerklärung, fir Är Noriicht ze schécken.",
-      "rateLimited": "Ze vill Noriichten an ëmmer méi kuerzer Zäit. Probéiert et w.e.g. méi spéit nach eng Kéier.",
+      "rateLimited": "Ze vill Noriichten an ze kuerzer Zäit. Probéiert et w.e.g. méi spéit nach eng Kéier.",
       "sendFailed": "Entschëllegt, Är Noriicht konnt net geschéckt ginn. Probéiert et w.e.g. méi spéit nach eng Kéier.",
       "invalid": "Kontrolléiert w.e.g. Är Angaben a probéiert et nach eng Kéier."
     },
     "followUs": "Follegt eis",
-    "adoptPrompt": "Wëllt Dir adoptéieren? Benotzt eise <link>Adoptiounsformular</link>.",
+    "adoptPrompt": "Wëllt Dir adoptéieren? Benotzt eisen <link>Adoptiounsformular</link>.",
     "success": "Merci! Är Noriicht ass ugekomm. Mir mellen eis geschwënn bei Iech."
   },
   "ContactEmail": {
@@ -288,13 +288,13 @@
   "AboutPage": {
     "metadata": {
       "title": "Iwwer eis",
-      "description": "Léier d'Fräiwëlleg hannert Hope 4 Rosiorii kennen, e Veräin deen gerettent Hënn aus Rumänien op Lëtzebuerg bréngt."
+      "description": "Léier d'Fräiwëlleg hannert Hope 4 Rosiorii kennen, e Veräin deen geretten Hënn aus Rumänien op Lëtzebuerg bréngt."
     },
     "heading": "Eis Geschicht",
     "origins": "[Placeholder: wéi Hope 4 Rosiorii ugefaangen huet]",
     "values": "[Placeholder: Kontroll, Pflegefamilljen, Zesummebréngen, alles an der Fräizäit vu Fräiwëllegen]",
-    "imageAlt": "E geruttenen Hond, deen sech géint en Zonk dréckt an an d'Kamera kuckt",
-    "headingVolunteers": "Léiert d'Fräiwëlleg kennen",
+    "imageAlt": "E gerettenen Hond, deen sech géint en Zonk dréckt an an d'Kamera kuckt",
+    "headingVolunteers": "Léier d'Fräiwëlleg kennen",
     "socialLabel": "{name} op {platform}"
   },
   "AdoptionInfoPage": {
@@ -317,7 +317,7 @@
   "AdoptPage": {
     "metadata": {
       "title": "En Hond adoptéieren",
-      "description": "Bereet, engem gerettenen Hond en Heem ze ginn? Schéck eis deng Adoptiounsufro an ee vun eise Fräiwëllege mellt sech bei dech."
+      "description": "Bereet, engem gerettenen Hond en Heem ze ginn? Schéck eis deng Adoptiounsufro an ee vun eise Fräiwëllege mellt sech bei dir."
     },
     "heading": "Adoptiounsufro",
     "next": {
@@ -326,7 +326,7 @@
       "step2": "Mir maachen dann en Telefonsgespréich.",
       "step3": "Mir ginn zesumme mat dir duerch de Froebou."
     },
-    "countryPlaceholder": "Wielt e Land",
+    "countryPlaceholder": "Wiel e Land",
     "countryGroups": {
       "common": "Am heefegsten",
       "all": "All Länner"
@@ -353,42 +353,42 @@
       "employed": "Hues du eng Aarbecht?",
       "employedOther": "W.e.g. präziséieren",
       "dogName": "Fir wéi ee Hond interesséiers du dech? (Numm)",
-      "householdMembers": "Liewen nach aner Léit mat dir am Haushalt?",
+      "householdMembers": "Liewen nach aner Leit mat dir am Haushalt?",
       "householdMembersOther": "W.e.g. präziséieren",
       "everyoneInHouseholdAgreesWithAdoption": "Ass jiddereen am Stot mat der Adoptioun vun engem Hond averstan?",
       "priorDogExperience": "Hues du schonn Erfarung mat Hënn?",
       "hasShelterDogExperience": "Hues du Erfarung mat Hënn aus dem Déiereschutz?",
       "ownedPets": "Hues du schonn Hausdéieren?",
       "ownedPetsOther": "W.e.g. präziséieren",
-      "positionOnCastration": "Wéi stees du zum Theema Kastratioun? Sollt ee vun dengen Hausdéieren nach net kastréiert sinn, géifs du en kastréiere loossen? W.e.g erklär eis, firwat s du däin Hond kastréiere losse géifs, respektiv firwat net?",
+      "positionOnCastration": "Wéi stees du zum Thema Kastratioun? Sollt ee vun dengen Hausdéieren nach net kastréiert sinn, géifs du en kastréiere loossen? W.e.g. erklär eis, firwat s du däin Hond kastréiere losse géifs, respektiv firwat net?",
       "homeOwnership": "Bass du Proprietär oder Locataire?",
       "homeType": "A wat fir enger Zort Wunnraum wunns du?",
       "homeTypeOther": "W.e.g. präziséieren",
       "fencedGarden": "Wanns du e Gaart hues, ass deen agezäunt?",
       "floor": "Op wéi enger Etage wunns du? Gëtt et e Lift?",
       "planToMoveOrRenovate": "Hues du an noer Zukunft geplangt ze plënneren? Bzw. si gréisser Renovatiounsaarbechte geplangt?",
-      "squareMeters": "Weivill Quadratmeter huet är Wunnfläche?",
+      "squareMeters": "Wéi vill Quadratmeter huet deng Wunnfläch?",
       "neighbourhood": "Wéi ass d'Ëmgéigend?",
       "closestGrassField": "Wéi wäit ass et bis bei déi nooste Wiss?",
       "dogHoursAloneDaily": "Wéi vill Stonne max. ass den Hond am Dag eleng?",
       "dailyWalks": "Wéi oft a wéi laang plangs du mam Hond spadséieren ze goen?",
-      "offLimitsAreas": "Ginn et Tabu Zone fir den Hond am Haushalt? Wou?",
-      "estimatedCosts": "Mat wéienge Käschte rechens am Ufank nom Anzéie vum Hond?",
-      "plannedDaysOff": "Plangs du dir Congé ze huele fir den Ufank nodeems den Hond ukënnt? Wéi lang?",
-      "canPickUpDogAtMeetingPoint": "Hues du d'Méiglechkeet den Hond mam Auto an enger Begleetpersoun ob en Treffpunkt sichen ze kommen?",
-      "consultedOtherShelters": "Hues du dech bei aner Déiereschutzorganisatioune fir en Hond ausfënneg gemaach?",
-      "preferences": "Wat wënsch du dir an engem Hond? Wéi sollt e sinn? Wéi soll en ausgesinn? Hues du Preferenzen?",
+      "offLimitsAreas": "Ginn et Tabuzonen fir den Hond am Haushalt? Wou?",
+      "estimatedCosts": "Mat wéi enge Käschte rechens du am Ufank nom Anzéie vum Hond?",
+      "plannedDaysOff": "Plangs du dir Congé ze huele fir den Ufank nodeems den Hond ukënnt? Wéi laang?",
+      "canPickUpDogAtMeetingPoint": "Hues du d'Méiglechkeet den Hond mam Auto an enger Begleetpersoun op en Treffpunkt sichen ze kommen?",
+      "consultedOtherShelters": "Hues du dech bei aneren Déiereschutzorganisatiounen fir en Hond ausfënneg gemaach?",
+      "preferences": "Wat wënschs du dir an engem Hond? Wéi sollt e sinn? Wéi soll en ausgesinn? Hues du Preferenzen?",
       "whyShelterDog": "Firwat hues du dech fir en Hond aus dem Déiereschutz entscheet?",
-      "awareOfBehaviourChangeAfterArrival": "Ass dir bewosst, dat Hënn aus déi aus dem Ausland kommen, sech charakterlech verännere kënnen, wann se bis an hirem Doheem ukommen?",
+      "awareOfBehaviourChangeAfterArrival": "Ass dir bewosst, dass Hënn, déi aus dem Ausland kommen, sech charakterlech verännere kënnen, wann se bis an hirem Doheem ukommen?",
       "expectedBehaviourAfterArrival": "Mat wéi enge Verhalensweise rechens du nom Ukomme vum Hond?",
-      "wouldHireDogTrainer": "Plangs du bei gréisseren Erausfuerderungen dir en Hondstrainer:in resp. eng Hondsschoul un d'Säit ze huelen?",
-      "hasReasonsToReturnDog": "Ginn et fir dech Grënn en Hond erëm of ze ginn?",
+      "wouldHireDogTrainer": "Plangs du bei gréisseren Erausfuerderungen dir en Hondstrainer / eng Hondstrainerin resp. eng Hondsschoul un d'Säit ze huelen?",
+      "hasReasonsToReturnDog": "Ginn et fir dech Grënn en Hond erëm ofzeginn?",
       "hasReturnedDogBefore": "Hues du scho missen en Hond ofginn?",
-      "willKeepDogUntilRehomed": "Falls et net mam Hond an ärer Liewenssituatioun passt, an eng néi Famill gesicht misst ginn, bass du prett den Hond bei dir ze halen an eis all méiglech Informatiounen zum Hond a Fotoen ze ginn, bis mir eng endgülteg Vermëttlung ofgeschloss hunn? Dat kéint heiansdo bis zu Méint daueren.",
-      "hasEmergencyCareOption": "Hues du d'Méiglechkeet den Hond ënner ze bréngen am Fall vun enger Erkrankung, enger Vakanz oder enger Situatioun déi net viraus ze gesinn ass?",
-      "holidayCaretaker": "Ween passt op den Hond op wann s du an d'Vakanz gees, respektiv an d'Klinik fir eng länger Zäit misst?",
-      "dogStaysWithIfSeparation": "Falls du an enger Partnerschaft oder Wunngemeinschaft liefs, hues du dir scho Gedanke gemaach, bei weem den Hond bléiwe géif?",
-      "consentToCheckupAfterAdoption": "Bass du domadder averstan, dat no der Adoptioun vum Hond eng Nokontroll duerchgefouert gëtt?",
+      "willKeepDogUntilRehomed": "Falls et net mam Hond an denger Liewenssituatioun passt, an eng nei Famill gesicht misst ginn, bass du prett den Hond bei dir ze halen an eis all méiglech Informatiounen zum Hond a Fotoen ze ginn, bis mir eng endgülteg Vermëttlung ofgeschloss hunn? Dat kéint heiansdo e puer Méint daueren.",
+      "hasEmergencyCareOption": "Hues du d'Méiglechkeet den Hond ënnerzebréngen am Fall vun enger Erkrankung, enger Vakanz oder enger Situatioun déi net virauszegesinn ass?",
+      "holidayCaretaker": "Wie passt op den Hond op wann s du an d'Vakanz gees, respektiv an d'Klinik fir eng länger Zäit misst?",
+      "dogStaysWithIfSeparation": "Falls du an enger Partnerschaft oder Wunngemeinschaft liews, hues du dir scho Gedanke gemaach, bei weem den Hond bleiwe géif?",
+      "consentToCheckupAfterAdoption": "Bass du domadder averstan, dass no der Adoptioun vum Hond eng Nokontroll duerchgefouert gëtt?",
       "earliestMoveInDate": "Ab wéini kann den Hond bei dir an d'Famill anzéien?",
       "otherDogsOfInterest": "Hues du nach Interesse un enger anerer Fellnues?",
       "otherQuestions": "Hues du nach Froen?",
@@ -396,7 +396,7 @@
       "consentToContact": "Duerfe mir Kontakt mat dir ophuelen?"
     },
     "statements": {
-      "answeredHonestly": "Jo, ech hunn d'Froen all éierlech beäntwert, a mir ass bewosst dat falsch Donnée zur Opléisung vum Schutzvertrag kënne féieren.",
+      "answeredHonestly": "Jo, ech hunn d'Froen all éierlech beäntwert, a mir ass bewosst, dass falsch Donnéeën zur Opléisung vum Schutzvertrag kënne féieren.",
       "consentToContact": "Jo, dir duerft Kontakt mat mir ophuelen."
     },
     "options": {
@@ -445,20 +445,20 @@
     "errors": {
       "required": "Dëst Feld ass obligatoresch.",
       "tooLong": "Dëst ass ze laang.",
-      "invalidEmail": "W.e.g. gëff eng gülteg E-Mail-Adress an.",
-      "invalidPhone": "W.e.g. gëff eng gülteg Telefonsnummer an.",
-      "invalidNumber": "W.e.g. gëff eng gülteg Zuel an.",
-      "invalidDate": "W.e.g. gëff e gülteg Datum an.",
+      "invalidEmail": "W.e.g. gëff eng gëlteg E-Mail-Adress an.",
+      "invalidPhone": "W.e.g. gëff eng gëlteg Telefonsnummer an.",
+      "invalidNumber": "W.e.g. gëff eng gëlteg Zuel an.",
+      "invalidDate": "W.e.g. gëff e gëltegen Datum an.",
       "mustBeAdult": "Du muss mindestens 18 Joer al sinn, fir ze adoptéieren.",
       "exclusiveOption": "Dës Äntwert kann net mat deenen aneren kombinéiert ginn.",
-      "honestyRequired": "W.e.g. bestätegt, dass du all d'Froen éierlech beäntwert hues.",
-      "contactRequired": "W.e.g. bestätegt, dass mir Kontakt mat dir ophuelen dierfen.",
+      "honestyRequired": "W.e.g. bestäteg, dass du all d'Froen éierlech beäntwert hues.",
+      "contactRequired": "W.e.g. bestäteg, dass mir Kontakt mat dir ophuelen dierfen.",
       "consentRequired": "W.e.g. akzeptéier d'Dateschutzerklärung, fir deng Ufro ze schécken.",
-      "rateLimited": "Ze vill Ufroen an ëmmer méi kuerzer Zäit. Probéiert et w.e.g. méi spéit nach eng Kéier.",
-      "sendFailed": "Entschëllegt, Är Ufro konnt net geschéckt ginn. Probéiert et w.e.g. méi spéit nach eng Kéier.",
-      "invalid": "Kontrolléiert w.e.g. Är Äntwerten a probéiert et nach eng Kéier."
+      "rateLimited": "Ze vill Ufroen an ze kuerzer Zäit. Probéier et w.e.g. méi spéit nach eng Kéier.",
+      "sendFailed": "Entschëlleg, deng Ufro konnt net geschéckt ginn. Probéier et w.e.g. méi spéit nach eng Kéier.",
+      "invalid": "Kontrolléier w.e.g. deng Äntwerten a probéier et nach eng Kéier."
     },
-    "success": "Merci! Är Adoptiounsufro ass ugekomm. E Fräiwëllege list se a mellt sech bei Iech."
+    "success": "Merci! Deng Adoptiounsufro ass ugekomm. E Fräiwëllege liest se a mellt sech bei dir."
   },
   "AdoptionEmail": {
     "subject": "Nei Adoptiounsufro fir {dogName}",
@@ -471,20 +471,20 @@
     },
     "backToAnimals": "Déieren, déi eng Famill sichen",
     "title": "Happy Endings",
-    "intro": "Dës Déieren hunn hiert neit Doheem fonnt. Merci un all, déi hinne eng Chance gi hunn.",
+    "intro": "Dës Déieren hunn hiert neit Doheem fonnt. Merci un jiddereen, deen hinnen eng Chance ginn huet.",
     "empty": "Hei erschéngen déi éischt Adoptiounen, soubal en Déier säin neit Doheem fonnt huet.",
     "card": {
       "adoptedOn": "Adoptéiert am {date}",
-      "story": "Liest iwwer {name}"
+      "story": "Lies iwwer {name}"
     }
   },
   "DogsPage": {
     "metadata": {
       "title": "Eis Hënn",
-      "description": "Léier déi gerettent Hënn aus Rumänien kennen, déi zu Lëtzebuerg op eng Famill waarden. Hues du een fonnt, deen dech laache léisst? Sot et eis."
+      "description": "Léier déi geretten Hënn aus Rumänien kennen, déi zu Lëtzebuerg op eng Famill waarden. Hues du een fonnt, deen dech laache léisst? So et eis."
     },
     "heading": "Adoptéier mech!",
-    "description": "All Hond hei gouf a Rumänien gerett, vum Veterinär gekuckt a vun engem Fräiwëllegen betreit. Hues du een fonnt, deen dech laache léisst? Sot eis et.",
+    "description": "All Hond hei gouf a Rumänien gerett, vum Veterinär gekuckt a vun engem Fräiwëllege betreit. Hues du een fonnt, deen dech laache léisst? So et eis.",
     "card": {
       "adoptMe": "Adoptéier mech!",
       "adopted": "Adoptéiert!",
@@ -500,7 +500,7 @@
     },
     "help": {
       "title": "Net sécher, wéi ee Hond zu dir passt?",
-      "body": "Erzielt eis vun denger Wunneng an denger Routine, a eis Fräiwëlleger proposéieren dir een Hond.",
+      "body": "Erziel eis vun denger Wunneng an denger Routine, an eis Fräiwëlleg proposéieren dir en Hond.",
       "cta": "Adoptiounsufro starten"
     },
     "filter": {
@@ -540,7 +540,7 @@
       "reverseHint": "nach eng Kéier wielen, fir d’Reiefolleg ëmzedréinen",
       "arrival": {
         "desc": "Ukommsdatum (neist als éischt)",
-        "asc": "Ukommsdatum (eeltst als éischt)"
+        "asc": "Ukommsdatum (eelst als éischt)"
       },
       "name": {
         "asc": "Numm (A–Z)",
@@ -548,11 +548,11 @@
       },
       "age": {
         "asc": "Alter (jéngst als éischt)",
-        "desc": "Alter (eeltst als éischt)"
+        "desc": "Alter (eelst als éischt)"
       }
     },
     "empty": "Hei sinn nach keng Déieren.",
-    "noMatch": "Keng Déieren passen zu dëse Filteren. Probéiert eng aner Kombinatioun."
+    "noMatch": "Keng Déieren passen zu dëse Filteren. Probéier eng aner Kombinatioun."
   },
   "AnimalPage": {
     "notFound": "D'Déier gouf an eisem Verzeechnes net fonnt.",
@@ -572,9 +572,9 @@
     "ask": "Weider Froen",
     "adopt": "Adoptiounsufro",
     "videosHeading": "Videoen",
-    "videoTitle": "Video vum {name}",
+    "videoTitle": "Video: {name}",
     "videoPlay": "Video ofspillen",
-    "videoPrivacy": "D'Video gëtt vu YouTube gelueden, wann Dir op Play dréckt.",
+    "videoPrivacy": "De Video gëtt vu YouTube gelueden, wann s du op Play drécks.",
     "videoWatchOn": "Op {platform} kucken",
     "videoNewTab": "(mécht an engem neien Tab op)"
   },
@@ -611,7 +611,7 @@
     },
     "impact": {
       "heading": "Dat kann deng Spend bewierken",
-      "food": "E Säck Iessen fir een Hond",
+      "food": "E Sak Iessen fir een Hond",
       "vaccination": "Eng Impfung an e Gesondheetscheck",
       "crate": "Eng Transportbox fir d’Rees",
       "journey": "Déi ganz Rees vun engem Hond op Lëtzebuerg"
@@ -632,7 +632,7 @@
       "monthly": "All Mount",
       "monthlyUnavailable": "Monatlech Spenden sinn nach net méiglech. Wiel fir de Moment w.e.g. eemol.",
       "presetsLabel": "Wiel eng Zomm",
-      "amountLabel": "Oder wiel deng eege Zomm (€)",
+      "amountLabel": "Oder wiel deng eegen Zomm (€)",
       "amountPlaceholder": "z. B. 40",
       "invalidAmount": "Gëff w.e.g. eng Zomm vun op d'mannst {min} an, z. B. 40.",
       "amount": "{value} €",
@@ -649,7 +649,7 @@
   },
   "AnimalPreview": {
     "contact": "{gender, select, male {Dir frot nom} female {Dir frot no der} other {Dir frot no}}",
-    "adoption": "Dir wëllt adoptéieren",
+    "adoption": "Du wëlls adoptéieren",
     "loading": "D’Déier gëtt gelueden"
   },
   "Age": {
@@ -702,7 +702,7 @@
       "vaccinated": "Geimpft",
       "microchipped": "Gechipt",
       "dewormed": "Entwuermt",
-      "neutered": "Kastréiert an Stériliséiert",
+      "neutered": "Kastréiert a steriliséiert",
       "tested": "Getest",
       "testedCat": "Getest FIV/FELV",
       "euPassport": "EU Pass"
@@ -710,8 +710,8 @@
     "healthHint": {
       "vaccinated": "Duerch Impfunge géint heefeg Infektiounskrankheeten geschützt.",
       "microchipped": "Huet e klenge Chip ënner der Haut mat enger eenzegaarteger Nummer.",
-      "dewormed": "Géint Wierm an Flou behandelt.",
-      "neutered": "Ass operéiert, sou dass et keng ongewollte Welpen ginn.",
+      "dewormed": "Géint Wierm a Fléi behandelt.",
+      "neutered": "Ass operéiert, sou dass et keng ongewollt Welpe gëtt.",
       "tested": "Op heefeg Infektiounskrankheeten getest.",
       "testedCat": "Op d'Kazevirussen FIV a FeLV getest.",
       "euPassport": "Dat offiziellt Dokument fir mat engem Déier duerch d'EU ze reesen."
@@ -734,13 +734,13 @@
       "vestibularDisease": "Vestibularkrankheet",
       "hydrocephalus": "Hydrozephalus",
       "cognitiveDysfunction": "Kognitiv Dysfunktioun (Demenz)",
-      "diabetes": "Diabetis",
+      "diabetes": "Diabetes",
       "heartworm": "Häerzwuerm-positiv",
       "fiv": "FIV-positiv",
       "felv": "FeLV-positiv",
       "allergies": "Allergien",
       "incontinence": "Inkontinenz",
-      "other": "Anerer (kuck Notiz)"
+      "other": "Aner (kuck Notiz)"
     },
     "behaviours": {
       "separationAnxiety": "Trennungsangscht",

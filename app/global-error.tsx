@@ -18,7 +18,7 @@ const copy = {
   lb: {
     title: "Et ass eppes schifgaangen",
     description:
-      "Entschëllegt, dës Säit konnt net gelueden ginn. Probéiert w.e.g. nach eng Kéier.",
+      "Entschëlleg, dës Säit konnt net gelueden ginn. Probéier w.e.g. nach eng Kéier.",
     retry: "Nach eng Kéier probéieren",
   },
   en: {
