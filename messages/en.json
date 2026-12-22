@@ -4,6 +4,14 @@
     "home": "Home",
     "about": "About",
     "dogs": "Dogs",
+    "dogsMenu": {
+      "label": "Dog filters",
+      "young": "Puppies & Young dogs",
+      "female": "Female dogs",
+      "male": "Male dogs",
+      "senior": "Seniors",
+      "urgent": "Urgent cases"
+    },
     "adopt": "Adopt",
     "events": "Events",
     "news": "News",

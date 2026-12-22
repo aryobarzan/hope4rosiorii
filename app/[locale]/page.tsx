@@ -83,21 +83,15 @@ export default function Home() {
       {/* Brand values (H-O-P-E) */}
       <section
         aria-label="Hope Opportunity Passion Empathy"
-        className="relative isolate w-full overflow-hidden bg-button text-white"
+        className="w-full overflow-hidden bg-button text-white"
       >
-        <div className="page-container relative py-10 md:py-14">
-          {/* Anchored to the container (not the full-width band) so they stay next to the row. */}
-          <DecorativeIcon
-            icon={Rose}
-            className="hidden md:block top-1/2 -translate-y-1/2 -left-40 size-36 -rotate-90 text-pale opacity-50"
-            filled={false}
+        <div className="page-container flex items-center justify-center gap-6 py-8 md:py-10 xl:gap-10">
+          <Rose
+            aria-hidden="true"
+            focusable="false"
+            fill="none"
             strokeWidth={0.75}
-          />
-          <DecorativeIcon
-            icon={Rose}
-            className="hidden md:block top-1/2 -translate-y-1/2 -right-40 size-36 rotate-90 -scale-x-100 text-pale opacity-50"
-            filled={false}
-            strokeWidth={0.75}
+            className="hidden size-24 shrink-0 -rotate-90 text-pale opacity-50 lg:block xl:size-28"
           />
           <ul className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 sm:gap-x-7">
             {HOPE_VALUES.map(({ initial, rest }, index) => (
@@ -118,6 +112,13 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <Rose
+            aria-hidden="true"
+            focusable="false"
+            fill="none"
+            strokeWidth={0.75}
+            className="hidden size-24 shrink-0 rotate-90 -scale-x-100 text-pale opacity-50 lg:block xl:size-28"
+          />
         </div>
       </section>
       {/* Featured animals */}

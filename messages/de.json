@@ -4,6 +4,14 @@
     "home": "Startseite",
     "about": "Über uns",
     "dogs": "Hunde",
+    "dogsMenu": {
+      "label": "Hundefilter",
+      "young": "Welpen & Junghunde",
+      "female": "Hündinnen",
+      "male": "Rüden",
+      "senior": "Senioren",
+      "urgent": "Notfälle"
+    },
     "adopt": "Adoptieren",
     "events": "Veranstaltungen",
     "news": "Neuigkeiten",

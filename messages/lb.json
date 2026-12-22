@@ -4,6 +4,14 @@
     "home": "Startsäit",
     "about": "Iwwer eis",
     "dogs": "Hënn",
+    "dogsMenu": {
+      "label": "Filtere fir Hënn",
+      "young": "Welpen & Jonk Hënn",
+      "female": "Weiblech Hënn",
+      "male": "Ridden",
+      "senior": "Oldies",
+      "urgent": "Noutfäll"
+    },
     "adopt": "Adoptéieren",
     "events": "Evenementer",
     "news": "Neiegkeeten",

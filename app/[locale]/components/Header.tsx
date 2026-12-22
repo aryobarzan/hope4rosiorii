@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
+import DogsNavMenu from "./DogsNavMenu";
 import { HandCoins } from "lucide-react";
 
 // No "Home" entry: the logo links home.
@@ -145,17 +146,25 @@ export default function Header() {
           aria-label={t("label")}
           className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b-2 border-pale bg-page px-4 py-4 xl:static xl:ml-auto xl:flex xl:flex-row xl:items-center xl:gap-4 xl:border-0 xl:bg-transparent xl:p-0`}
         >
-          {links.map(({ href, key }) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={isActive(href) ? "page" : undefined}
-              onClick={close}
-              className="nav-link"
-            >
-              {t(key)}
-            </Link>
-          ))}
+          {links.map(({ href, key }) =>
+            key === "dogs" ? (
+              <DogsNavMenu
+                key={href}
+                active={isActive(href)}
+                onNavigate={close}
+              />
+            ) : (
+              <Link
+                key={href}
+                href={href}
+                aria-current={isActive(href) ? "page" : undefined}
+                onClick={close}
+                className="nav-link"
+              >
+                {t(key)}
+              </Link>
+            ),
+          )}
           {/* fill the width on mobile, shrink to content otherwise */}
           <Link
             href="/donate"
