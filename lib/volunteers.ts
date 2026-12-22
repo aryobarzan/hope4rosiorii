@@ -6,7 +6,6 @@
 export type Volunteer = {
   id: number;
   name: string;
-  position: string;
   caption: string;
 };
 
@@ -14,25 +13,21 @@ const volunteers: Volunteer[] = [
   {
     id: 1,
     name: "VICKY CONTATO",
-    position: "[position]",
     caption: "[caption]",
   },
   {
     id: 2,
-    name: "[NAME]",
-    position: "[position]",
+    name: "SARA HOFFMANN",
     caption: "[caption]",
   },
   {
     id: 3,
     name: "[NAME]",
-    position: "[position]",
     caption: "[caption]",
   },
   {
     id: 4,
     name: "[NAME]",
-    position: "[position]",
     caption: "[caption]",
   },
 ];
