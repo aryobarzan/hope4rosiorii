@@ -283,21 +283,25 @@ export function AnimalList({
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
         {/* SpeciesPills: Dogs / Cats */}
         {hasBothSpecies && <SpeciesPills filters={filters} />}
-        {hasPanel && (
-          <FilterSheet
-            activeCount={chips.length}
-            resultCount={visible.length}
-            status={status}
-          >
-            {options}
-          </FilterSheet>
-        )}
-
-        <div className="ms-auto flex items-center gap-2">
-          {/* ViewToggle (Grid / List) */}
-          <ViewToggle value={view} onChange={setView} />
-          {/* SortMenu */}
-          <SortMenu filters={filters} />
+        {/* Below sm this group is a row of its own, with the Filters button at
+            its left edge and the view and sort buttons at its right edge. From
+            sm up it shrinks to its content at the end of the species row. */}
+        <div className="flex w-full flex-wrap items-center gap-x-1 gap-y-2 sm:ms-auto sm:w-auto sm:gap-x-2">
+          {hasPanel && (
+            <FilterSheet
+              activeCount={chips.length}
+              resultCount={visible.length}
+              status={status}
+            >
+              {options}
+            </FilterSheet>
+          )}
+          <div className="ms-auto flex items-center gap-2">
+            {/* ViewToggle (Grid / List) */}
+            <ViewToggle value={view} onChange={setView} />
+            {/* SortMenu */}
+            <SortMenu filters={filters} />
+          </div>
         </div>
       </div>
       {/* lg:grid-cols-[16rem_1fr] - 2 columns: 1st column (filters) has fixed width 16rem, 2nd column is the animal list/grid container, which receives the remaining space with 1fr. */}

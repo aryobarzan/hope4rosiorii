@@ -2,6 +2,7 @@
 
 import { useId, useRef } from "react";
 import { useTranslations } from "next-intl";
+import { SlidersHorizontal } from "lucide-react";
 
 // The filters below the lg breakpoint: one "Filters" button that opens a bottom
 // sheet. It is a native <dialog> opened with showModal(), so the browser gives
@@ -28,9 +29,11 @@ export default function FilterSheet({
     <>
       <button
         type="button"
+        aria-haspopup="dialog"
         onClick={() => dialog.current?.showModal()}
         className={`${activeCount > 0 ? "filled-button" : "outlined-button"} font-bold lg:hidden`}
       >
+        <SlidersHorizontal aria-hidden="true" className="size-5 shrink-0" />
         {activeCount > 0 ? t("openCount", { count: activeCount }) : t("open")}
       </button>
 
