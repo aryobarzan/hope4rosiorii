@@ -31,6 +31,13 @@ export type LocalizedString = {
   de?: string;
 };
 
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
 export type SiteSettings = {
   _id: string;
   _type: "siteSettings";
@@ -38,6 +45,14 @@ export type SiteSettings = {
   _updatedAt: string;
   _rev: string;
   contactEmail?: string;
+  heroImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
   socialLinks?: {
     facebook?: string;
     instagram?: string;
@@ -57,11 +72,20 @@ export type SiteSettings = {
   };
 };
 
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
 };
 
 export type Sponsor = {
@@ -83,22 +107,6 @@ export type Sponsor = {
   description?: LocalizedText;
   since?: string;
   featured?: boolean;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
 };
 
 export type EventReference = {
@@ -551,11 +559,11 @@ export type Geopoint = {
 export type AllSanitySchemaTypes =
   | LocalizedText
   | LocalizedString
-  | SiteSettings
   | SanityImageAssetReference
-  | Sponsor
+  | SiteSettings
   | SanityImageCrop
   | SanityImageHotspot
+  | Sponsor
   | EventReference
   | AnimalReference
   | Post
@@ -647,10 +655,11 @@ export type UPDATES_QUERY_RESULT = Array<{
 
 // Source: ../hope4rosiorii/lib/sanity/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: *[_id == "siteSettings"][0] {    contactEmail,    socialLinks,    bank,    paypalUrl,    impactAmounts  }
+// Query: *[_id == "siteSettings"][0] {    contactEmail,    heroImage{      alt,      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hotspot": hotspot{x, y}    },    socialLinks,    bank,    paypalUrl,    impactAmounts  }
 export type SITE_SETTINGS_QUERY_RESULT =
   | {
       contactEmail: null;
+      heroImage: null;
       socialLinks: null;
       bank: null;
       paypalUrl: null;
@@ -658,6 +667,16 @@ export type SITE_SETTINGS_QUERY_RESULT =
     }
   | {
       contactEmail: string | null;
+      heroImage: {
+        alt: string | null;
+        url: string | null;
+        width: number | null;
+        height: number | null;
+        hotspot: {
+          x: number | null;
+          y: number | null;
+        } | null;
+      } | null;
       socialLinks: {
         facebook?: string;
         instagram?: string;

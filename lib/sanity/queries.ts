@@ -96,6 +96,13 @@ export const UPDATES_QUERY = defineQuery(`
 export const SITE_SETTINGS_QUERY = defineQuery(`
   *[_id == "siteSettings"][0] {
     contactEmail,
+    heroImage{
+      alt,
+      "url": asset->url,
+      "width": asset->metadata.dimensions.width,
+      "height": asset->metadata.dimensions.height,
+      "hotspot": hotspot{x, y}
+    },
     socialLinks,
     bank,
     paypalUrl,

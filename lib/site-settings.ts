@@ -30,6 +30,7 @@ export async function getSiteSettings() {
   const d = SETTINGS_DEFAULTS;
   return {
     contactEmail: s?.contactEmail ?? d.contactEmail,
+    heroImage: s?.heroImage?.url ? s.heroImage : null,
     instagramUrl: s?.socialLinks?.instagram ?? d.instagramUrl,
     facebookUrl: s?.socialLinks?.facebook ?? d.facebookUrl,
     tiktokUrl: s?.socialLinks?.tiktok ?? d.tiktokUrl,

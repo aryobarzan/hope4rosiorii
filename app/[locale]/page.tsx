@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { Suspense } from "react";
-import HighlightedAnimal, {
-  HighlightedAnimalSkeleton,
-} from "./components/HighlightedAnimal";
+import HeroImage, { HeroImageSkeleton } from "./components/HeroImage";
 import FeaturedAnimals from "./components/FeaturedAnimals";
 import HappyEndingsSection from "./components/HappyEndingsSection";
 import MeetTheDogsButton from "./components/MeetTheDogsButton";
@@ -52,7 +50,7 @@ export default function Home() {
           className="-top-10 -right-10 size-64 md:size-96 -rotate-90 text-pale"
           strokeWidth={1}
         />
-        <div className="page-container page-section flex flex-col gap-8 md:flex-row">
+        <div className="page-container page-section flex flex-col gap-8 md:flex-row md:items-center">
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-1">
               <p className="text-lg font-bold text-link">{t("eyebrow")}</p>
@@ -75,8 +73,8 @@ export default function Home() {
             </Suspense>
           </div>
 
-          <Suspense fallback={<HighlightedAnimalSkeleton />}>
-            <HighlightedAnimal />
+          <Suspense fallback={<HeroImageSkeleton />}>
+            <HeroImage />
           </Suspense>
         </div>
       </section>

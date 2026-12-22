@@ -1,7 +1,7 @@
 import { PawPrint } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { getAnimals, getHighlightedAnimal } from "@/lib/animals";
+import { getAnimals } from "@/lib/animals";
 import AnimalCard from "./AnimalCard";
 import SectionHeading from "./SectionHeading";
 
@@ -12,19 +12,18 @@ const MAX_FEATURED = 3;
 // renders nothing, instead of a heading and a button above an empty row.
 //
 // The row is the ones editors marked `featured`, or, if none are, the first
-// available ones. The animal already shown in the hero is left out, unless it
-// is the only one available, so the row is not empty.
+// available ones.
 export default async function FeaturedAnimals() {
   const t = await getTranslations("HomePage");
   const locale = await getLocale();
   const animals = await getAnimals(locale);
 
-  const hero = getHighlightedAnimal(animals);
   const available = animals.filter((animal) => animal.status === "available");
-  const others = available.filter((animal) => animal._id !== hero?._id);
-  const pool = others.length > 0 ? others : available;
-  const featured = pool.filter((animal) => animal.featured);
-  const shown = (featured.length > 0 ? featured : pool).slice(0, MAX_FEATURED);
+  const featured = available.filter((animal) => animal.featured);
+  const shown = (featured.length > 0 ? featured : available).slice(
+    0,
+    MAX_FEATURED,
+  );
 
   if (shown.length === 0) return null;
 
