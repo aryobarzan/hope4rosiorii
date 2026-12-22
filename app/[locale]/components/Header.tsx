@@ -5,8 +5,21 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
 import LanguageSwitcher from "./LanguageSwitcher";
-import DogsNavMenu from "./DogsNavMenu";
+import NavDropdown, { type NavDropdownItem } from "./NavDropdown";
 import { HandCoins } from "lucide-react";
+
+const DOG_MENU_ITEMS = [
+  { key: "young", href: { pathname: "/animals", query: { age: "young" } } },
+  { key: "female", href: { pathname: "/animals", query: { gender: "female" } } },
+  { key: "male", href: { pathname: "/animals", query: { gender: "male" } } },
+  { key: "senior", href: { pathname: "/animals", query: { age: "senior" } } },
+  { key: "urgent", href: { pathname: "/animals", query: { needs: "any" } } },
+] as const;
+
+const ADOPT_MENU_ITEMS = [
+  { key: "steps", href: { pathname: "/adoption-info", hash: "steps" } },
+  { key: "important", href: { pathname: "/adoption-info", hash: "important" } },
+] as const;
 
 // No "Home" entry: the logo links home.
 const links = [
@@ -146,14 +159,42 @@ export default function Header() {
           aria-label={t("label")}
           className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col gap-1 border-b-2 border-pale bg-page px-4 py-4 xl:static xl:ml-auto xl:flex xl:flex-row xl:items-center xl:gap-4 xl:border-0 xl:bg-transparent xl:p-0`}
         >
-          {links.map(({ href, key }) =>
-            key === "dogs" ? (
-              <DogsNavMenu
-                key={href}
-                active={isActive(href)}
-                onNavigate={close}
-              />
-            ) : (
+          {links.map(({ href, key }) => {
+            if (key === "dogs") {
+              const items: NavDropdownItem[] = DOG_MENU_ITEMS.map((item) => ({
+                ...item,
+                label: t(`dogsMenu.${item.key}`),
+              }));
+              return (
+                <NavDropdown
+                  key={href}
+                  href={href}
+                  label={t(key)}
+                  menuLabel={t("dogsMenu.label")}
+                  items={items}
+                  active={isActive(href)}
+                  onNavigate={close}
+                />
+              );
+            }
+            if (key === "adopt") {
+              const items: NavDropdownItem[] = ADOPT_MENU_ITEMS.map((item) => ({
+                ...item,
+                label: t(`adoptMenu.${item.key}`),
+              }));
+              return (
+                <NavDropdown
+                  key={href}
+                  href={href}
+                  label={t(key)}
+                  menuLabel={t("adoptMenu.label")}
+                  items={items}
+                  active={isActive(href) || isActive("/adoption-info")}
+                  onNavigate={close}
+                />
+              );
+            }
+            return (
               <Link
                 key={href}
                 href={href}
@@ -163,8 +204,8 @@ export default function Header() {
               >
                 {t(key)}
               </Link>
-            ),
-          )}
+            );
+          })}
           {/* fill the width on mobile, shrink to content otherwise */}
           <Link
             href="/donate"

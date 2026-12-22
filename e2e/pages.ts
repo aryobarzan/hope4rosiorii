@@ -7,6 +7,7 @@ export const pages = [
   ["animals", "/animals"],
   ["events", "/events"],
   ["adopt", "/adopt"],
+  ["adoption info", "/adoption-info"],
   ["about", "/about"],
   ["contact", "/contact"],
   ["donate", "/donate"],

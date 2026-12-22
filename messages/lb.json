@@ -12,7 +12,12 @@
       "senior": "Oldies",
       "urgent": "Noutfäll"
     },
-    "adopt": "Adoptéieren",
+    "adopt": "Adoptioun",
+    "adoptMenu": {
+      "label": "Adoptiounsinformatiounen",
+      "steps": "Oflaaf",
+      "important": "Wichteg Gedanken"
+    },
     "events": "Evenementer",
     "news": "Neiegkeeten",
     "contact": "Kontakt",
@@ -291,6 +296,23 @@
     "imageAlt": "E geruttenen Hond, deen sech géint en Zonk dréckt an an d'Kamera kuckt",
     "headingVolunteers": "Léiert d'Fräiwëlleg kennen",
     "socialLabel": "{name} op {platform}"
+  },
+  "AdoptionInfoPage": {
+    "metadata": {
+      "title": "Adoptiounsinformatiounen",
+      "description": "[Placeholder: Kuerz Beschreiwung vum Adoptiounsoflaaf a wichteg Gedanken virun enger Adoptioun.]"
+    },
+    "title": "Adoptiounsinformatiounen",
+    "intro": "[Placeholder: Aféierung iwwer d'Adoptioun bei Hope 4 Rosiorii.]",
+    "steps": {
+      "heading": "Oflaaf",
+      "body": "[Placeholder: Beschreiwung vum Adoptiounsoflaaf.]"
+    },
+    "important": {
+      "heading": "Wichteg Gedanken",
+      "body": "[Placeholder: Wichteg Saachen, un déi een virun enger Adoptioun denke soll.]"
+    },
+    "cta": "Adoptiounsufro starten"
   },
   "AdoptPage": {
     "metadata": {

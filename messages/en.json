@@ -12,7 +12,12 @@
       "senior": "Seniors",
       "urgent": "Urgent cases"
     },
-    "adopt": "Adopt",
+    "adopt": "Adoption",
+    "adoptMenu": {
+      "label": "Adoption information",
+      "steps": "Process",
+      "important": "Before you adopt"
+    },
     "events": "Events",
     "news": "News",
     "contact": "Contact",
@@ -291,6 +296,23 @@
     "imageAlt": "A rescue dog pressed up against a fence, looking at the camera",
     "headingVolunteers": "Meet the volunteers",
     "socialLabel": "{name} on {platform}"
+  },
+  "AdoptionInfoPage": {
+    "metadata": {
+      "title": "Adoption information",
+      "description": "[Placeholder: Short description of the adoption process and important things to consider before adopting.]"
+    },
+    "title": "Adoption information",
+    "intro": "[Placeholder: Introduction to adopting with Hope 4 Rosiorii.]",
+    "steps": {
+      "heading": "Process",
+      "body": "[Placeholder: Description of the adoption process.]"
+    },
+    "important": {
+      "heading": "Before you adopt",
+      "body": "[Placeholder: Important things to keep in mind before adopting.]"
+    },
+    "cta": "Start an adoption request"
   },
   "AdoptPage": {
     "metadata": {

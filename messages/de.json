@@ -12,7 +12,12 @@
       "senior": "Senioren",
       "urgent": "Notfälle"
     },
-    "adopt": "Adoptieren",
+    "adopt": "Adoption",
+    "adoptMenu": {
+      "label": "Informationen zur Adoption",
+      "steps": "Ablauf",
+      "important": "Wichtige Gedanken"
+    },
     "events": "Veranstaltungen",
     "news": "Neuigkeiten",
     "contact": "Kontakt",
@@ -291,6 +296,23 @@
     "imageAlt": "Ein geretteter Hund, der sich an einen Zaun drückt und in die Kamera schaut",
     "headingVolunteers": "Lerne die Ehrenamtlichen kennen",
     "socialLabel": "{name} auf {platform}"
+  },
+  "AdoptionInfoPage": {
+    "metadata": {
+      "title": "Informationen zur Adoption",
+      "description": "[Placeholder: Kurze Beschreibung des Adoptionsablaufs und wichtiger Gedanken vor einer Adoption.]"
+    },
+    "title": "Informationen zur Adoption",
+    "intro": "[Placeholder: Einführung in die Adoption bei Hope 4 Rosiorii.]",
+    "steps": {
+      "heading": "Ablauf",
+      "body": "[Placeholder: Beschreibung des Adoptionsablaufs.]"
+    },
+    "important": {
+      "heading": "Wichtige Gedanken",
+      "body": "[Placeholder: Wichtige Dinge, an die man vor einer Adoption denken sollte.]"
+    },
+    "cta": "Adoptionsanfrage starten"
   },
   "AdoptPage": {
     "metadata": {

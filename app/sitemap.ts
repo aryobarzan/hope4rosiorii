@@ -13,6 +13,7 @@ const staticPaths = [
   "/happy-endings",
   "/events",
   "/adopt",
+  "/adoption-info",
   "/news",
   "/about",
   "/contact",

@@ -1,38 +1,39 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect, useId, useRef, useState, type ComponentProps } from "react";
 import { ChevronDown } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
-const DOG_FILTER_LINKS = [
-  { key: "young", href: { pathname: "/animals", query: { age: "young" } } },
-  {
-    key: "female",
-    href: { pathname: "/animals", query: { gender: "female" } },
-  },
-  { key: "male", href: { pathname: "/animals", query: { gender: "male" } } },
-  { key: "senior", href: { pathname: "/animals", query: { age: "senior" } } },
-  { key: "urgent", href: { pathname: "/animals", query: { needs: "any" } } },
-] as const;
+export type NavDropdownItem = {
+  key: string;
+  label: string;
+  href: ComponentProps<typeof Link>["href"];
+};
 
 const HOVER_CLOSE_DELAY_MS = 150;
 // Matches Header's single-row breakpoint (`xl` / 80rem)
 const DESKTOP_QUERY = "(min-width: 80rem)";
 
-// Split navigation link + disclosure chevron: clicking "Dogs" always opens
-// /animals directly, while the chevron toggles the filtered shortcuts (and on
-// desktop mouse hover opens them too, with a small close delay and zero dead
-// gap so moving onto the panel never dismisses it). Uses a plain disclosure
-// (not role="menu"), matching LanguageSwitcher.
-export default function DogsNavMenu({
+// Split navigation link + disclosure chevron: clicking the label navigates
+// directly, while the chevron toggles the dropdown (and desktop mouse hover
+// opens it too, with a short close delay and zero dead gap so moving onto the
+// panel never dismisses it). Uses a plain disclosure (not role="menu"),
+// matching LanguageSwitcher.
+export default function NavDropdown({
+  href,
+  label,
+  menuLabel,
+  items,
   active,
   onNavigate,
 }: {
+  href: ComponentProps<typeof Link>["href"];
+  label: string;
+  menuLabel: string;
+  items: readonly NavDropdownItem[];
   active: boolean;
   onNavigate: () => void;
 }) {
-  const t = useTranslations("Nav");
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -107,17 +108,17 @@ export default function DogsNavMenu({
     >
       <div className="flex items-center">
         <Link
-          href="/animals"
+          href={href}
           aria-current={active ? "page" : undefined}
           onClick={handleNavigate}
           className="nav-link flex-1 xl:flex-none xl:pr-1"
         >
-          {t("dogs")}
+          {label}
         </Link>
         <button
           ref={button}
           type="button"
-          aria-label={t("dogsMenu.label")}
+          aria-label={menuLabel}
           aria-expanded={open}
           aria-controls={listId}
           onClick={() => {
@@ -141,14 +142,14 @@ export default function DogsNavMenu({
             id={listId}
             className="flex flex-col gap-1 pl-4 pt-1 xl:w-max xl:min-w-52 xl:gap-0 xl:rounded-2xl xl:bg-card xl:p-1 xl:shadow-lg"
           >
-            {DOG_FILTER_LINKS.map(({ key, href }) => (
-              <li key={key}>
+            {items.map((item) => (
+              <li key={item.key}>
                 <Link
-                  href={href}
+                  href={item.href}
                   onClick={handleNavigate}
                   className="flex min-h-11 items-center rounded-xl px-4 text-ink hover:bg-card active:bg-blush focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink xl:hover:bg-pale xl:active:bg-[color-mix(in_srgb,var(--color-pale),black_12%)]"
                 >
-                  {t(`dogsMenu.${key}`)}
+                  {item.label}
                 </Link>
               </li>
             ))}
