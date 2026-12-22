@@ -15,6 +15,8 @@ export default function AdoptionInfoPage() {
   return (
     <div className="page-container page-section flex flex-col gap-10">
       <div className="flex flex-col gap-2">
+        {/* The Luxembourgish title is one long word. Its message has a soft hyphen
+            (\u00AD), which only shows where the word has to break to fit. */}
         <h1 className="font-heading text-5xl">{t("title")}</h1>
         <p className="max-w-prose text-muted">{t("intro")}</p>
       </div>

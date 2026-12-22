@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ComponentProps } from "react";
+import { useEffect, useId, useRef, type ComponentProps } from "react";
 import { ChevronDown } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 
@@ -18,13 +18,16 @@ const DESKTOP_QUERY = "(min-width: 80rem)";
 // directly, while the chevron toggles the dropdown (and desktop mouse hover
 // opens it too, with a short close delay and zero dead gap so moving onto the
 // panel never dismisses it). Uses a plain disclosure (not role="menu"),
-// matching LanguageSwitcher.
+// matching LanguageSwitcher. Header owns the open state, so that opening one
+// dropdown closes the other at once instead of after its close delay.
 export default function NavDropdown({
   href,
   label,
   menuLabel,
   items,
   active,
+  open,
+  onOpenChange,
   onNavigate,
 }: {
   href: ComponentProps<typeof Link>["href"];
@@ -32,9 +35,10 @@ export default function NavDropdown({
   menuLabel: string;
   items: readonly NavDropdownItem[];
   active: boolean;
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
   onNavigate: () => void;
 }) {
-  const [open, setOpen] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -55,12 +59,12 @@ export default function NavDropdown({
     if (!open) return;
     function onPointerDown(event: PointerEvent) {
       if (!container.current?.contains(event.target as Node)) {
-        setOpen(false);
+        onOpenChange(false);
       }
     }
     function onKeyDown(event: KeyboardEvent) {
       if (event.key === "Escape") {
-        setOpen(false);
+        onOpenChange(false);
         button.current?.focus();
       }
     }
@@ -70,7 +74,7 @@ export default function NavDropdown({
       document.removeEventListener("pointerdown", onPointerDown);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, [open]);
+  }, [open, onOpenChange]);
 
   const isDesktop = () =>
     typeof window !== "undefined" && window.matchMedia(DESKTOP_QUERY).matches;
@@ -78,18 +82,18 @@ export default function NavDropdown({
   const handlePointerEnter = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse" || !isDesktop()) return;
     clearCloseTimer();
-    setOpen(true);
+    onOpenChange(true);
   };
 
   const handlePointerLeave = (event: React.PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse" || !isDesktop()) return;
     clearCloseTimer();
-    closeTimer.current = setTimeout(() => setOpen(false), HOVER_CLOSE_DELAY_MS);
+    closeTimer.current = setTimeout(() => onOpenChange(false), HOVER_CLOSE_DELAY_MS);
   };
 
   const handleNavigate = () => {
     clearCloseTimer();
-    setOpen(false);
+    onOpenChange(false);
     onNavigate();
   };
 
@@ -102,7 +106,7 @@ export default function NavDropdown({
       onBlur={(event) => {
         if (!container.current?.contains(event.relatedTarget as Node | null)) {
           clearCloseTimer();
-          setOpen(false);
+          onOpenChange(false);
         }
       }}
     >
@@ -123,7 +127,7 @@ export default function NavDropdown({
           aria-controls={listId}
           onClick={() => {
             clearCloseTimer();
-            setOpen((value) => !value);
+            onOpenChange(!open);
           }}
           className="inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-ink hover:bg-card active:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink xl:w-9 xl:rounded-md xl:hover:bg-pale/60"
         >

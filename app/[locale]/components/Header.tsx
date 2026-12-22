@@ -48,6 +48,13 @@ export default function Header() {
   // simply no longer matches
   const open = openedAt === pathname;
 
+  // One value for all dropdowns, so two can never be open at the same time
+  const [openMenu, setOpenMenu] = useState<"dogs" | "adopt" | null>(null);
+  const changeMenu = (key: "dogs" | "adopt", next: boolean) =>
+    // Close only the menu that asked for it: the delayed close of the dropdown
+    // the pointer just left must not close the one it moved to
+    setOpenMenu((current) => (next ? key : current === key ? null : current));
+
   // Subscribes to a browser event outside React, which is what effects are for
   useEffect(() => {
     // No listener while closed, so we are not handling every keystroke
@@ -173,6 +180,8 @@ export default function Header() {
                   menuLabel={t("dogsMenu.label")}
                   items={items}
                   active={isActive(href)}
+                  open={openMenu === key}
+                  onOpenChange={(next) => changeMenu(key, next)}
                   onNavigate={close}
                 />
               );
@@ -190,6 +199,8 @@ export default function Header() {
                   menuLabel={t("adoptMenu.label")}
                   items={items}
                   active={isActive(href) || isActive("/adoption-info")}
+                  open={openMenu === key}
+                  onOpenChange={(next) => changeMenu(key, next)}
                   onNavigate={close}
                 />
               );
