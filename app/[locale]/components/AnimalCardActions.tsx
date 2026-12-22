@@ -99,7 +99,7 @@ export default function AnimalCardActions({
               aria-hidden="true"
               className="size-4 shrink-0 text-link"
             />
-            <span>{tAnimalPage("adopt", { name })}</span>
+            <span>{tAnimalPage("adopt")}</span>
           </Link>
         </li>
         <li>
@@ -112,7 +112,7 @@ export default function AnimalCardActions({
               aria-hidden="true"
               className="size-4 shrink-0 text-link"
             />
-            <span>{tAnimalPage("ask", { name })}</span>
+            <span>{tAnimalPage("ask")}</span>
           </Link>
         </li>
       </ul>

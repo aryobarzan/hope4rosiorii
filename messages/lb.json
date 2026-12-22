@@ -9,13 +9,13 @@
     "news": "Neiegkeeten",
     "contact": "Kontakt",
     "donate": "Spenden",
-    "tagline": "Hënnenrettung",
+    "tagline": "Déiereschutz",
     "language": "Sprooch",
     "menu": "Menü",
     "skipToContent": "Zum Inhalt sprangen"
   },
   "Footer": {
-    "tagline": "Eng vu Fräiwëllegen gefouert Associatioun ouni Gewënnzil, déi gerette Hënn aus Rumänien op Lëtzebuerg bréngt.",
+    "tagline": "Eng vu Fräiwëllege gefouert Déiereschutzorganisatioun.",
     "explore": "Entdeckt",
     "ourDogs": "Eis Hënn",
     "happyEndings": "Happy Endings",
@@ -27,40 +27,21 @@
     "metadata": {
       "description": "E Veräin vu Fräiwëllegen, dee gerettent Hënn aus Rumänien op Lëtzebuerg bréngt. Léier d'Hënn kennen, déi op eng Famill waarden."
     },
-    "eyebrow": "Vu Fräiwëllegen gefouert · Ouni Gewënnzil",
-    "heading": "A Rumänien gerett. Si hoffen op en <accent>Doheem</accent> zu Lëtzebuerg.",
-    "description": "Mir bréngen Hënn aus Rumänien op Lëtzebuerg a hëllefen hinnen, Famillje ze fannen, déi si gär hunn. Jidderee vun eisem Team ass fräiwëlleg, a jiddwereen Hond huet een, deen säin Numm kennt.",
+    "eyebrow": "Fräiwëlleg mat Häerz",
+    "heading": "Mir stinn fir <accent>Hoffnung</accent>, Opportunitéit, Passioun an Empathie",
+    "description": "Mir als Hope 4 Rosiorii ënnerstëtzen den ëffentlechen Shelter zu Rosiorii de Vede, Rumänien. Eist Zil ass et, eis Muppen an hir passend Famill ze vermëttelen.",
     "meetTheDogs": "Léier d'Hënn kennen",
-    "adoptionHeading": "De laange Wee heem, a véier Schrëtt",
-    "adoptionSteps": {
-      "1": {
-        "title": "Gerett",
-        "description": "Eis Partner a Rumänien huelen Hënn vun der Strooss oder aus iwwerfëllte Refugen."
-      },
-      "2": {
-        "title": "Betreit",
-        "description": "E Veterinär kuckt all Hond no, an eng Pflegefamill gëtt him en éischte Goût vum Doheem."
-      },
-      "3": {
-        "title": "D'Rees",
-        "description": "Fräiwëlleg Chauffeure bréngen kleng Gruppe vun Hënn op Lëtzebuerg."
-      },
-      "4": {
-        "title": "Adoptéiert",
-        "description": "Du léiers däin Hond kennen, mir schwätzen alles duerch, an dann kënnt hie mat dir heem."
-      }
-    },
     "happyEndings": {
       "heading": "Happy Endings",
       "viewAll": "All Happy Endings kucken"
     },
     "dogs": {
-      "heading": "Kéint ee vun hinnen däin sinn?",
-      "seeAll": "All Hënn kucken"
+      "heading": "Wëlls du méi iwwert eis wëssen?",
+      "seeAll": "Iwwerbléck vun den Hënn"
     },
     "volunteers": {
-      "heading": "d'Fräiwëlleg hannert de Patten",
-      "meetAll": "Léier jiddereen kennen"
+      "heading": "Team",
+      "meetAll": "Léier jidderee kennen"
     },
     "events": {
       "heading": "Eist nächst Evenement",
@@ -253,7 +234,7 @@
       "title": "Kontakt",
       "description": "Froen, Iddien oder wëlls du hëllefen? Mell dech bei de Fräiwëllege vun Hope 4 Rosiorii."
     },
-    "heading": "Froen? Iddien? Wëllt Dir hëllefen?",
+    "heading": "Froen? Weider Informatiounen?",
     "name": "Ären Numm",
     "email": "E-Mail",
     "reason": "Grond",
@@ -309,10 +290,10 @@
     },
     "heading": "Adoptiounsufro",
     "next": {
-      "heading": "Wat duerno geschitt",
-      "step1": "E Fräiwëllegen list deng Ufro a mellt sech bei dir.",
-      "step2": "Du léiers den Hond kennen, a mir schwätze driwwer, wéi et sech ukënnt.",
-      "step3": "Du ënnerschreifs den Adoptiounsvertrag a bréngs däin Hond heem."
+      "heading": "Wat geschitt elo?",
+      "step1": "Een aus dem Team liest deng Ufro a mellt sech duerno bei dir.",
+      "step2": "Mir maachen dann en Telefonsgespréich.",
+      "step3": "Mir ginn zesumme mat dir duerch de Froebou."
     },
     "countryPlaceholder": "Wielt e Land",
     "countryGroups": {
@@ -557,8 +538,8 @@
     "galleryClose": "Zoumaachen",
     "galleryPrevious": "Virescht Foto",
     "galleryNext": "Nächst Foto",
-    "ask": "Frot no {name}",
-    "adopt": "Adoptéier {name}",
+    "ask": "Weider Froen",
+    "adopt": "Adoptiounsufro",
     "videosHeading": "Videoen",
     "videoTitle": "Video vum {name}",
     "videoPlay": "Video ofspillen",
@@ -636,7 +617,7 @@
     "opensInNewTab": "(mécht an engem neien Tab op)"
   },
   "AnimalPreview": {
-    "contact": "Dir freet no",
+    "contact": "{gender, select, male {Dir frot nom} female {Dir frot no der} other {Dir frot no}}",
     "adoption": "Dir wëllt adoptéieren",
     "loading": "D’Déier gëtt gelueden"
   },

@@ -35,7 +35,9 @@ export default function AnimalPreviewCard({
   return (
     <article className="dog-card" data-adopted={adopted}>
       <p className="text-lg font-bold text-link">
-        {tPreview(cardType)}
+        {cardType === "contact"
+          ? tPreview("contact", { gender: animal.gender ?? "unknown" })
+          : tPreview("adoption")}
       </p>
       <p className="font-heading text-4xl">{animal.name}</p>
 

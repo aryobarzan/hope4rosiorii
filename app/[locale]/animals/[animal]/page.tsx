@@ -158,7 +158,7 @@ export default async function AnimalPage({
                   className="filled-button font-bold"
                 >
                   <PawPrint aria-hidden="true" className="size-5" />
-                  {t("adopt", { name })}
+                  {t("adopt")}
                 </button>
               ) : (
                 <Link
@@ -166,7 +166,7 @@ export default async function AnimalPage({
                   className="filled-button font-bold"
                 >
                   <PawPrint aria-hidden="true" className="size-5" />
-                  {t("adopt", { name })}
+                  {t("adopt")}
                 </Link>
               )}
               <Link
@@ -174,7 +174,7 @@ export default async function AnimalPage({
                 className="outlined-button font-bold"
               >
                 <CircleQuestionMark aria-hidden="true" className="size-5" />
-                {t("ask", { name })}
+                {t("ask")}
               </Link>
             </div>
           </div>

@@ -9,13 +9,13 @@
     "news": "Nouvelles",
     "contact": "Contact",
     "donate": "Faire un don",
-    "tagline": "Sauvetage de chiens",
+    "tagline": "Protection animale",
     "language": "Langue",
     "menu": "Menu",
     "skipToContent": "Aller au contenu"
   },
   "Footer": {
-    "tagline": "Une association à but non lucratif, gérée par des bénévoles, qui amène des chiens sauvés de Roumanie au Luxembourg.",
+    "tagline": "Une association de protection animale gérée par des bénévoles.",
     "explore": "Explorer",
     "ourDogs": "Nos chiens",
     "happyEndings": "Happy Endings",
@@ -27,39 +27,20 @@
     "metadata": {
       "description": "Une association bénévole qui amène des chiens sauvés de Roumanie au Luxembourg. Découvrez les chiens qui attendent une famille."
     },
-    "eyebrow": "Géré par des bénévoles · À but non lucratif",
-    "heading": "Sauvés en Roumanie. Dans l'espoir d'un <accent>foyer</accent> au Luxembourg.",
-    "description": "Nous amenons des chiens de Roumanie au Luxembourg et les aidons à trouver des familles qui les aiment. Chaque membre de notre équipe est bénévole, et chaque chien a quelqu'un qui connaît son nom.",
+    "eyebrow": "Des bénévoles au grand cœur",
+    "heading": "Nous portons l'<accent>espoir</accent>, les opportunités, la passion et l'empathie",
+    "description": "Chez Hope 4 Rosiorii, nous soutenons le refuge public de Rosiorii de Vede, en Roumanie. Notre objectif est de trouver à nos chiens la famille qui leur convient.",
     "meetTheDogs": "Rencontrer les chiens",
-    "adoptionHeading": "Le long chemin vers la maison, en quatre étapes",
-    "adoptionSteps": {
-      "1": {
-        "title": "Sauvé",
-        "description": "Nos partenaires en Roumanie recueillent les chiens dans la rue ou dans des refuges surpeuplés."
-      },
-      "2": {
-        "title": "Soigné",
-        "description": "Un vétérinaire examine chaque chien et une famille d'accueil lui offre un premier goût du foyer."
-      },
-      "3": {
-        "title": "Le voyage",
-        "description": "Des chauffeurs bénévoles amènent de petits groupes de chiens au Luxembourg."
-      },
-      "4": {
-        "title": "Adopté",
-        "description": "Vous rencontrez votre chien, nous en discutons ensemble, puis il rentre à la maison avec vous."
-      }
-    },
     "happyEndings": {
       "heading": "Happy Endings",
       "viewAll": "Voir tous les happy endings"
     },
     "dogs": {
-      "heading": "L'un d'eux pourrait-il être le vôtre ?",
+      "heading": "Vous voulez en savoir plus sur nous ?",
       "seeAll": "Voir tous les chiens"
     },
     "volunteers": {
-      "heading": "les bénévoles derrière les pattes",
+      "heading": "L'équipe",
       "meetAll": "Rencontrer tout le monde"
     },
     "events": {
@@ -253,7 +234,7 @@
       "title": "Contact",
       "description": "Des questions, des idées ou l'envie d'aider ? Contactez les bénévoles de Hope 4 Rosiorii."
     },
-    "heading": "Des questions ? Des idées ? Envie d'aider ?",
+    "heading": "Des questions ? Plus d'informations ?",
     "name": "Votre nom",
     "email": "E-mail",
     "reason": "Motif",
@@ -309,10 +290,10 @@
     },
     "heading": "Demande d'adoption",
     "next": {
-      "heading": "Et ensuite ?",
-      "step1": "Un bénévole lit votre demande et vous contacte.",
-      "step2": "Vous rencontrez le chien, et nous discutons de ce que vous ressentez.",
-      "step3": "Vous signez le contrat d'adoption et ramenez votre chien à la maison."
+      "heading": "Que se passe-t-il ensuite ?",
+      "step1": "Un membre de l'équipe lit votre demande et revient vers vous.",
+      "step2": "Nous échangeons ensuite par téléphone.",
+      "step3": "Nous parcourons le questionnaire avec vous."
     },
     "countryPlaceholder": "Choisissez un pays",
     "countryGroups": {
@@ -557,8 +538,8 @@
     "galleryClose": "Fermer",
     "galleryPrevious": "Photo précédente",
     "galleryNext": "Photo suivante",
-    "ask": "Se renseigner sur {name}",
-    "adopt": "Adopter {name}",
+    "ask": "Autres questions",
+    "adopt": "Demande d'adoption",
     "videosHeading": "Vidéos",
     "videoTitle": "Vidéo de {name}",
     "videoPlay": "Lire la vidéo",
@@ -636,7 +617,7 @@
     "opensInNewTab": "(s'ouvre dans un nouvel onglet)"
   },
   "AnimalPreview": {
-    "contact": "Vous vous renseignez sur",
+    "contact": "{gender, select, other {Vous vous renseignez sur}}",
     "adoption": "Vous souhaitez adopter",
     "loading": "Chargement de l’animal"
   },

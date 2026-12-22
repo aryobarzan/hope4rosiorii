@@ -36,7 +36,7 @@ export default async function Footer() {
       {/* Same container as the page sections, so the footer's content lines up
           with the content above it. */}
       <div className="page-container page-section flex flex-wrap gap-x-16 gap-y-8">
-        <div className="flex max-w-xs flex-col gap-2">
+        <div className="flex max-w-lg flex-col gap-2">
           <div className="flex items-center gap-4">
             {/* unoptimized: tiny local logo, keep under Hobby's image-transformation limit */}
             <Image
