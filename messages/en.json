@@ -324,7 +324,10 @@
       "heading": "What happens next?",
       "step1": "Someone from the team reads your request and gets back to you.",
       "step2": "We then have a phone call.",
-      "step3": "We go through the questionnaire together."
+      "step3": "We go through the questionnaire together.",
+      "learnMore": "Learn more",
+      "learnMoreContext": "about the adoption process",
+      "opensInNewTab": "(opens in a new tab)"
     },
     "countryPlaceholder": "Choose a country",
     "countryGroups": {

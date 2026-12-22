@@ -324,7 +324,10 @@
       "heading": "Was passiert jetzt?",
       "step1": "Jemand aus dem Team liest deine Anfrage und meldet sich danach bei dir.",
       "step2": "Wir führen dann ein Telefongespräch.",
-      "step3": "Wir gehen den Fragebogen gemeinsam mit dir durch."
+      "step3": "Wir gehen den Fragebogen gemeinsam mit dir durch.",
+      "learnMore": "Mehr erfahren",
+      "learnMoreContext": "über den Ablauf der Adoption",
+      "opensInNewTab": "(öffnet in einem neuen Tab)"
     },
     "countryPlaceholder": "Land auswählen",
     "countryGroups": {

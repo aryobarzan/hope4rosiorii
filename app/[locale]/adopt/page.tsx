@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
+import { ExternalLink } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { getCountryOptions } from "@/lib/countries";
 import { getAnimal } from "@/lib/animals";
 import AnimalPreviewCard from "../components/AnimalPreviewCard";
@@ -33,6 +35,22 @@ async function AdoptAside({ children }: { children?: ReactNode }) {
           <span className={stepClass}>3</span>{" "}
           <p className="font-body">{t("next.step3")}</p>
         </span>
+        {/* A new tab, so answers already typed into the form are not lost.
+            White instead of the usual pink outline, to be readable on the box. */}
+        <Link
+          href={{ pathname: "/adoption-info", hash: "steps" }}
+          target="_blank"
+          className="outlined-button mt-2 self-end border-white font-bold text-white hover:bg-white hover:text-link focus-visible:outline-white active:bg-pale active:text-link"
+        >
+          <ExternalLink aria-hidden="true" className="size-5 shrink-0" />
+          <span>
+            {t("next.learnMore")}
+            <span className="sr-only">
+              {" "}
+              {t("next.learnMoreContext")} {t("next.opensInNewTab")}
+            </span>
+          </span>
+        </Link>
       </div>
       {children}
     </aside>

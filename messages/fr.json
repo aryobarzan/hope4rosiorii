@@ -324,7 +324,10 @@
       "heading": "Que se passe-t-il ensuite ?",
       "step1": "Un membre de l'équipe lit votre demande et revient vers vous.",
       "step2": "Nous échangeons ensuite par téléphone.",
-      "step3": "Nous parcourons le questionnaire avec vous."
+      "step3": "Nous parcourons le questionnaire avec vous.",
+      "learnMore": "En savoir plus",
+      "learnMoreContext": "sur le déroulement de l'adoption",
+      "opensInNewTab": "(s'ouvre dans un nouvel onglet)"
     },
     "countryPlaceholder": "Choisissez un pays",
     "countryGroups": {
