@@ -185,7 +185,8 @@ export function AnimalList({
 
   const sizeText = (value: string) =>
     t(`filter.size.${value as (typeof SIZES)[number]}`);
-  const ageText = (value: string) => tAge(`stage.${value as AgeStage}`);
+  const ageText = (value: string) =>
+    tAge(`stage.${filters.species}.${value as AgeStage}`);
   const genderText = (value: string) =>
     tAnimal(`gender.${value as (typeof GENDERS)[number]}`);
 
@@ -205,7 +206,7 @@ export function AnimalList({
         <FilterOptions
           label={t("filter.ageLabel")}
           name="age"
-          values={AGES[filters.species]}
+          values={AGES}
           labelFor={ageText}
           filters={filters}
         />

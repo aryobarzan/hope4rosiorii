@@ -625,16 +625,16 @@
     "months": "ca. {count, plural, one {# Mount} other {# Méint}}",
     "years": "ca. {count} Joer",
     "stage": {
-      "puppy": "Welpen",
-      "juvenile": "Jugendlechen",
-      "youngAdult": "Jonken Erwuessenen",
-      "matureAdult": "Reifen Erwuessenen",
-      "senior": "Senior",
-      "kitten": "Kazebaby",
-      "junior": "Jonk Kaz",
-      "adult": "Erwuessen",
-      "mature": "Reif",
-      "superSenior": "Super-Senior"
+      "dog": {
+        "young": "Welpen / Jonken Hond",
+        "adult": "Erwuessen",
+        "senior": "Senior"
+      },
+      "cat": {
+        "young": "Kazebaby / Jonk Kaz",
+        "adult": "Erwuessen",
+        "senior": "Senior"
+      }
     }
   },
   "Animal": {

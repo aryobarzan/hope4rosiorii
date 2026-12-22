@@ -11,7 +11,7 @@ const addresses = [
     pages.map(([name, path]) => [`${name} (${locale})`, `/${locale}${path}`] as const),
   ),
   // The filter button with a choice made looks different (filled)
-  ["animals with filters chosen", "/en/animals?size=small&age=puppy"] as const,
+  ["animals with filters chosen", "/en/animals?size=small&age=young"] as const,
 ];
 
 for (const [name, address] of addresses) {

@@ -52,17 +52,17 @@ test.describe("animal filters (large screens: sidebar of links)", () => {
     // address is built from the filters that are active when it is rendered
     await sizeRow(page).getByRole("link", { name: filter.size.medium, exact: true }).click();
     await expect(page).toHaveURL(/\/en\/animals\?size=medium$/);
-    await ageRow(page).getByRole("link", { name: age.stage.matureAdult, exact: true }).click();
-    await expect(page).toHaveURL(/\/en\/animals\?size=medium&age=matureAdult$/);
+    await ageRow(page).getByRole("link", { name: age.stage.dog.adult, exact: true }).click();
+    await expect(page).toHaveURL(/\/en\/animals\?size=medium&age=adult$/);
 
     await sizeRow(page).getByRole("link", { name: filter.all, exact: true }).click();
-    await expect(page).toHaveURL(/\/en\/animals\?age=matureAdult$/);
+    await expect(page).toHaveURL(/\/en\/animals\?age=adult$/);
 
     await ageRow(page).getByRole("link", { name: filter.all, exact: true }).click();
     await expect(page).toHaveURL(/\/en\/animals$/);
   });
 
-  test("one species is always chosen, and each has its own age stages", async ({
+  test("one species is always chosen, and each has its own age labels", async ({
     page,
   }) => {
     await page.goto("/en/animals");
@@ -72,24 +72,24 @@ test.describe("animal filters (large screens: sidebar of links)", () => {
 
     await expect(species.getByRole("link", { name: filter.all, exact: true })).toHaveCount(0);
     await expect(species.getByRole("link", { name: filter.dog, exact: true })).toHaveAttribute("aria-current", "true");
-    await expect(ageRow(page).getByRole("link", { name: age.stage.puppy, exact: true })).toBeVisible();
+    await expect(ageRow(page).getByRole("link", { name: age.stage.dog.young, exact: true })).toBeVisible();
 
     await species.getByRole("link", { name: filter.cat, exact: true }).click();
     await expect(page).toHaveURL(/\/en\/animals\?species=cat$/);
-    await expect(ageRow(page).getByRole("link", { name: age.stage.kitten, exact: true })).toBeVisible();
-    await expect(ageRow(page).getByRole("link", { name: age.stage.puppy, exact: true })).toHaveCount(0);
+    await expect(ageRow(page).getByRole("link", { name: age.stage.cat.young, exact: true })).toBeVisible();
+    await expect(ageRow(page).getByRole("link", { name: age.stage.dog.young, exact: true })).toHaveCount(0);
   });
 
   test("a shared address opens with its filters already applied", async ({
     page,
   }) => {
-    await page.goto("/en/animals?size=large&age=youngAdult");
+    await page.goto("/en/animals?size=large&age=adult");
 
     await expect(
       sizeRow(page).getByRole("link", { name: filter.size.large, exact: true }),
     ).toHaveAttribute("aria-current", "true");
     await expect(
-      ageRow(page).getByRole("link", { name: age.stage.youngAdult, exact: true }),
+      ageRow(page).getByRole("link", { name: age.stage.dog.adult, exact: true }),
     ).toHaveAttribute("aria-current", "true");
   });
 

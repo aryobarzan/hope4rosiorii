@@ -47,10 +47,10 @@ describe("ageLine", () => {
 
   it("puts the stage before the approximate age", () => {
     expect(ageLine({ species: "dog", ageMonths: 5 }, t)).toBe(
-      "stage.puppy · months(5)",
+      "stage.dog.young · months(5)",
     );
     expect(ageLine({ species: "cat", ageMonths: 200 }, t)).toBe(
-      "stage.superSenior · years(17)",
+      "stage.cat.senior · years(17)",
     );
   });
 

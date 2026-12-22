@@ -77,7 +77,7 @@ test("Escape closes the sheet", async ({ page }) => {
 test("a shared address opens with its filters marked in the sheet", async ({
   page,
 }) => {
-  await page.goto("/en/animals?size=large&age=puppy");
+  await page.goto("/en/animals?size=large&age=young");
   await openButton(page).click();
 
   await expect(
@@ -88,6 +88,6 @@ test("a shared address opens with its filters marked in the sheet", async ({
   await expect(
     sheet(page)
       .getByRole("navigation", { name: filter.ageLabel, exact: true })
-      .getByRole("link", { name: en.Age.stage.puppy, exact: true }),
+      .getByRole("link", { name: en.Age.stage.dog.young, exact: true }),
   ).toHaveAttribute("aria-current", "true");
 });

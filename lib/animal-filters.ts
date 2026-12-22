@@ -26,29 +26,23 @@ export const DEFAULT_SORT_DIR: Record<SortOption, SortDir> = {
   age: "asc",
 };
 
-// Named life stages, youngest first. Dogs and cats age differently, so each
-// species has its own list, and the age filter only offers the active
-// species' stages.
-export const AGES = {
-  dog: ["puppy", "juvenile", "youngAdult", "matureAdult", "senior"],
-  cat: ["kitten", "junior", "adult", "mature", "senior", "superSenior"],
-} as const satisfies Record<Species, readonly string[]>;
+// Life stages, youngest first. Both species share the same three buckets,
+// though their month cutoffs differ below.
+export const AGES = ["young", "adult", "senior"] as const;
 
 // The age in months at which each stage ENDS, in the same order as AGES. The
-// last stage has no end, so it has no limit. These are the only numbers to
-// change if the team wants other boundaries. They are the volunteers' ranges,
-// read as continuous: "mature adult 2 to 6 years" runs until the 7th birthday,
-// where "senior 7 to 11" starts, and so on. Age is in whole months, so
-// "kitten, birth to 6 months" ends once a cat reaches 7 months.
+// last stage has no end, so it has no limit.
+// Dogs: young <1 y, adult 1–7 y, senior 7+ y.
+// Cats: young <3 y, adult 3–10 y, senior 11+ y.
 const AGE_LIMITS = {
-  dog: [6, 12, 24, 84], // puppy <6 mo, juvenile <1 y, young adult <2 y, mature adult <7 y; senior from 7 y (open-ended)
-  cat: [7, 36, 84, 132, 180], // kitten <7 mo, junior <3 y, adult <7 y, mature <11 y, senior <15 y; super senior from 15 y
+  dog: [12, 84],
+  cat: [36, 132],
 } as const satisfies Record<Species, readonly number[]>;
 
 type Option<T extends readonly string[]> = "all" | T[number];
 export type SizeFilter = Option<typeof SIZES>;
-export type AgeStage = (typeof AGES)[Species][number];
-export type AgeFilter = "all" | AgeStage;
+export type AgeStage = (typeof AGES)[number];
+export type AgeFilter = Option<typeof AGES>;
 export type GenderFilter = Option<typeof GENDERS>;
 
 // "any" means any special need at all. Otherwise the list holds the specific
@@ -105,8 +99,7 @@ export function parseFilters(params: {
   return {
     species,
     size: pick(params.get("size"), SIZES, "all"),
-    // Checked against this species' stages: ?species=dog&age=kitten is ignored
-    age: pick<AgeStage, "all">(params.get("age"), AGES[species], "all"),
+    age: pick(params.get("age"), AGES, "all"),
     gender: pick(params.get("gender"), GENDERS, "all"),
     needs: parseNeeds(params.get("needs")),
     sort,
@@ -115,10 +108,9 @@ export function parseFilters(params: {
 }
 
 export function ageBand(species: Species, months: number): AgeStage {
-  const stages: readonly AgeStage[] = AGES[species];
   const limits: readonly number[] = AGE_LIMITS[species];
   const index = limits.findIndex((limit) => months < limit);
-  return stages[index === -1 ? stages.length - 1 : index];
+  return AGES[index === -1 ? AGES.length - 1 : index];
 }
 
 // The studio lets editors pick one size or two, meaning a range ("medium to

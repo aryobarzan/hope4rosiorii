@@ -31,11 +31,11 @@ const ids = (animals: Animal[]) => animals.map((a) => a._id);
 
 describe("parseFilters", () => {
   it("reads known values from the URL", () => {
-    const params = new URLSearchParams("species=dog&size=small&age=puppy");
+    const params = new URLSearchParams("species=dog&size=small&age=young");
     expect(parseFilters(params)).toEqual({
       species: "dog",
       size: "small",
-      age: "puppy",
+      age: "young",
       gender: "all",
       needs: [],
       sort: "arrival",
@@ -43,22 +43,19 @@ describe("parseFilters", () => {
     });
   });
 
-  it("checks the age against the species' own stages", () => {
+  it("reads the three age filter groups for either species and ignores old stage names", () => {
+    expect(parseFilters(new URLSearchParams("species=cat&age=young")).age).toBe(
+      "young",
+    );
+    expect(parseFilters(new URLSearchParams("age=adult")).age).toBe("adult");
+    expect(parseFilters(new URLSearchParams("age=senior")).age).toBe("senior");
+    // old detailed stage names are no longer valid URL filter values
+    expect(parseFilters(new URLSearchParams("species=dog&age=puppy")).age).toBe(
+      "all",
+    );
     expect(parseFilters(new URLSearchParams("species=cat&age=kitten")).age).toBe(
-      "kitten",
-    );
-    // a dog is never a kitten, and a cat is never a puppy
-    expect(parseFilters(new URLSearchParams("species=dog&age=kitten")).age).toBe(
       "all",
     );
-    expect(parseFilters(new URLSearchParams("species=cat&age=puppy")).age).toBe(
-      "all",
-    );
-    // no species in the address means dogs
-    expect(parseFilters(new URLSearchParams("age=puppy"))).toEqual({
-      ...noFilters,
-      age: "puppy",
-    });
   });
 
   it("falls back to dogs, and to 'all' for size and age", () => {
@@ -70,30 +67,22 @@ describe("parseFilters", () => {
 });
 
 describe("ageBand", () => {
-  it("gives dogs five stages", () => {
-    expect(ageBand("dog", 0)).toBe("puppy");
-    expect(ageBand("dog", 5)).toBe("puppy");
-    expect(ageBand("dog", 6)).toBe("juvenile");
-    expect(ageBand("dog", 11)).toBe("juvenile");
-    expect(ageBand("dog", 12)).toBe("youngAdult");
-    expect(ageBand("dog", 23)).toBe("youngAdult");
-    expect(ageBand("dog", 24)).toBe("matureAdult");
-    expect(ageBand("dog", 83)).toBe("matureAdult");
+  it("gives dogs three stages (<1 y, 1–7 y, 7+ y)", () => {
+    expect(ageBand("dog", 0)).toBe("young");
+    expect(ageBand("dog", 11)).toBe("young");
+    expect(ageBand("dog", 12)).toBe("adult");
+    expect(ageBand("dog", 83)).toBe("adult");
     expect(ageBand("dog", 84)).toBe("senior");
     expect(ageBand("dog", 300)).toBe("senior");
   });
 
-  it("gives cats six stages", () => {
-    expect(ageBand("cat", 6)).toBe("kitten"); // "birth to 6 months"
-    expect(ageBand("cat", 7)).toBe("junior");
-    expect(ageBand("cat", 35)).toBe("junior");
+  it("gives cats three stages (<3 y, 3–10 y, 11+ y)", () => {
+    expect(ageBand("cat", 0)).toBe("young");
+    expect(ageBand("cat", 35)).toBe("young");
     expect(ageBand("cat", 36)).toBe("adult");
-    expect(ageBand("cat", 83)).toBe("adult");
-    expect(ageBand("cat", 84)).toBe("mature");
-    expect(ageBand("cat", 131)).toBe("mature");
+    expect(ageBand("cat", 131)).toBe("adult");
     expect(ageBand("cat", 132)).toBe("senior");
-    expect(ageBand("cat", 179)).toBe("senior");
-    expect(ageBand("cat", 180)).toBe("superSenior");
+    expect(ageBand("cat", 300)).toBe("senior");
   });
 
   it("can reach every stage of every species", () => {
@@ -102,7 +91,7 @@ describe("ageBand", () => {
       for (let months = 0; months <= 400; months++) {
         reached.add(ageBand(species, months));
       }
-      expect([...reached]).toEqual([...AGES[species]]);
+      expect([...reached]).toEqual([...AGES]);
     }
   });
 });
@@ -175,43 +164,40 @@ describe("filterAnimals", () => {
     expect(filterAnimals([odd], { ...dogs, size: "large" })).toEqual([]);
   });
 
-  it("filters dogs by age stage and drops animals with an unknown age", () => {
-    expect(ids(filterAnimals(all, { ...dogs, age: "puppy" }))).toEqual([
+  it("filters dogs by age group and drops animals with an unknown age", () => {
+    expect(ids(filterAnimals(all, { ...dogs, age: "young" }))).toEqual([
       "puppy",
-    ]);
-    expect(ids(filterAnimals(all, { ...dogs, age: "juvenile" }))).toEqual([
       "juvenile",
     ]);
-    expect(ids(filterAnimals(all, { ...dogs, age: "youngAdult" }))).toEqual([
+    expect(ids(filterAnimals(all, { ...dogs, age: "adult" }))).toEqual([
       "young",
-    ]);
-    expect(ids(filterAnimals(all, { ...dogs, age: "matureAdult" }))).toEqual([
       "range",
       "wide", // 40 months
     ]);
+    expect(ids(filterAnimals(all, { ...dogs, age: "senior" }))).toEqual([]);
   });
 
-  it("filters cats by their own age stages", () => {
-    expect(ids(filterAnimals(all, { ...cats, age: "kitten" }))).toEqual([
+  it("filters cats by their own age group boundaries", () => {
+    expect(ids(filterAnimals(all, { ...cats, age: "young" }))).toEqual([
       "kitten",
     ]);
-    expect(ids(filterAnimals(all, { ...cats, age: "junior" }))).toEqual([]);
     expect(ids(filterAnimals(all, { ...cats, age: "adult" }))).toEqual([
       "adultcat",
     ]);
+    expect(ids(filterAnimals(all, { ...cats, age: "senior" }))).toEqual([]);
   });
 
   it("combines the filters", () => {
     const result = filterAnimals(all, {
       species: "dog",
       size: "medium",
-      age: "matureAdult",
+      age: "adult",
       gender: "all",
       needs: [],
       sort: "arrival",
       sortDir: "desc",
     });
-    expect(ids(result)).toEqual(["range", "wide"]);
+    expect(ids(result)).toEqual(["young", "range", "wide"]);
   });
 });
 
@@ -228,7 +214,7 @@ describe("resolveSpecies", () => {
     const stale: Filters = {
       species: "dog",
       size: "small",
-      age: "puppy",
+      age: "young",
       gender: "male",
       needs: ["blind"],
       sort: "name",
@@ -278,7 +264,7 @@ describe("filtersHref", () => {
       filtersHref({
         species: "dog",
         size: "small",
-        age: "puppy",
+        age: "young",
         gender: "all",
         needs: [],
         sort: "arrival",
@@ -286,7 +272,7 @@ describe("filtersHref", () => {
       }),
     ).toEqual({
       pathname: "/animals",
-      query: { size: "small", age: "puppy" },
+      query: { size: "small", age: "young" },
     });
   });
 
@@ -295,7 +281,7 @@ describe("filtersHref", () => {
       filtersHref({
         species: "cat",
         size: "all",
-        age: "kitten",
+        age: "young",
         gender: "all",
         needs: [],
         sort: "arrival",
@@ -303,7 +289,7 @@ describe("filtersHref", () => {
       }),
     ).toEqual({
       pathname: "/animals",
-      query: { species: "cat", age: "kitten" },
+      query: { species: "cat", age: "young" },
     });
   });
 

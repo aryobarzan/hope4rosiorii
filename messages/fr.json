@@ -625,16 +625,16 @@
     "months": "env. {count} mois",
     "years": "env. {count, plural, one {# an} other {# ans}}",
     "stage": {
-      "puppy": "Chiot",
-      "juvenile": "Juvénile",
-      "youngAdult": "Jeune adulte",
-      "matureAdult": "Adulte mature",
-      "senior": "Sénior",
-      "kitten": "Chaton",
-      "junior": "Junior",
-      "adult": "Adulte",
-      "mature": "Mature",
-      "superSenior": "Super sénior"
+      "dog": {
+        "young": "Chiot / Jeune chien",
+        "adult": "Adulte",
+        "senior": "Sénior"
+      },
+      "cat": {
+        "young": "Chaton / Jeune chat",
+        "adult": "Adulte",
+        "senior": "Sénior"
+      }
     }
   },
   "Animal": {

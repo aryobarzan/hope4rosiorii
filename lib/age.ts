@@ -28,9 +28,9 @@ export function ageParts(months: number): {
 type AgeKey = Parameters<ReturnType<typeof useTranslations<"Age">>>[0];
 type Translate = (key: AgeKey, values?: { count: number }) => string;
 
-// "Puppy · ca. 5 months": the stage name (which depends on the species) and
-// the approximate age. Null when the age is unknown; without a species there is
-// no stage, so only the age is shown.
+// "Puppy / Young dog · ca. 5 months": the stage name (which depends on the
+// species) and the approximate age. Null when the age is unknown; without a
+// species there is no stage, so only the age is shown.
 export function ageLine(
   animal: Pick<Animal, "species" | "ageMonths">,
   tAge: Translate,
@@ -39,6 +39,8 @@ export function ageLine(
   const { unit, count } = ageParts(animal.ageMonths);
   const age = tAge(unit, { count });
   if (!animal.species) return age;
-  const stage = tAge(`stage.${ageBand(animal.species, animal.ageMonths)}`);
+  const stage = tAge(
+    `stage.${animal.species}.${ageBand(animal.species, animal.ageMonths)}`,
+  );
   return `${stage} · ${age}`;
 }
