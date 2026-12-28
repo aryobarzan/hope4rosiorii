@@ -7,8 +7,10 @@ import { routing } from "@/i18n/routing";
 import { ageLine } from "@/lib/age";
 import { animalDetails, type AnimalKey } from "@/lib/animal-details";
 import { getAnimal, getAnimals } from "@/lib/animals";
+import { excerpt } from "@/lib/portable-text";
 import { knownBehaviours, knownSpecialNeeds } from "@/lib/special-needs";
 import HealthIcon from "../../components/HealthIcon";
+import PortableTextBody from "../../components/PortableTextBody";
 import SanityImage from "../../components/SanityImage";
 import AnimalGallery from "./AnimalGallery";
 import AnimalVideos from "./AnimalVideos";
@@ -50,13 +52,14 @@ export async function generateMetadata({
   if (!animal) return {};
   const t = await getTranslations("AnimalPage");
   const title = t("heading", { name: animal.name ?? "" });
+  const description = excerpt(animal.description);
   const photoUrl = animal.gallery?.[0]?.url;
   return {
     title,
-    description: animal.description ?? undefined,
+    description,
     openGraph: {
       title,
-      description: animal.description ?? undefined,
+      description,
       type: "website",
       images: photoUrl ? [{ url: photoUrl }] : undefined,
     },
@@ -131,7 +134,7 @@ export default async function AnimalPage({
             )}
             <h1 className="font-heading text-5xl">{t("heading", { name })}</h1>
             {animal.description && (
-              <p className="font-body">{animal.description}</p>
+              <PortableTextBody value={animal.description} />
             )}
             {/* Only rendered when something is known: an empty list means
                 "not recorded", never "not good with anyone". `unit` style:
