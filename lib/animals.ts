@@ -5,7 +5,7 @@
 // (app/api/revalidate/route.ts) calls revalidateTag with the changed
 // document's type, so editors see changes without a deploy.
 import { cacheLife, cacheTag } from "next/cache";
-import { monthsSince } from "@/lib/age";
+import { birthDateKey, monthsSince } from "@/lib/age";
 import { client } from "@/lib/sanity/client";
 import type { ANIMALS_QUERY_RESULT } from "@/sanity.types";
 import { ANIMALS_QUERY } from "@/lib/sanity/queries";
@@ -33,8 +33,12 @@ export async function getAnimals(locale: string): Promise<Animal[]> {
   const now = new Date();
   return animals.map((animal) => ({
     ...animal,
-    // Age is derived from estimatedBirthDate, never stored as text.
-    ageMonths: monthsSince(animal.estimatedBirthDate, now),
+    // Age is derived from estimatedBirth (falling back to legacy
+    // estimatedBirthDate), never stored as text.
+    ageMonths: monthsSince(
+      birthDateKey(animal.estimatedBirth, animal.estimatedBirthDate),
+      now,
+    ),
   }));
 }
 

@@ -186,7 +186,7 @@ export default async function AnimalPage({
                 src={photo.url}
                 // The editor's alt text, else the name: this is the main
                 // photo of the page, so it should not be treated as decoration.
-                alt={photo.alt ?? name}
+                alt={photo.alt?.trim() || name}
                 sizes="(min-width: 1024px) 448px, (min-width: 768px) 320px, min(90vw, 448px)"
                 hotspot={photo.hotspot}
                 // Above the fold and the page's main image, so not lazy.

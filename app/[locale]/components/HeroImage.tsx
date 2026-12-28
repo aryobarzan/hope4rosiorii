@@ -31,7 +31,7 @@ export default async function HeroImage() {
         {heroImage?.url ? (
           <SanityImage
             src={heroImage.url}
-            alt={heroImage.alt ?? fallbackAlt}
+            alt={heroImage.alt?.trim() || fallbackAlt}
             sizes="(min-width: 1024px) 384px, (min-width: 768px) 320px, min(90vw, 320px)"
             hotspot={heroImage.hotspot}
             eager

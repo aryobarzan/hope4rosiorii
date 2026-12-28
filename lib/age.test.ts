@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageLine, ageParts, monthsSince } from "./age";
+import { ageLine, ageParts, birthDateKey, monthsSince } from "./age";
 
 // Dates are UTC midnight, matching how monthsSince reads them
 const at = (iso: string) => new Date(`${iso}T00:00:00Z`);
@@ -22,6 +22,40 @@ describe("monthsSince", () => {
 
   it("is never negative for a birth date in the future", () => {
     expect(monthsSince("2027-01-01", at("2026-10-21"))).toBe(0);
+  });
+
+  it("accepts a year/month/optional-day object and uses the 15th when day is missing", () => {
+    expect(
+      monthsSince({ year: 2025, month: 10, day: 21 }, at("2026-10-21")),
+    ).toBe(12);
+    expect(
+      monthsSince({ year: 2025, month: 10, day: null }, at("2026-10-14")),
+    ).toBe(11);
+    expect(
+      monthsSince({ year: 2025, month: 10, day: null }, at("2026-10-15")),
+    ).toBe(12);
+    expect(
+      monthsSince({ year: 2025, month: null, day: null }, at("2026-10-15")),
+    ).toBeNull();
+  });
+});
+
+describe("birthDateKey", () => {
+  it("prefers estimatedBirth over legacy estimatedBirthDate and pads segments", () => {
+    expect(
+      birthDateKey({ year: 2026, month: 3, day: 5 }, "2024-01-01"),
+    ).toBe("2026-03-05");
+    expect(
+      birthDateKey({ year: 2026, month: 3, day: null }, "2024-01-01"),
+    ).toBe("2026-03-15");
+  });
+
+  it("falls back to legacy estimatedBirthDate when estimatedBirth is missing or incomplete", () => {
+    expect(birthDateKey(null, "2024-01-01")).toBe("2024-01-01");
+    expect(
+      birthDateKey({ year: 2026, month: null, day: null }, "2024-01-01"),
+    ).toBe("2024-01-01");
+    expect(birthDateKey(null, null)).toBeNull();
   });
 });
 

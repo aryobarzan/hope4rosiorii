@@ -1,6 +1,7 @@
 // Filters for the animals listing. They live in the URL
 // (?species=cat&age=junior), so a filtered view can be shared. This file is
 // plain TypeScript with no React, so the same rules can be reused anywhere.
+import { birthDateKey } from "@/lib/age";
 import type { Animal } from "@/lib/animals";
 import { SPECIAL_NEEDS, type SpecialNeed } from "@/lib/special-needs";
 
@@ -226,8 +227,10 @@ export function sortAnimals(
       return a.name.localeCompare(b.name, locale, { sensitivity: "base" }) * dir;
     }
     if (sort === "age") {
-      const aKnown = a.ageMonths !== null || Boolean(a.estimatedBirthDate);
-      const bKnown = b.ageMonths !== null || Boolean(b.estimatedBirthDate);
+      const aDate = birthDateKey(a.estimatedBirth, a.estimatedBirthDate);
+      const bDate = birthDateKey(b.estimatedBirth, b.estimatedBirthDate);
+      const aKnown = a.ageMonths !== null || Boolean(aDate);
+      const bKnown = b.ageMonths !== null || Boolean(bDate);
       if (!aKnown && !bKnown) return 0;
       if (!aKnown) return 1;
       if (!bKnown) return -1;
@@ -236,8 +239,8 @@ export function sortAnimals(
         if (diff !== 0) return diff * dir;
       }
       // Younger = later birth date; breaks ties within the same whole month
-      if (a.estimatedBirthDate && b.estimatedBirthDate) {
-        return b.estimatedBirthDate.localeCompare(a.estimatedBirthDate) * dir;
+      if (aDate && bDate) {
+        return bDate.localeCompare(aDate) * dir;
       }
       return 0;
     }

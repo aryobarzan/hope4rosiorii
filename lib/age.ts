@@ -2,10 +2,39 @@ import type { useTranslations } from "next-intl";
 import { ageBand } from "@/lib/animal-filters";
 import type { Animal } from "@/lib/animals";
 
+export type BirthDate = {
+  year: number | null;
+  month: number | null;
+  day: number | null;
+};
+
+// Comparable YYYY-MM-DD key from the `estimatedBirth` object or the legacy
+// ISO `estimatedBirthDate` string. When the day is unknown, uses the 15th
+// (mid-month) so age rounding error stays symmetric (±15 days).
+export function birthDateKey(
+  birth: BirthDate | null | undefined,
+  legacyDate: string | null | undefined,
+): string | null {
+  if (birth?.year != null && birth?.month != null) {
+    const y = String(birth.year).padStart(4, "0");
+    const m = String(birth.month).padStart(2, "0");
+    const d = String(birth.day ?? 15).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+  return legacyDate ?? null;
+}
+
 // Months between the estimated birth date and now, rounded down, never negative.
-export function monthsSince(date: string | null, now: Date): number | null {
-  if (!date) return null;
-  const born = new Date(date);
+// Accepts either the `{year, month, day}` object or a legacy ISO date string.
+export function monthsSince(
+  date: BirthDate | string | null | undefined,
+  now: Date,
+): number | null {
+  const iso =
+    typeof date === "string" || date == null ? date : birthDateKey(date, null);
+  if (!iso) return null;
+  const born = new Date(iso);
+  if (Number.isNaN(born.getTime())) return null;
   const months =
     (now.getUTCFullYear() - born.getUTCFullYear()) * 12 +
     (now.getUTCMonth() - born.getUTCMonth()) -

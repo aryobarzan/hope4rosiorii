@@ -103,7 +103,7 @@ export default function AnimalGallery({
           <div className="relative h-[80dvh] w-[90vw] max-w-3xl overflow-hidden rounded-3xl bg-ink">
             <SanityImage
               src={current.url}
-              alt={current.alt ?? name}
+              alt={current.alt?.trim() || name}
               sizes="(min-width: 768px) 768px, 90vw"
               hotspot={current.hotspot}
               className="object-contain"

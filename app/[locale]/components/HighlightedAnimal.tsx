@@ -74,7 +74,7 @@ export default async function HighlightedAnimal() {
             src={photo.url}
             // The editor's alt text, else the name: this is the main
             // photo of the page, so it should not be treated as decoration.
-            alt={photo.alt ?? name}
+            alt={photo.alt?.trim() || name}
             sizes="(min-width: 768px) 256px, min(90vw, 256px)"
             hotspot={photo.hotspot}
             // Above the fold and the page's main image, so not lazy.

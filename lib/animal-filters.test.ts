@@ -561,6 +561,32 @@ describe("sort", () => {
     ]);
   });
 
+  it("breaks age ties using the new estimatedBirth object (missing day defaults to 15)", () => {
+    const early = animal({
+      _id: "early",
+      ageMonths: 6,
+      estimatedBirth: { year: 2026, month: 6, day: 5 },
+      estimatedBirthDate: null,
+    });
+    const mid = animal({
+      _id: "mid",
+      ageMonths: 6,
+      estimatedBirth: { year: 2026, month: 6, day: null },
+      estimatedBirthDate: null,
+    });
+    const late = animal({
+      _id: "late",
+      ageMonths: 6,
+      estimatedBirth: { year: 2026, month: 6, day: 25 },
+      estimatedBirthDate: null,
+    });
+    expect(ids(sortAnimals([early, late, mid], "age", "asc"))).toEqual([
+      "late",
+      "mid",
+      "early",
+    ]);
+  });
+
   it("sorts by arrival date newest or oldest first, with missing dates last", () => {
     expect(ids(sortAnimals(all, "arrival", "desc"))).toEqual([
       "younger",

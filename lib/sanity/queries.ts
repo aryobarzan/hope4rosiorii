@@ -12,6 +12,7 @@ export const ANIMALS_QUERY = defineQuery(`
     species,
     status,
     gender,
+    estimatedBirth{year, month, day},
     estimatedBirthDate,
     size,
     traits,
