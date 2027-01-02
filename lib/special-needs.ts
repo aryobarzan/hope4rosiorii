@@ -49,6 +49,7 @@ export function knownSpecialNeeds(values: readonly string[] | null | undefined) 
 export const BEHAVIOURS = [
   "separationAnxiety",
   "underSocialized",
+  "insecure",
   "reactive",
   "resourceGuarding",
 ] as const;

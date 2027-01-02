@@ -752,6 +752,7 @@
     "behaviours": {
       "separationAnxiety": "Anxiété de séparation",
       "underSocialized": "Peu socialisé",
+      "insecure": "Manque d’assurance",
       "reactive": "Réactif / réactif en laisse",
       "resourceGuarding": "Protection des ressources"
     },

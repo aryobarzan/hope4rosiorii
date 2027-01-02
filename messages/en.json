@@ -752,6 +752,7 @@
     "behaviours": {
       "separationAnxiety": "Separation anxiety",
       "underSocialized": "Under-socialized",
+      "insecure": "Insecure",
       "reactive": "Reactive / leash-reactive",
       "resourceGuarding": "Resource guarding"
     },
