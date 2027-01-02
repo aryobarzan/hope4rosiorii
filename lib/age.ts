@@ -9,14 +9,17 @@ export type BirthDate = {
 };
 
 // Comparable YYYY-MM-DD key from the `estimatedBirth` object or the legacy
-// ISO `estimatedBirthDate` string. When the day is unknown, uses the 15th
-// (mid-month) so age rounding error stays symmetric (±15 days).
+// ISO `estimatedBirthDate` string. Only the year is required. Unknown parts use
+// the middle of the known period, so the error is the same in both directions:
+// the 15th without a day (±15 days), 1 July without a month (±6 months). A day
+// without a month means nothing and is ignored.
 export function birthDateKey(
   birth: BirthDate | null | undefined,
   legacyDate: string | null | undefined,
 ): string | null {
-  if (birth?.year != null && birth?.month != null) {
+  if (birth?.year != null) {
     const y = String(birth.year).padStart(4, "0");
+    if (birth.month == null) return `${y}-07-01`;
     const m = String(birth.month).padStart(2, "0");
     const d = String(birth.day ?? 15).padStart(2, "0");
     return `${y}-${m}-${d}`;

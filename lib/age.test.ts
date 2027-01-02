@@ -34,8 +34,16 @@ describe("monthsSince", () => {
     expect(
       monthsSince({ year: 2025, month: 10, day: null }, at("2026-10-15")),
     ).toBe(12);
+  });
+
+  it("uses the middle of the year when only the year is known", () => {
+    const yearOnly = { year: 2020, month: null, day: null };
+    expect(monthsSince(yearOnly, at("2026-06-30"))).toBe(71);
+    expect(monthsSince(yearOnly, at("2026-07-01"))).toBe(72);
+    // Early in the birth year, the assumed date is still ahead
+    expect(monthsSince({ ...yearOnly, year: 2026 }, at("2026-02-01"))).toBe(0);
     expect(
-      monthsSince({ year: 2025, month: null, day: null }, at("2026-10-15")),
+      monthsSince({ year: null, month: 5, day: null }, at("2026-10-15")),
     ).toBeNull();
   });
 });
@@ -50,10 +58,19 @@ describe("birthDateKey", () => {
     ).toBe("2026-03-15");
   });
 
-  it("falls back to legacy estimatedBirthDate when estimatedBirth is missing or incomplete", () => {
-    expect(birthDateKey(null, "2024-01-01")).toBe("2024-01-01");
+  it("needs only the year, and ignores a day without a month", () => {
     expect(
       birthDateKey({ year: 2026, month: null, day: null }, "2024-01-01"),
+    ).toBe("2026-07-01");
+    expect(birthDateKey({ year: 2026, month: null, day: 20 }, null)).toBe(
+      "2026-07-01",
+    );
+  });
+
+  it("falls back to legacy estimatedBirthDate when estimatedBirth or its year is missing", () => {
+    expect(birthDateKey(null, "2024-01-01")).toBe("2024-01-01");
+    expect(
+      birthDateKey({ year: null, month: 3, day: null }, "2024-01-01"),
     ).toBe("2024-01-01");
     expect(birthDateKey(null, null)).toBeNull();
   });
