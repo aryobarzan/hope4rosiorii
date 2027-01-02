@@ -301,8 +301,24 @@
       "description": "Lerne die Ehrenamtlichen hinter Hope 4 Rosiorii kennen, einem Verein, der gerettete Hunde aus Rumänien nach Luxemburg bringt."
     },
     "heading": "Unsere Geschichte",
-    "origins": "[Placeholder: wie Hope 4 Rosiorii begonnen hat]",
-    "values": "[Placeholder: Prüfung der Adoptanten, Pflegestellen, Vermittlung, alles in der Freizeit von Ehrenamtlichen]",
+    "origins": [
+      "Nadia besuchte das Tierheim in Rosiorii schon seit über 10 Jahren regelmäßig und half dort als Privatperson mit. Als 2022 die Nachricht kam, dass eine sogenannte „Euthanasia List“ erstellt werden müsse, weil einfach nicht genug finanzielle Mittel da waren, um das Tierheim weiter zu finanzieren, konnte sie das nicht einfach so hinnehmen.",
+      "Daraufhin schlossen sich mehrere deutsche Tierschutzvereine zusammen, um das Tierheim zu unterstützen und den Hunden eine Chance aufs Überleben zu geben. Für Nadia war schnell klar, dass sie nicht einfach nur zusehen konnte. Mit der Unterstützung von „Guardians of the Animals Asbl“ führte sie ihre ersten Vermittlungen durch und begann damit, aktiv etwas für die Hunde in Rosiorii zu bewirken.",
+      "Dank des Zusammenhalts und der Unterstützung der verschiedenen Vereine konnte verhindert werden, dass Hunde unnötig ihr Leben verlieren mussten. Es war der Anfang einer Mission voller Herz, Engagement und Hoffnung auf eine bessere Zukunft für die Hunde.",
+      "Im Jahr 2025 gründeten Nadia und Sara dann gemeinsam Hope 4 Rosiorii, um ihren Einsatz zu verstärken und noch mehr Hunden eine zweite Chance auf ein liebevolles und sicheres Zuhause zu geben.\u00A0❤️"
+    ],
+    "headingWork": "Wie wir arbeiten und wofür wir stehen",
+    "workLead": "Jeden Tag für die Hunde – mit Herz, Zeit und Engagement\u00A0❤️",
+    "work": [
+      "Alles beginnt mit einem Anruf. Amalia, die Leiterin des Tierheims, bekommt Anrufe von Gemeinden, Privatleuten, der Polizei und oft auch von ihren Kollegen, wenn ein Hund ausgesetzt wurde, verletzt ist oder allein auf der Straße gefunden wurde.",
+      "Doch ihre Arbeit geht noch viel weiter. Manchmal brauchen Familien Unterstützung, um ihre Hunde kastrieren oder impfen zu lassen. Auch in solchen Situationen steht Amalia ihnen zur Seite und ist immer bereit zu helfen. Die Vereine stehen ständig mit Amalia in Kontakt und unterstützen sie und die Hunde, wo sie können.",
+      "Wenn ein Hund im Tierheim ankommt, geht es zuerst um seine Gesundheit. Die Hunde bekommen die nötigen Impfungen, werden kastriert oder sterilisiert und gechippt. Amalia nimmt sich Zeit, jeden einzelnen Hund kennenzulernen, seine Charaktereigenschaften zu verstehen und sein Verhalten zu beobachten.",
+      "Sie kennt jeden einzelnen der 350 Hunde beim Namen und kann dir genau sagen, wie er sich verhält und welche Bedürfnisse er hat. Sobald die Hunde gegen Tollwut geimpft sind und einen Mikrochip haben, erhalten die Vereine alle wichtigen Informationen, die sie für eine erfolgreiche Vermittlung brauchen.",
+      "Die richtige Familie für den richtigen Hund zu finden, braucht Zeit, Geduld und viel Engagement. Es geht nicht einfach darum, einen Hund zu vermitteln. Es geht darum, sicherzustellen, dass seine Charaktereigenschaften, seine Bedürfnisse und der Lebensstil der zukünftigen Familie zusammenpassen. Deshalb fließen viel Zeit und Energie in jede einzelne Vermittlung.",
+      "Und all das wäre ohne unser ehrenamtliches Team nicht möglich. Unsere Ehrenamtlichen investieren ihre Freizeit, ihre Energie und ihr Herzblut, um den Hunden zu helfen. Sie organisieren das ganze Jahr über Spendenaktionen und Projekte. Und vor allem setzen sie sich dafür ein, dass jeder Hund eine Chance auf ein besseres Leben bekommt.",
+      "Unsere Ziele sind klar: Kein Hund soll hungern, jeder Hund soll die nötige medizinische Versorgung bekommen, Notfälle sollen finanziert werden können, und jeder Hund soll seine eigene Familie finden.",
+      "Hinter jedem Hund stehen unzählige Stunden Arbeit, viel Engagement und Menschen, die ihre Freizeit schenken, um etwas Gutes zu bewirken. Denn jeder Hund verdient eine zweite Chance.\u00A0❤️"
+    ],
     "imageAlt": "Ein geretteter Hund, der sich an einen Zaun drückt und in die Kamera schaut",
     "headingVolunteers": "Lerne die Ehrenamtlichen kennen"
   },

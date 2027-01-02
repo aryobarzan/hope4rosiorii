@@ -301,8 +301,24 @@
       "description": "Meet the volunteers behind Hope 4 Rosiorii, a non-profit bringing rescued dogs from Romania to Luxembourg."
     },
     "heading": "Our story",
-    "origins": "[Placeholder: how Hope 4 Rosiorii began]",
-    "values": "[Placeholder: vetting, fostering, matching, everything on volunteer time]",
+    "origins": [
+      "Nadia had already been visiting the shelter in Rosiorii regularly for more than 10 years, helping out there as a private individual. When the news came in 2022 that a so-called “euthanasia list” would have to be drawn up, simply because there was not enough money to keep funding the shelter, she could not just accept it.",
+      "Several German animal welfare associations then joined forces to support the shelter and give the dogs a chance of survival. Nadia quickly knew that she could not just stand by and watch. With the support of “Guardians of the Animals Asbl”, she arranged her first adoptions and so began to actively make a difference for the dogs in Rosiorii.",
+      "Thanks to the solidarity and support of the various associations, dogs were saved from losing their lives needlessly. It was the beginning of a mission filled with heart, commitment and the hope of a better future for the dogs.",
+      "In 2025, Nadia and Sara founded Hope 4 Rosiorii together, to step up their efforts and give even more dogs a second chance at a loving, safe home.\u00A0❤️"
+    ],
+    "headingWork": "How we work and what we stand for",
+    "workLead": "Every day for the dogs – with heart, time and commitment\u00A0❤️",
+    "work": [
+      "Everything starts with a phone call. Amalia, who runs the shelter, gets calls from municipalities, private individuals, the police and often from her colleagues too, when a dog has been abandoned, is injured or has been found alone on the street.",
+      "But her work goes much further than that. Sometimes families need support to have their dogs neutered or vaccinated. In these situations, too, Amalia is there for them and always ready to help. The associations are in constant contact with Amalia and support her and the dogs wherever they can.",
+      "When a dog arrives at the shelter, its health comes first. The dogs get the vaccinations they need, are neutered or spayed, and are microchipped. Amalia takes the time to get to know every single dog, to understand its character and to observe its behaviour.",
+      "She knows each of the 350 dogs by name and can tell you exactly how it behaves and what it needs. Once the dogs have been vaccinated against rabies and microchipped, the associations receive all the important information they need for a successful adoption.",
+      "Finding the right family for the right dog takes time, patience and a lot of commitment. It is not simply about finding a dog a home. It is about making sure that the dog's character and needs fit the lifestyle of its future family. That is why a lot of time and energy goes into every single adoption.",
+      "None of this would be possible without our team of volunteers. They give their free time, their energy and their passion to help the dogs. They organise fundraising campaigns and projects all year round. And above all, they work to give every dog a chance at a better life.",
+      "Our goals are clear: no dog should go hungry, every dog should get the medical care it needs, there should be funds for emergencies, and every dog should find a family of its own.",
+      "Behind every dog are countless hours of work, a lot of commitment and people who give their free time to do some good. Because every dog deserves a second chance.\u00A0❤️"
+    ],
     "imageAlt": "A rescue dog pressed up against a fence, looking at the camera",
     "headingVolunteers": "Meet the volunteers"
   },

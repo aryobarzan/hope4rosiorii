@@ -301,8 +301,24 @@
       "description": "Faites la connaissance des bénévoles de Hope 4 Rosiorii, une association qui amène des chiens sauvés de Roumanie au Luxembourg."
     },
     "heading": "Notre histoire",
-    "origins": "[Placeholder : comment Hope 4 Rosiorii a commencé]",
-    "values": "[Placeholder : vérification des adoptants, familles d'accueil, mise en relation, le tout sur le temps libre des bénévoles]",
+    "origins": [
+      "Depuis plus de 10 ans déjà, Nadia se rendait régulièrement au refuge de Rosiorii et y aidait à titre privé. Lorsqu'en 2022 est tombée la nouvelle qu'une « Euthanasia List » devait être établie, simplement parce qu'il n'y avait plus assez de moyens pour continuer à financer le refuge, elle n'a pas pu s'y résoudre.",
+      "Plusieurs associations allemandes de protection animale se sont alors unies pour soutenir le refuge et donner aux chiens une chance de survivre. Nadia a vite compris qu'elle ne pouvait pas rester simple spectatrice. Avec le soutien de « Guardians of the Animals Asbl », elle a réalisé ses premières adoptions et a ainsi commencé à agir concrètement pour les chiens de Rosiorii.",
+      "Grâce à la solidarité et au soutien des différentes associations, on a pu éviter que des chiens perdent inutilement la vie. C'était le début d'une mission portée par beaucoup de cœur, d'engagement et l'espoir d'un avenir meilleur pour les chiens.",
+      "En 2025, Nadia et Sara ont fondé ensemble Hope 4 Rosiorii, pour renforcer leur action et offrir à encore plus de chiens une deuxième chance de trouver un foyer aimant et sûr.\u00A0❤️"
+    ],
+    "headingWork": "Notre façon de travailler et nos valeurs",
+    "workLead": "Chaque jour pour les chiens – avec du cœur, du temps et de l'engagement\u00A0❤️",
+    "work": [
+      "Tout commence par un appel. Amalia, la responsable du refuge, reçoit des appels des communes, de particuliers, de la police et souvent aussi de ses collègues, lorsqu'un chien a été abandonné, est blessé ou a été trouvé seul dans la rue.",
+      "Mais son travail va bien plus loin. Parfois, des familles ont besoin d'aide pour faire stériliser ou vacciner leurs chiens. Dans ces situations aussi, Amalia est à leurs côtés, toujours prête à aider. Les associations sont en contact permanent avec Amalia et la soutiennent, elle et les chiens, partout où elles le peuvent.",
+      "Lorsqu'un chien arrive au refuge, on s'occupe d'abord de sa santé. Les chiens reçoivent les vaccins nécessaires, sont castrés ou stérilisés, puis identifiés par une puce électronique. Amalia prend le temps d'apprendre à connaître chaque chien, de comprendre son caractère et d'observer son comportement.",
+      "Elle connaît chacun des 350 chiens par son nom et peut vous dire exactement comment il se comporte et quels sont ses besoins. Une fois les chiens vaccinés contre la rage et munis d'une puce électronique, les associations reçoivent toutes les informations importantes dont elles ont besoin pour une adoption réussie.",
+      "Trouver la bonne famille pour le bon chien demande du temps, de la patience et beaucoup d'engagement. Il ne s'agit pas simplement de placer un chien. Il s'agit de s'assurer que son caractère, ses besoins et le mode de vie de sa future famille s'accordent. C'est pourquoi beaucoup de temps et d'énergie sont investis dans chaque adoption.",
+      "Et rien de tout cela ne serait possible sans notre équipe de bénévoles. Ils donnent leur temps libre, leur énergie et leur passion pour aider les chiens. Ils organisent des collectes de dons et des projets tout au long de l'année. Et surtout, ils s'engagent pour que chaque chien ait une chance d'avoir une vie meilleure.",
+      "Nos objectifs sont clairs : aucun chien ne doit souffrir de la faim, chaque chien doit recevoir les soins médicaux nécessaires, les urgences doivent pouvoir être financées et chaque chien doit trouver sa propre famille.",
+      "Derrière chaque chien, il y a d'innombrables heures de travail, beaucoup d'engagement et des personnes qui offrent leur temps libre pour faire le bien. Parce que chaque chien mérite une deuxième chance.\u00A0❤️"
+    ],
     "imageAlt": "Un chien secouru pressé contre un grillage, qui regarde l'objectif",
     "headingVolunteers": "Rencontrez les bénévoles"
   },
