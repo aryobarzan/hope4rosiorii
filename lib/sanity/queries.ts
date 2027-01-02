@@ -106,8 +106,22 @@ export const SITE_SETTINGS_QUERY = defineQuery(`
     },
     socialLinks,
     bank,
-    paypalUrl,
-    impactAmounts
+    paypalUrl
+  }
+`);
+
+// The "what your gift can do" examples, in the order set in the studio.
+// Separate from SITE_SETTINGS_QUERY because only these depend on the locale.
+export const IMPACT_EXAMPLES_QUERY = defineQuery(`
+  *[_id == "siteSettings"][0].impactExamples[defined(amount) && defined(label.lb)] {
+    _key,
+    amount,
+    "label": select(
+      $locale == "en" => coalesce(label.en, label.lb),
+      $locale == "fr" => coalesce(label.fr, label.lb),
+      $locale == "de" => coalesce(label.de, label.lb),
+      label.lb
+    )
   }
 `);
 

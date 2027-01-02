@@ -4,7 +4,11 @@ import CopyButton from "./CopyButton";
 import DonationPicker from "./DonationPicker";
 import FundraisersSection from "./FundraisersSection";
 import SponsorsSection from "./SponsorsSection";
-import { getSiteSettings } from "@/lib/site-settings";
+import {
+  DEFAULT_IMPACT_EXAMPLES,
+  getImpactExamples,
+  getSiteSettings,
+} from "@/lib/site-settings";
 import { getUpdates } from "@/lib/updates";
 import UpdateRow from "../components/UpdateRow";
 import { Metadata } from "next";
@@ -31,21 +35,26 @@ export default async function Donate() {
   const t = await getTranslations("DonatePage");
   const format = await getFormatter();
   const locale = await getLocale();
-  const [settings, updates] = await Promise.all([
+  const [settings, impactExamples, updates] = await Promise.all([
     getSiteSettings(),
+    getImpactExamples(locale),
     getUpdates(locale),
   ]);
-  const { bank, impactAmounts } = settings;
-  // Amounts are shown as examples of what a gift covers; the wording lives in
-  // the messages under DonatePage.impact and the amounts in Site settings. They
-  // are placeholders until the team confirms real figures, hence the square
-  // brackets in the badge. Remove the brackets in the markup below once confirmed.
-  const impact = [
-    { amount: impactAmounts.food, key: "food" },
-    { amount: impactAmounts.vaccination, key: "vaccination" },
-    { amount: impactAmounts.crate, key: "crate" },
-    { amount: impactAmounts.journey, key: "journey" },
-  ] as const;
+  const { bank } = settings;
+  // Examples of what a gift covers. The team edits them in Site settings; until
+  // that list is filled in, the defaults are shown with translated labels.
+  const impact =
+    impactExamples.length > 0
+      ? impactExamples.map(({ _key, amount, label }) => ({
+          key: _key,
+          amount,
+          label,
+        }))
+      : DEFAULT_IMPACT_EXAMPLES.map(({ key, amount }) => ({
+          key,
+          amount,
+          label: t(`impact.examples.${key}`),
+        }));
 
   return (
     <div className="flex flex-col w-full">
@@ -71,18 +80,16 @@ export default async function Donate() {
               </h2>
 
               <ul className="flex flex-col gap-2">
-                {impact.map(({ amount, key }) => (
+                {impact.map(({ key, amount, label }) => (
                   <li key={key} className="flex items-center gap-3">
                     <span className={stepClass}>
-                      [
                       {format.number(amount, {
                         style: "currency",
                         currency: "EUR",
                         maximumFractionDigits: 0,
                       })}
-                      ]
                     </span>
-                    <span>{t(`impact.${key}`)}</span>
+                    <span>{label}</span>
                   </li>
                 ))}
               </ul>

@@ -613,10 +613,15 @@
     },
     "impact": {
       "heading": "Dat kann deng Spend bewierken",
-      "food": "E Sak Iessen fir een Hond",
-      "vaccination": "Eng Impfung an e Gesondheetscheck",
-      "crate": "Eng Transportbox fir d’Rees",
-      "journey": "Déi ganz Rees vun engem Hond op Lëtzebuerg"
+      "examples": {
+        "rabies": "Eng Tollwut-Impfung",
+        "puppyPads": "Puppy Pads fir d’Welpen",
+        "vaccination": "Eng Impfung",
+        "foodMonth": "E Sak Iessen fir een Hond fir e ganze Mount",
+        "vetCrate": "Eng Transportbox fir d’Fuerten bei de Veterinär",
+        "spay": "D’Kastratioun vun engem Hond",
+        "foodYear": "Iessen fir een Hond fir e ganzt Joer"
+      }
     },
     "bank": {
       "heading": "Iwwerweisung",

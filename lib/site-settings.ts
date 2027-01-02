@@ -3,8 +3,14 @@
 // (app/api/revalidate/route.ts).
 import { cacheLife, cacheTag } from "next/cache";
 import { client } from "@/lib/sanity/client";
-import type { SITE_SETTINGS_QUERY_RESULT } from "@/sanity.types";
-import { SITE_SETTINGS_QUERY } from "@/lib/sanity/queries";
+import type {
+  IMPACT_EXAMPLES_QUERY_RESULT,
+  SITE_SETTINGS_QUERY_RESULT,
+} from "@/sanity.types";
+import {
+  IMPACT_EXAMPLES_QUERY,
+  SITE_SETTINGS_QUERY,
+} from "@/lib/sanity/queries";
 
 // Used until the editors fill in the Site settings document, and for any
 // field they leave empty.
@@ -18,7 +24,6 @@ const SETTINGS_DEFAULTS = {
     bic: "BGLLLULL",
     accountName: "HOPE 4 ROSIORII",
   },
-  impactAmounts: { food: 5, vaccination: 50, crate: 50, journey: 100 },
 };
 
 export async function getSiteSettings() {
@@ -39,11 +44,31 @@ export async function getSiteSettings() {
       bic: s?.bank?.bic ?? d.bank.bic,
       accountName: s?.bank?.accountName ?? d.bank.accountName,
     },
-    impactAmounts: {
-      food: s?.impactAmounts?.food ?? d.impactAmounts.food,
-      vaccination: s?.impactAmounts?.vaccination ?? d.impactAmounts.vaccination,
-      crate: s?.impactAmounts?.crate ?? d.impactAmounts.crate,
-      journey: s?.impactAmounts?.journey ?? d.impactAmounts.journey,
-    },
   };
+}
+
+// What a gift covers, with amounts (€) confirmed by the team. Shown until the
+// editors fill in the list in Site settings, which then replaces all of these.
+// The wording is in the messages, under DonatePage.impact.examples.
+export const DEFAULT_IMPACT_EXAMPLES = [
+  { key: "rabies", amount: 8 },
+  { key: "puppyPads", amount: 10 },
+  { key: "vaccination", amount: 15 },
+  { key: "foodMonth", amount: 25 },
+  { key: "vetCrate", amount: 50 },
+  { key: "spay", amount: 70 },
+  { key: "foodYear", amount: 250 },
+] as const;
+
+// Empty when the editors have not added any examples.
+export async function getImpactExamples(locale: string) {
+  "use cache";
+  cacheTag("siteSettings");
+  cacheLife("max");
+
+  return (
+    (await client.fetch<IMPACT_EXAMPLES_QUERY_RESULT>(IMPACT_EXAMPLES_QUERY, {
+      locale,
+    })) ?? []
+  );
 }

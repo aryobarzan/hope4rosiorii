@@ -64,12 +64,12 @@ export type SiteSettings = {
     bic?: string;
   };
   paypalUrl?: string;
-  impactAmounts?: {
-    food?: number;
-    vaccination?: number;
-    crate?: number;
-    journey?: number;
-  };
+  impactExamples?: Array<{
+    amount?: number;
+    label?: LocalizedString;
+    _type: "impactExample";
+    _key: string;
+  }>;
 };
 
 export type SanityImageCrop = {
@@ -755,7 +755,7 @@ export type UPDATES_QUERY_RESULT = Array<{
 
 // Source: ../hope4rosiorii/lib/sanity/queries.ts
 // Variable: SITE_SETTINGS_QUERY
-// Query: *[_id == "siteSettings"][0] {    contactEmail,    heroImage{      alt,      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hotspot": hotspot{x, y}    },    socialLinks,    bank,    paypalUrl,    impactAmounts  }
+// Query: *[_id == "siteSettings"][0] {    contactEmail,    heroImage{      alt,      "url": asset->url,      "width": asset->metadata.dimensions.width,      "height": asset->metadata.dimensions.height,      "hotspot": hotspot{x, y}    },    socialLinks,    bank,    paypalUrl  }
 export type SITE_SETTINGS_QUERY_RESULT =
   | {
       contactEmail: null;
@@ -763,7 +763,6 @@ export type SITE_SETTINGS_QUERY_RESULT =
       socialLinks: null;
       bank: null;
       paypalUrl: null;
-      impactAmounts: null;
     }
   | {
       contactEmail: string | null;
@@ -788,14 +787,17 @@ export type SITE_SETTINGS_QUERY_RESULT =
         bic?: string;
       } | null;
       paypalUrl: string | null;
-      impactAmounts: {
-        food?: number;
-        vaccination?: number;
-        crate?: number;
-        journey?: number;
-      } | null;
     }
   | null;
+
+// Source: ../hope4rosiorii/lib/sanity/queries.ts
+// Variable: IMPACT_EXAMPLES_QUERY
+// Query: *[_id == "siteSettings"][0].impactExamples[defined(amount) && defined(label.lb)] {    _key,    amount,    "label": select(      $locale == "en" => coalesce(label.en, label.lb),      $locale == "fr" => coalesce(label.fr, label.lb),      $locale == "de" => coalesce(label.de, label.lb),      label.lb    )  }
+export type IMPACT_EXAMPLES_QUERY_RESULT = Array<{
+  _key: string;
+  amount: number;
+  label: string;
+}> | null;
 
 // Source: ../hope4rosiorii/lib/sanity/queries.ts
 // Variable: SPONSORS_QUERY

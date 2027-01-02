@@ -613,10 +613,15 @@
     },
     "impact": {
       "heading": "Was deine Spende bewirken kann",
-      "food": "Ein Sack Futter für einen Hund",
-      "vaccination": "Eine Impfung und ein Gesundheitscheck",
-      "crate": "Eine Transportbox für die Reise",
-      "journey": "Die ganze Reise eines Hundes nach Luxemburg"
+      "examples": {
+        "rabies": "Eine Tollwutimpfung",
+        "puppyPads": "Welpenunterlagen",
+        "vaccination": "Eine Impfung",
+        "foodMonth": "Ein Sack Futter für einen Hund für einen ganzen Monat",
+        "vetCrate": "Eine Transportbox für Fahrten zum Tierarzt",
+        "spay": "Die Kastration eines Hundes",
+        "foodYear": "Futter für einen Hund für ein ganzes Jahr"
+      }
     },
     "bank": {
       "heading": "Banküberweisung",

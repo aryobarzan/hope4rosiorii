@@ -613,10 +613,15 @@
     },
     "impact": {
       "heading": "Ce que peut faire votre don",
-      "food": "Un sac de nourriture pour un chien",
-      "vaccination": "Un vaccin et un bilan de santé",
-      "crate": "Une caisse de transport pour le voyage",
-      "journey": "Le voyage complet d’un chien jusqu’au Luxembourg"
+      "examples": {
+        "rabies": "Un vaccin contre la rage",
+        "puppyPads": "Des tapis éducatifs pour les chiots",
+        "vaccination": "Un vaccin",
+        "foodMonth": "Un sac de nourriture pour un chien pour un mois entier",
+        "vetCrate": "Une caisse de transport pour les trajets chez le vétérinaire",
+        "spay": "La stérilisation d’un chien",
+        "foodYear": "La nourriture d’un chien pour une année entière"
+      }
     },
     "bank": {
       "heading": "Virement bancaire",
