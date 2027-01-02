@@ -143,7 +143,7 @@
       {
         "title": "Responsable du traitement",
         "paragraphs": [
-          "Hope 4 Rosiorii, [dénomination légale et numéro d'enregistrement de l'association], [adresse postale], est responsable des données personnelles collectées via ce site. Vous pouvez nous joindre à l'adresse hope4rosiorii@gmail.com."
+          "Hope4Rosiorii (numéro d'enregistrement F15202), 4, rue du Lavoir, L-7430 Fischbach, est responsable des données personnelles collectées via ce site. Vous pouvez nous joindre à l'adresse hope4rosiorii@gmail.com."
         ]
       },
       {
@@ -153,17 +153,21 @@
         ],
         "items": [
           "Formulaire de contact : votre nom, votre adresse e-mail, le motif de votre message et le message lui-même.",
-          "Demande d'adoption : vos nom et prénom, votre adresse e-mail, votre adresse postale complète, votre numéro de téléphone, votre date de naissance, votre situation professionnelle (en emploi ou non) et, le cas échéant, votre profession, ainsi que le chien qui vous intéresse."
+          "Demande d'adoption : vos nom et prénom, votre adresse e-mail, votre adresse postale complète, votre numéro de téléphone, votre date de naissance, votre situation professionnelle (en emploi ou non) et, le cas échéant, votre profession, ainsi que le chien qui vous intéresse. Nous collectons aussi vos réponses aux autres questions du formulaire, par exemple sur les personnes et les animaux de votre foyer, votre logement, votre expérience avec les chiens, votre quotidien et vos attentes."
         ]
       },
       {
         "title": "Pourquoi nous utilisons vos données",
         "items": [
           "Pour répondre au message que vous avez envoyé via le formulaire de contact.",
-          "Pour examiner votre demande d'adoption, vous contacter et organiser une rencontre, afin de trouver un foyer adapté au chien."
+          "Pour examiner votre demande d'adoption, vous contacter et organiser une rencontre, afin de trouver un foyer adapté au chien.",
+          "Si votre demande n'aboutit pas à une adoption : pour la conserver, afin de pouvoir en tenir compte si vous faites une nouvelle demande.",
+          "Si vous adoptez un chien : pour conclure le contrat d'adoption et en assurer le suivi."
         ],
         "paragraphs": [
-          "Nous nous fondons sur votre consentement, que vous donnez en cochant la case de consentement avant d'envoyer un formulaire. Vous pouvez le retirer à tout moment. Nous n'utilisons pas vos données à des fins de prospection et nous ne les vendons jamais."
+          "Pour répondre à votre message et traiter votre demande d'adoption, nous nous fondons sur votre consentement, que vous donnez en cochant la case de consentement avant d'envoyer un formulaire. Vous pouvez le retirer à tout moment.",
+          "Pour conserver une demande qui n'a pas abouti à une adoption, nous nous fondons sur notre intérêt légitime à placer nos chiens de manière responsable. Vous pouvez vous y opposer à tout moment. Si vous adoptez un chien, nous traitons vos données pour exécuter le contrat d'adoption.",
+          "Nous n'utilisons pas vos données à des fins de prospection et nous ne les vendons jamais."
         ]
       },
       {
@@ -200,7 +204,13 @@
       {
         "title": "Durée de conservation",
         "paragraphs": [
-          "Nous ne conservons votre message ou votre demande d'adoption que le temps nécessaire à son traitement. [Durée de conservation à confirmer par l'association.] Vous pouvez demander leur suppression plus tôt."
+          "Nous ne conservons vos données que le temps nécessaire aux finalités indiquées ci-dessus, puis nous les supprimons. Les durées ci-dessous sont des durées maximales.",
+          "Vous pouvez demander la suppression de vos données plus tôt. Nous le ferons, sauf si nous en avons encore besoin pour un contrat d'adoption ou pour respecter une obligation légale."
+        ],
+        "items": [
+          "Messages de contact : au maximum 2 ans après notre dernier contact avec vous.",
+          "Demandes qui n'aboutissent pas à une adoption : au maximum 2 ans après notre dernier contact avec vous. Cela vaut si nous avons refusé la demande, si vous l'avez retirée ou si nous n'avons plus eu de vos nouvelles.",
+          "Adoptions : nous conservons le contrat d'adoption et votre demande d'adoption jusqu'au décès du chien ou à son placement dans une nouvelle famille."
         ]
       },
       {

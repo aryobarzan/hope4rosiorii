@@ -143,7 +143,7 @@
       {
         "title": "Who is responsible",
         "paragraphs": [
-          "Hope 4 Rosiorii, [legal name and registration number of the association], [postal address], is responsible for the personal data collected through this website. You can reach us at hope4rosiorii@gmail.com."
+          "Hope4Rosiorii (registration number F15202), 4, rue du Lavoir, L-7430 Fischbach, is responsible for the personal data collected through this website. You can reach us at hope4rosiorii@gmail.com."
         ]
       },
       {
@@ -153,17 +153,21 @@
         ],
         "items": [
           "Contact form: your name, email address, the reason for your message and the message itself.",
-          "Adoption request: your full name, email address, full postal address, phone number, date of birth, whether you are employed and, if so, your job, and the dog you are interested in."
+          "Adoption request: your full name, email address, full postal address, phone number, date of birth, whether you are employed and, if so, your job, and the dog you are interested in. We also collect your answers to the other questions in the form, for example about the people and pets in your household, your home, your experience with dogs, your daily routine and your expectations."
         ]
       },
       {
         "title": "Why we use your data",
         "items": [
           "To answer the message you sent through the contact form.",
-          "To assess your adoption request, contact you and arrange a meeting, so that we can find a suitable home for the dog."
+          "To assess your adoption request, contact you and arrange a meeting, so that we can find a suitable home for the dog.",
+          "If your request does not lead to an adoption: to keep it on file, so that we can take it into account if you apply again.",
+          "If you adopt a dog: to conclude the adoption contract and follow up on it."
         ],
         "paragraphs": [
-          "We rely on your consent, which you give by ticking the consent box before sending a form. You can withdraw it at any time. We do not use your data for marketing and we never sell it."
+          "To answer your message and process your adoption request, we rely on your consent, which you give by ticking the consent box before sending a form. You can withdraw it at any time.",
+          "To keep a request that did not lead to an adoption, we rely on our legitimate interest in placing our dogs responsibly. You can object to this at any time. If you adopt a dog, we process your data to fulfil the adoption contract.",
+          "We do not use your data for marketing and we never sell it."
         ]
       },
       {
@@ -200,7 +204,13 @@
       {
         "title": "How long we keep your data",
         "paragraphs": [
-          "We keep your message or adoption request only for as long as needed to deal with it. [Retention period to be confirmed by the association.] You can ask us to delete it earlier."
+          "We keep your data only for as long as we need it for the purposes above, and then delete it. The periods below are maximums.",
+          "You can ask us to delete your data earlier. We will do so unless we still need it for an adoption contract or to meet a legal obligation."
+        ],
+        "items": [
+          "Contact messages: at most 2 years after our last contact with you.",
+          "Adoption requests that do not lead to an adoption: at most 2 years after our last contact with you. This applies if we declined the request, if you withdrew it or if we no longer heard from you.",
+          "Adoptions: we keep the adoption contract and your adoption request until the dog has died or has been placed with a new family."
         ]
       },
       {

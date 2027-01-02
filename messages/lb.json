@@ -143,7 +143,7 @@
       {
         "title": "Wien ass verantwortlech",
         "paragraphs": [
-          "Hope 4 Rosiorii, [offiziellen Numm a Registernummer vun der Associatioun], [Postadress], ass verantwortlech fir déi perséinlech Donnéeën, déi iwwer dës Websäit gesammelt ginn. Dir erreecht eis ënner hope4rosiorii@gmail.com."
+          "Hope4Rosiorii (Registernummer F15202), 4, rue du Lavoir, L-7430 Fischbach, ass verantwortlech fir déi perséinlech Donnéeën, déi iwwer dës Websäit gesammelt ginn. Dir erreecht eis ënner hope4rosiorii@gmail.com."
         ]
       },
       {
@@ -153,17 +153,21 @@
         ],
         "items": [
           "Kontaktformulaire: Ären Numm, Är E-Mail-Adress, de Grond vun Ärer Noriicht an d'Noriicht selwer.",
-          "Adoptiounsufro: Äre kompletten Numm, Är E-Mail-Adress, Är komplett Postadress, Är Telefonsnummer, Äert Gebuertsdatum, ob Dir beruffstäteg sidd an, wann jo, Äre Beruff, souwéi den Hond, fir deen Dir Iech interesséiert."
+          "Adoptiounsufro: Äre kompletten Numm, Är E-Mail-Adress, Är komplett Postadress, Är Telefonsnummer, Äert Gebuertsdatum, ob Dir beruffstäteg sidd an, wann jo, Äre Beruff, souwéi den Hond, fir deen Dir Iech interesséiert. Mir sammelen och Är Äntwerten op déi aner Froen am Formulaire, zum Beispill iwwer d'Leit an d'Déieren an Ärem Stot, Äre Wunnraum, Är Erfarung mat Hënn, Ären Alldag an Är Erwaardungen."
         ]
       },
       {
         "title": "Firwat mir Är Donnéeë benotzen",
         "items": [
           "Fir op d'Noriicht ze äntwerten, déi Dir iwwer d'Kontaktformulaire geschéckt hutt.",
-          "Fir Är Adoptiounsufro ze préiwen, Iech ze kontaktéieren an en Treffen ofzemaachen, fir e passend Doheem fir den Hond ze fannen."
+          "Fir Är Adoptiounsufro ze préiwen, Iech ze kontaktéieren an en Treffen ofzemaachen, fir e passend Doheem fir den Hond ze fannen.",
+          "Wann Är Ufro net zu enger Adoptioun féiert: fir se ze behalen, fir datt mir se kënne berécksiichtegen, wann Dir nach eng Kéier eng Ufro maacht.",
+          "Wann Dir en Hond adoptéiert: fir den Adoptiounskontrakt ofzeschléissen an ze suivéieren."
         ],
         "paragraphs": [
-          "Mir stëtzen eis op Äert Averständnes, dat Dir gitt, andeems Dir d'Këscht fir d'Averständnes ukräizt, ier Dir e Formulaire schéckt. Dir kënnt et zu all Moment zréckzéien. Mir benotzen Är Donnéeën net fir Reklamm a mir verkafe se ni."
+          "Fir op Är Noriicht ze äntwerten an Är Adoptiounsufro ze behandelen, stëtze mir eis op Äert Averständnes, dat Dir gitt, andeems Dir d'Këscht fir d'Averständnes ukräizt, ier Dir e Formulaire schéckt. Dir kënnt et zu all Moment zréckzéien.",
+          "Wa mir eng Ufro behalen, déi net zu enger Adoptioun gefouert huet, stëtze mir eis op eist berechtegten Interessi, eis Hënn verantwortungsvoll ze vermëttelen. Dir kënnt deem zu all Moment widderspriechen. Wann Dir en Hond adoptéiert, veraarbechte mir Är Donnéeën, fir den Adoptiounskontrakt ze erfëllen.",
+          "Mir benotzen Är Donnéeën net fir Reklamm a mir verkafe se ni."
         ]
       },
       {
@@ -200,7 +204,13 @@
       {
         "title": "Wéi laang mir Är Donnéeë behalen",
         "paragraphs": [
-          "Mir behalen Är Noriicht oder Adoptiounsufro nëmme sou laang, wéi et fir hir Behandlung néideg ass. [Opbewahrungsdauer vun der Associatioun ze bestätegen.] Dir kënnt eng méi fréi Läschung ufroen."
+          "Mir behalen Är Donnéeën nëmme sou laang, wéi mir se fir déi uewe genannten Zwecker brauchen, a läsche se duerno. Déi folgend Fristen si Maximalfristen.",
+          "Dir kënnt eng méi fréi Läschung ufroen. Mir maachen dat, ausser mir brauchen d'Donnéeën nach fir en Adoptiounskontrakt oder fir eng gesetzlech Obligatioun ze erfëllen."
+        ],
+        "items": [
+          "Kontaktnoriichten: maximal 2 Joer no eisem leschte Kontakt mat Iech.",
+          "Adoptiounsufroen, déi net zu enger Adoptioun féieren: maximal 2 Joer no eisem leschte Kontakt mat Iech. Dat gëllt, wa mir d'Ufro refuséiert hunn, wann Dir se zréckgezunn hutt oder wa mir näischt méi vun Iech héieren hunn.",
+          "Adoptiounen: mir behalen den Adoptiounskontrakt an Är Adoptiounsufro, bis den Hond gestuerwen ass oder an eng nei Famill vermëttelt gouf."
         ]
       },
       {

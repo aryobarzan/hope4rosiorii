@@ -143,7 +143,7 @@
       {
         "title": "Verantwortlicher",
         "paragraphs": [
-          "Hope 4 Rosiorii, [rechtlicher Name und Registernummer des Vereins], [Postanschrift], ist für die über diese Website erhobenen personenbezogenen Daten verantwortlich. Sie erreichen uns unter hope4rosiorii@gmail.com."
+          "Hope4Rosiorii (Registernummer F15202), 4, rue du Lavoir, L-7430 Fischbach, ist für die über diese Website erhobenen personenbezogenen Daten verantwortlich. Sie erreichen uns unter hope4rosiorii@gmail.com."
         ]
       },
       {
@@ -153,17 +153,21 @@
         ],
         "items": [
           "Kontaktformular: Ihr Name, Ihre E-Mail-Adresse, der Grund Ihrer Nachricht und die Nachricht selbst.",
-          "Adoptionsanfrage: Ihr vollständiger Name, Ihre E-Mail-Adresse, Ihre vollständige Postanschrift, Ihre Telefonnummer, Ihr Geburtsdatum, ob Sie berufstätig sind und gegebenenfalls Ihr Beruf sowie der Hund, für den Sie sich interessieren."
+          "Adoptionsanfrage: Ihr vollständiger Name, Ihre E-Mail-Adresse, Ihre vollständige Postanschrift, Ihre Telefonnummer, Ihr Geburtsdatum, ob Sie berufstätig sind und gegebenenfalls Ihr Beruf sowie der Hund, für den Sie sich interessieren. Außerdem erheben wir Ihre Antworten auf die weiteren Fragen des Formulars, zum Beispiel zu den Personen und Tieren in Ihrem Haushalt, Ihrem Zuhause, Ihrer Erfahrung mit Hunden, Ihrem Alltag und Ihren Erwartungen."
         ]
       },
       {
         "title": "Wofür wir Ihre Daten verwenden",
         "items": [
           "Um die Nachricht zu beantworten, die Sie über das Kontaktformular gesendet haben.",
-          "Um Ihre Adoptionsanfrage zu prüfen, Sie zu kontaktieren und ein Treffen zu vereinbaren, damit wir ein passendes Zuhause für den Hund finden."
+          "Um Ihre Adoptionsanfrage zu prüfen, Sie zu kontaktieren und ein Treffen zu vereinbaren, damit wir ein passendes Zuhause für den Hund finden.",
+          "Wenn Ihre Anfrage nicht zu einer Adoption führt: um sie aufzubewahren, damit wir sie bei einer erneuten Anfrage berücksichtigen können.",
+          "Wenn Sie einen Hund adoptieren: um den Adoptionsvertrag abzuschließen und nachzuverfolgen."
         ],
         "paragraphs": [
-          "Wir stützen uns auf Ihre Einwilligung, die Sie durch Anklicken des Kontrollkästchens vor dem Absenden eines Formulars erteilen. Sie können sie jederzeit widerrufen. Wir verwenden Ihre Daten nicht für Werbung und verkaufen sie nie."
+          "Um Ihre Nachricht zu beantworten und Ihre Adoptionsanfrage zu bearbeiten, stützen wir uns auf Ihre Einwilligung, die Sie durch Anklicken des Kontrollkästchens vor dem Absenden eines Formulars erteilen. Sie können sie jederzeit widerrufen.",
+          "Wenn wir eine Anfrage aufbewahren, die nicht zu einer Adoption geführt hat, stützen wir uns auf unser berechtigtes Interesse an einer verantwortungsvollen Vermittlung unserer Hunde. Sie können dem jederzeit widersprechen. Wenn Sie einen Hund adoptieren, verarbeiten wir Ihre Daten zur Erfüllung des Adoptionsvertrags.",
+          "Wir verwenden Ihre Daten nicht für Werbung und verkaufen sie nie."
         ]
       },
       {
@@ -200,7 +204,13 @@
       {
         "title": "Wie lange wir Ihre Daten aufbewahren",
         "paragraphs": [
-          "Wir bewahren Ihre Nachricht oder Adoptionsanfrage nur so lange auf, wie es für ihre Bearbeitung nötig ist. [Aufbewahrungsdauer vom Verein festzulegen.] Sie können eine frühere Löschung verlangen."
+          "Wir bewahren Ihre Daten nur so lange auf, wie wir sie für die oben genannten Zwecke benötigen, und löschen sie danach. Die folgenden Fristen sind Höchstfristen.",
+          "Sie können eine frühere Löschung verlangen. Wir kommen dem nach, sofern wir die Daten nicht noch für einen Adoptionsvertrag oder zur Erfüllung einer gesetzlichen Pflicht benötigen."
+        ],
+        "items": [
+          "Kontaktnachrichten: höchstens 2 Jahre nach unserem letzten Kontakt mit Ihnen.",
+          "Adoptionsanfragen, die nicht zu einer Adoption führen: höchstens 2 Jahre nach unserem letzten Kontakt mit Ihnen. Das gilt, wenn wir die Anfrage abgelehnt haben, wenn Sie sie zurückgezogen haben oder wenn wir nichts mehr von Ihnen gehört haben.",
+          "Adoptionen: Wir bewahren den Adoptionsvertrag und Ihre Adoptionsanfrage auf, bis der Hund verstorben ist oder an eine neue Familie vermittelt wurde."
         ]
       },
       {
