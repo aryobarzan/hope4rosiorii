@@ -6,29 +6,46 @@
 export type Volunteer = {
   id: number;
   name: string;
-  caption: string;
+  // What they do in the team, e.g. "Coordinator". Left out of the card if unset.
+  role?: string;
+  caption?: string;
+  // Path under public/. Without one, the card shows a plain coloured blob.
+  image?: string;
 };
 
 const volunteers: Volunteer[] = [
   {
     id: 1,
-    name: "VICKY CONTATO",
-    caption: "[caption]",
+    name: "NADIA",
+    role: "Founder, Coordinator, Adoption",
   },
   {
     id: 2,
-    name: "SARA HOFFMANN",
-    caption: "[caption]",
+    name: "SARA",
+    image: "/images/volunteers/volunteer_sara.webp",
+    caption:
+      "No der Adoptioun vu mengem Hond Koa, wor et fir mech zimmlech schnell kloer dat ech zu Rosiorii hëllefe wëll! Et ass zu engem Häerzensprojet ginn!",
+    role: "Founder, Coordinator, Social Media, Adoption",
   },
   {
     id: 3,
-    name: "[NAME]",
-    caption: "[caption]",
+    name: "VICKY",
+    role: "Social Media, Adoption",
   },
   {
     id: 4,
-    name: "[NAME]",
-    caption: "[caption]",
+    name: "SALLY",
+    role: "Social Media, Sponsoring",
+  },
+  {
+    id: 5,
+    name: "SONIA",
+    role: "Social Media",
+  },
+  {
+    id: 6,
+    name: "LAURA",
+    role: "Graphic Design",
   },
 ];
 

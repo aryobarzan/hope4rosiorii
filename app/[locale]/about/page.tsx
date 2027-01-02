@@ -2,15 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
-import { SiFacebook, SiInstagram, SiTiktok } from "react-icons/si";
 import { getVolunteers } from "@/lib/volunteers";
-
-// TODO: replace with each volunteer's real profile URLs (placeholders for now)
-const socials = [
-  { platform: "Facebook", href: "https://facebook.com", Icon: SiFacebook },
-  { platform: "Instagram", href: "https://instagram.com", Icon: SiInstagram },
-  { platform: "TikTok", href: "https://tiktok.com", Icon: SiTiktok },
-];
+import VolunteerPhoto from "../components/VolunteerPhoto";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("AboutPage.metadata");
@@ -56,31 +49,21 @@ export default function About() {
           <ul className="volunteer-grid">
             {volunteers.map((volunteer) => (
               <li key={volunteer.id} className="volunteer-card">
-                <div className="picture-placeholder blob-frame w-24 h-24" />
-                <p className="text-2xl font-bold">{volunteer.name}</p>
-                <p className="font-body">{volunteer.caption}</p>
-                <div className="flex gap-2">
-                  {socials.map(({ platform, href, Icon }) => (
-                    // noreferrer: do not send Referer header to social media websites, e.g.,
-                    // Facebook does not know the visitor came from hope4rosiorii.lu.
-                    // noopener: "reverse tabnabbing" - sets window.opener to null in the new tab,
-                    // such that there is no reference to this page.
-                    // note: noreferrer imiplies noopener. modern browsers also already apply noopener by default for target _blank.
-                    <a
-                      key={platform}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={t("socialLabel", {
-                        name: volunteer.name,
-                        platform,
-                      })}
-                      className="inline-flex h-11 w-11 items-center justify-center rounded-full text-link hover:opacity-80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                    >
-                      <Icon className="h-6 w-6" aria-hidden />
-                    </a>
-                  ))}
-                </div>
+                <VolunteerPhoto
+                  image={volunteer.image}
+                  className="size-32 self-center"
+                />
+                <p className="text-center text-2xl font-bold">
+                  {volunteer.name}
+                </p>
+                {volunteer.role && (
+                  <p className="text-center font-body font-bold text-link">
+                    {volunteer.role}
+                  </p>
+                )}
+                {volunteer.caption && (
+                  <p className="font-body">{volunteer.caption}</p>
+                )}
               </li>
             ))}
           </ul>

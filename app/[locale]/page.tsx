@@ -12,6 +12,7 @@ import NextEventSection from "./components/NextEventSection";
 import NextEventSkeleton from "./components/NextEventSkeleton";
 import RecentUpdates from "./components/RecentUpdates";
 import SectionHeading from "./components/SectionHeading";
+import VolunteerPhoto from "./components/VolunteerPhoto";
 import { UserGroup, PawPrint, Rose } from "lucide-react";
 import DecorativeIcon from "./components/DecorativeIcon";
 import { Link } from "@/i18n/navigation";
@@ -139,8 +140,10 @@ export default function Home() {
                 key={volunteer.id}
                 className="flex w-28 flex-col items-center gap-2"
               >
-                {/* TODO: real photo (next/image, empty alt as the name follows) */}
-                <div className="picture-placeholder blob-frame h-24 w-24 bg-brand" />
+                <VolunteerPhoto
+                  image={volunteer.image}
+                  className="size-24 bg-brand"
+                />
                 <p className="text-balance text-center text-xl font-bold">
                   {volunteer.name}
                 </p>
